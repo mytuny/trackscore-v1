@@ -60,25 +60,25 @@ final class Leaderboard extends AbstractController
     }
 
     /**
-     * @Route("/{id}/players", name="leaderboard_edit_players")
+     * @Route("/{adminUuid}/players", name="leaderboard_edit_players")
      */
-    public function editPlayers(string $id, Request $request) 
+    public function editPlayers(string $adminUuid, Request $request) 
     {
         // Retreive the leaderoard
         $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository->findOneBy(['uuidAdmin' => $id]);
+        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
 
         $newPlayer = new Player();
 
-        $form = $this->createFormBuilder($newPlayer)
+        $formAddPlayer = $this->createFormBuilder($newPlayer)
             ->add('fullName', TextType::class)
             ->add('submit', SubmitType::class, ['label' => 'Next'])
             ->getForm();
 
-        $form->handleRequest($request);
+        $formAddPlayer->handleRequest($request);
 
-        if( $form->isSubmitted() && $form->isValid() ) {
-            $player = $form->getData();
+        if( $formAddPlayer->isSubmitted() && $formAddPlayer->isValid() ) {
+            $player = $formAddPlayer->getData();
             $leaderboard->addPlayers($player);
             // Update leaderboard >> Save the new player
             $entityManager = $this->getDoctrine()->getManager();
@@ -88,12 +88,38 @@ final class Leaderboard extends AbstractController
 
             $this->addFlash('success', 'Player Added!');
 
-            return $this->redirectToRoute('leaderboard_edit_players', ['id' => $id]);
+            return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
         return $this->render('leaderboard/edit-players.html.twig', [
-            'form' => $form->createView(),
-            'players' => $leaderboard->getPlayers()
+            'formAddPlayer' => $formAddPlayer->createView(),
+            'players' => $leaderboard->getPlayers(),
+            'leaderboard' => $leaderboard
         ]);
+    }
+
+    /**
+     * Delete One Player From a Leaderboard
+     * @Route("/{adminUuid}/players/{playerId}/delete", name="leaderboard_player_delete")
+     */
+    public function deletePlayer(string $adminUuid, int $playerId)
+    {
+        // Retreive the leaderoard
+        $repository1 = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
+        $leaderboard = $repository1->findOneBy(['uuidAdmin' => $adminUuid]);
+        // Retreive the player
+        $repository2 = $this->getDoctrine()->getRepository(Player::class);
+        $player = $repository2->findOneBy(['id' => $playerId]);
+
+        $leaderboard->removePlayers($player);
+
+        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager->remove($player);
+        $entityManager->persist($leaderboard);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Player Deleted!');
+
+        return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
     }
 }

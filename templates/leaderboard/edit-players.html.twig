@@ -24,16 +24,16 @@
                     <h4 class="my-0 font-weight-normal">Add New Player</h4>
                 </div>
                 <div class="card-body">
-                    {{ form_start(form) }}
+                    {{ form_start(formAddPlayer) }}
                         <div class="form-group">
-                            {{ form_label(form.fullName, 'Full Name') }}
-                            {{ form_widget(form.fullName, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_label(formAddPlayer.fullName, 'Full Name') }}
+                            {{ form_widget(formAddPlayer.fullName, {'attr': {'class': 'form-control'}}) }}
                             <div class="form-error">
-                                {{ form_errors(form.fullName) }}
+                                {{ form_errors(formAddPlayer.fullName) }}
                             </div>
                         </div>
-                        {{ form_widget(form.submit, {'attr': {'class': 'btn btn-lg btn-block btn-outline-primary'}}) }}
-                    {{ form_end(form) }}
+                        {{ form_widget(formAddPlayer.submit, {'attr': {'class': 'btn btn-lg btn-block btn-outline-primary'}}) }}
+                    {{ form_end(formAddPlayer) }}
                 </div>
             </div>
         </div>
@@ -43,6 +43,7 @@
                     <tr>
                     <th scope="col">#</th>
                     <th scope="col">Full Name</th>
+                    <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -50,6 +51,9 @@
                     <tr>
                         <th scope="row">{{ loop.index }}</th>
                         <td>{{ player.fullName }}</td>
+                        <td>
+                            <a href="{{ path('leaderboard_player_delete', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}" class="btn -btn-sm btn-danger">Delete</a>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
