@@ -51,12 +51,55 @@ final class Leaderboard extends AbstractController
     }
 
     /**
-     * @Route("/success", name="leaderboard_success")
+     * @Route("/{uuid}", name="leaderboard_show")
      */
-    public function success() 
+    public function show(string $uuid, Request $request) 
     {
-        $uuidAdmin = Uuid::fromString(Uuid::v4());
-        return new Response($uuidAdmin->toBase58(), 200);
+        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
+
+        // Check UUID: Admin or Public ?
+        $isAdmin = $repository->findOneBy(['uuidAdmin' => $uuid]);
+        $isPublic = $repository->findOneBy(['uuidPublic' => $uuid]);
+
+        if( is_null($isAdmin) && is_null($isPublic) ) {
+            throw $this->createNotFoundException("Leaderboard Not Found");
+        }
+
+        if( is_object($isAdmin) ) {
+            // Show Admin Board
+
+            $form = $this->createFormBuilder($isAdmin)
+                ->add('title', TextType::class)
+                ->add('description', TextareaType::class)
+                ->add('submit', SubmitType::class, ['label' => 'Update'])
+                ->getForm();
+
+            $form->handleRequest($request);
+
+            if( $form->isSubmitted() && $form->isValid() ) {
+                $leaderboard = $form->getData();
+                // Update leaderboard
+                $entityManager = $this->getDoctrine()->getManager();
+                $entityManager->persist($leaderboard);
+                $entityManager->flush();
+
+                $this->addFlash('success', 'Leaderboard Updated!');
+
+                return $this->redirectToRoute('leaderboard_show', ['uuid' => $leaderboard->getUuidAdmin()]);
+            }
+
+            return $this->render('leaderboard/admin.html.twig', [
+                'leaderboard' => $isAdmin,
+                'form' => $form->createView()
+            ]);
+        }
+
+        if( is_object($isPublic) ) {
+            // Show Admin Board
+            return $this->render('leaderboard/public.html.twig', [
+                'leaderboard' => $isPublic
+            ]);
+        }
     }
 
     /**
