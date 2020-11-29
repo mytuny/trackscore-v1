@@ -56,9 +56,15 @@ class Leaderboard
      */
     protected $updatedAt;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Score::class, mappedBy="leaderboard")
+     */
+    private $scores;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
+        $this->scores = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -145,6 +151,36 @@ class Leaderboard
     {
         if ($this->players->removeElement($players)) {
             $players->removeBoard($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Score[]
+     */
+    public function getScores(): Collection
+    {
+        return $this->scores;
+    }
+
+    public function addScore(Score $score): self
+    {
+        if (!$this->scores->contains($score)) {
+            $this->scores[] = $score;
+            $score->setLeaderboard($this);
+        }
+
+        return $this;
+    }
+
+    public function removeScore(Score $score): self
+    {
+        if ($this->scores->removeElement($score)) {
+            // set the owning side to null (unless already changed)
+            if ($score->getLeaderboard() === $this) {
+                $score->setLeaderboard(null);
+            }
         }
 
         return $this;

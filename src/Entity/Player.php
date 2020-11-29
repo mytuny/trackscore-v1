@@ -29,9 +29,15 @@ class Player
      */
     private $board;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Score::class, mappedBy="player")
+     */
+    private $scores;
+
     public function __construct()
     {
         $this->board = new ArrayCollection();
+        $this->scores = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -71,6 +77,51 @@ class Player
     public function removeBoard(Leaderboard $board): self
     {
         $this->board->removeElement($board);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Score[]
+     */
+    public function getScores(): Collection
+    {
+        return $this->scores;
+    }
+
+    public function getScore(Leaderboard $board): ?Score
+    {
+        if ($this->board->contains($board)) {
+            $filteredScore = $this->scores->filter(function (Score $score) {
+                return $score->getPlayer()->getId() === $this->getId();
+            });
+
+            if (!$filteredScore->isEmpty()) {
+                return $filteredScore->first();
+            }
+
+            return null;
+        }
+    }
+
+    public function addScore(Score $score): self
+    {
+        if (!$this->scores->contains($score)) {
+            $this->scores[] = $score;
+            $score->setPlayer($this);
+        }
+
+        return $this;
+    }
+
+    public function removeScore(Score $score): self
+    {
+        if ($this->scores->removeElement($score)) {
+            // set the owning side to null (unless already changed)
+            if ($score->getPlayer() === $this) {
+                $score->setPlayer(null);
+            }
+        }
 
         return $this;
     }
