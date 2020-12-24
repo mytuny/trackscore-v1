@@ -44,7 +44,7 @@ final class Leaderboard extends AbstractController
             $entityManager->persist($leaderboard);
             $entityManager->flush();
 
-            return $this->redirectToRoute('leaderboard_edit_players', ['id' => $leaderboard->getUuidAdmin()]);
+            return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $leaderboard->getUuidAdmin()]);
         }
 
         return $this->render('leaderboard/create.html.twig', [
@@ -118,9 +118,8 @@ final class Leaderboard extends AbstractController
 
         $formAddPlayer = $this->createFormBuilder($newPlayer)
             ->add('fullName', TextType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Next'])
-            ->getForm()
-        ;
+            ->add('submit', SubmitType::class, ['label' => 'Add'])
+            ->getForm();
 
         $formAddPlayer->handleRequest($request);
 
