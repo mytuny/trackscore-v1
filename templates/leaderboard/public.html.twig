@@ -32,7 +32,11 @@
                     <th scope="row">{{ loop.index }}</th>
                     <td>{{ player.fullName }}</td>
                     <td>
+                        {% if player.getScore(leaderboard) %}
+                        {{ player.getScore(leaderboard).getScore() }}
+                        {% else %}
                         0
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
