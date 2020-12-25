@@ -8,7 +8,25 @@
         {% endblock %}
     </head>
     <body>
+        <header class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
+            <a class="h5 my-0 me-md-auto fw-normal" href="{{ path('home') }}" style="text-decoration: none;">Scoreboard</a>
+            <nav class="my-2 my-md-0 me-md-3">
+                {# <a class="p-2 text-dark" href="#">Home</a> #}
+            </nav>
+            {# <a class="btn btn-outline-primary" href="#">Sign up</a> #}
+        </header>
+
         {% block body %}{% endblock %}
+
+        <footer class="pt-4 my-md-5 pt-md-5 border-top">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <a href="{{ path('home') }}" style="text-decoration: none;">Scoreboard</a>
+                    <small class="d-block mb-3 text-muted">&copy; {{ "now"|date("Y") }}</small>
+                </div>
+            </div>
+        </footer>
+
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
         {% endblock %}

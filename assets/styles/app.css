@@ -9,3 +9,12 @@ body {
 #share-copy1, #share-copy2 {
     cursor: pointer;
 }
+
+.me-md-auto {
+    margin-right: auto !important;
+}
+
+.main-post {
+    margin-top: 2rem;
+    font-size: x-large;
+}
