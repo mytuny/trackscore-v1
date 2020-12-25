@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello Score Makers!{% endblock %}
+
+{% block body %}
+
+<main class="container">
+  <div class="bg-light p-5 rounded mt-3">
+    <h1>The Lightweight Online Scoreboard Maker</h1>
+    <p class="lead">Scoreboard allow anyone to create and keep the results of their competitions/games on the go. We don't ask for anything in return. Not even an account ^^</p>
+    <a class="btn btn-lg btn-primary" href="{{ path('leaderboard_create') }}" role="button">Create New Leaderboard</a>
+  </div>
+</main>
+
+{% endblock %}
