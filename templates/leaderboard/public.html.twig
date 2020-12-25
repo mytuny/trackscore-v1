@@ -11,8 +11,8 @@
 {% endfor %}
 
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-  <h1 class="display-4">Leaderboard</h1>
-  <p class="lead">Quickly build an effective pricing table for your potential customers with this Bootstrap example.</p>
+  <h1 class="display-4">{{ leaderboard.getTitle() }}</h1>
+  <p class="lead">{{ leaderboard.getDescription() }}</p>
 </div>
 
 <div class="container">
@@ -22,7 +22,7 @@
             <thead>
                 <tr>
                 <th scope="col">#</th>
-                <th scope="col">Full Name</th>
+                <th scope="col">Name</th>
                 <th scope="col">Score</th>
                 </tr>
             </thead>
