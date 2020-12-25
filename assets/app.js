@@ -26,3 +26,23 @@ $('.form-score').on('submit', function (event) {
         $('#sp-'+response.playerId).text(response.score);
     });
 });
+
+$('#share-copy1').on('click', function() {
+    copyToClipboard('share-link1');
+    $('#alert-copied').show().delay(5000).fadeOut();
+});
+
+$('#share-copy2').on('click', function() {
+    copyToClipboard('share-link2');
+    $('#alert-copied').show().delay(5000).fadeOut();
+});
+
+function copyToClipboard(elemId) {
+    if( !elemId ) return;
+    var elem = document.getElementById(elemId);
+    /* Select the text field */
+    elem.select();
+    elem.setSelectionRange(0, 99999); /* For mobile devices */
+    /* Copy the text inside the element */
+    document.execCommand("copy");
+}

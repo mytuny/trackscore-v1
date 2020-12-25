@@ -235,4 +235,18 @@ final class Leaderboard extends AbstractController
 
         return new JsonResponse($data);
     }
+
+    /**
+     * @Route("/{adminUuid}/share", name="leaderboard_share")
+     */
+    public function share(string $adminUuid, Request $request)
+    {
+        // Retreive the leaderoard
+        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
+        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        return $this->render('leaderboard/share.html.twig', [
+            'leaderboard' => $leaderboard
+        ]);
+    }
 }
