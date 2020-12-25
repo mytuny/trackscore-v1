@@ -48,20 +48,24 @@
                 <tr>
                     <th scope="row">{{ loop.index }}</th>
                     <td>{{ player.fullName }}</td>
-                    <td>
+                    <td id="sp-{{ player.getId() }}">
+                        {% if player.getScore(leaderboard) %}
+                        {{ player.getScore(leaderboard).getScore() }}
+                        {% else %}
                         0
+                        {% endif %}
                     </td>
                     <td>
-                        <form class="form-inline">
+                        <form class="form-inline form-score" action="{{ path('leaderboard_score_post', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}">
                             <div class="form-group mb-2">
-                                <select class="form-control">
+                                <select class="form-control form-score_operation">
                                     <option value="add">Add</option>
                                     <option value="sub">Substruct</option>
                                     <option value="set">Set To</option>
                                 </select>
                             </div>
                         <div class="form-group mx-sm-3 mb-2">
-                            <input type="text" class="form-control" placeholder="10">
+                            <input type="text" class="form-control form-score_value" placeholder="10">
                         </div>
                         <button type="submit" class="btn btn-primary mb-2">OK</button>
                         </form>
