@@ -10,6 +10,13 @@ jobs:
   build:
 
     runs-on: self-hosted
+    
+    env:
+      ENVIRONNMENT: dev
+      
+    defaults:
+      run:
+        working-directory: /home/mytuny/app
 
     steps:
     - uses: actions/checkout@v2
@@ -34,3 +41,15 @@ jobs:
 
     # - name: Run test suite
     #   run: composer run-script test
+    
+    - name: Install NPM dependencies
+      run: npm install
+      
+    - name: Build assets for dev environnment
+      if: ${{ env.ENVIRONNMENT == 'dev' }}
+      run: npm run dev
+      
+    - name: Build assets for prod environnment
+      if: ${{ env.ENVIRONNMENT == 'prod' }}
+      run: npm run build
+      
