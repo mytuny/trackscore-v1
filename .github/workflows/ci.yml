@@ -1,4 +1,4 @@
-name: PHP Composer
+name: Build & Deploy Pipeline For TrackScore.Online
 
 on:
   push:
