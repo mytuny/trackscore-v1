@@ -11,15 +11,15 @@ jobs:
 
     runs-on: ${{ matrix.os }}
     
+    defaults:
+      run:
+        working-directory: ./build
+    
     strategy:
       matrix:
         os: [ubuntu-latest]
         php: ['7.4']
     name: PHP ${{ matrix.php }} Test on ${{ matrix.os }}
-    
-    defaults:
-      run:
-        working-directory: build
     
     env:
       ENVIRONNMENT: dev
