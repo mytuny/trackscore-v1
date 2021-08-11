@@ -79,6 +79,12 @@ jobs:
       if: ${{ env.ENVIRONNMENT == 'prod' }}
       run: npm run build
       
+    - name: PWD
+      run: pwd
+      
+    - name: Create Artifact Archive File
+      run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
+      
     #- uses: actions/upload-artifact@master
     #  with:
     #    name: trackscore-artifact
