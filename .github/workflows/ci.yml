@@ -58,8 +58,8 @@ jobs:
         node -v
         npm -v
 
-    #- name: Install dependencies
-    #  run: composer install --prefer-dist --no-progress
+    - name: Install dependencies
+      run: composer install --prefer-dist --no-progress
 
     # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
     # Docs: https://getcomposer.org/doc/articles/scripts.md
@@ -67,14 +67,14 @@ jobs:
     # - name: Run test suite
     #   run: composer run-script test
     
-    #- name: Install NPM dependencies
-    #  run: npm install
+    - name: Install NPM dependencies
+      run: npm install
       
-    #- name: Build assets for dev environnment
-    #  if: ${{ env.ENVIRONNMENT == 'dev' }}
-    #  run: npm run dev
+    - name: Build assets for dev environnment
+      if: ${{ env.ENVIRONNMENT == 'dev' }}
+      run: npm run dev
       
-    #- name: Build assets for prod environnment
-    #  if: ${{ env.ENVIRONNMENT == 'prod' }}
-    #  run: npm run build
+    - name: Build assets for prod environnment
+      if: ${{ env.ENVIRONNMENT == 'prod' }}
+      run: npm run build
       
