@@ -24,7 +24,7 @@ jobs:
     - uses: actions/checkout@v2
     
     - name: Check Composer Version
-      run: composer -v
+      run: composer --version
 
     #- name: Validate composer.json and composer.lock
       #run: composer validate --strict
@@ -47,6 +47,16 @@ jobs:
         
     - name: Check PHP Version
       run: php -v
+      
+    - name: Setup Node.js environment
+      uses: actions/setup-node@v2.4.0
+      #with:
+        #node-version: # optional
+        
+    - name: Check Node/NPM Versions
+      run: |
+        node -v
+        npm -v
 
     #- name: Install dependencies
     #  run: composer install --prefer-dist --no-progress
