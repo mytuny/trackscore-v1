@@ -9,20 +9,12 @@ on:
 jobs:
   build:
 
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     
     env:
       ENVIRONNMENT: dev
-      
-    defaults:
-      run:
-        working-directory: /home/mytuny/scoreboard
 
     steps:
-    
-    - name: Print $GITHUB_WORKSPACE
-      run: echo "GITHUB_WORKSPACE = $GITHUB_WORKSPACE"
-      
     - uses: actions/checkout@v2
 
     #- name: Validate composer.json and composer.lock
@@ -36,9 +28,6 @@ jobs:
     #    key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
     #    restore-keys: |
     #      ${{ runner.os }}-php-
-    
-    - name: Copy repo under the target app folder
-      run: cp -r $GITHUB_WORKSPACE /home/mytuny
 
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
