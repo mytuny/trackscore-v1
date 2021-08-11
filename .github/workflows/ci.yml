@@ -16,7 +16,7 @@ jobs:
       
     defaults:
       run:
-        working-directory: /home/mytuny/app
+        working-directory: /home/mytuny/scoreboard
 
     steps:
     
@@ -38,7 +38,7 @@ jobs:
     #      ${{ runner.os }}-php-
     
     - name: Copy repo under the target app folder
-      run: cp -r $GITHUB_WORKSPACE /home/mytuny/app
+      run: cp -r $GITHUB_WORKSPACE /home/mytuny
 
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
