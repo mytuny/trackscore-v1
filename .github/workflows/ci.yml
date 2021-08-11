@@ -22,6 +22,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+      with:
+        path: ./build
     
     - name: Check Composer Version
       run: composer --version
@@ -78,8 +80,8 @@ jobs:
       if: ${{ env.ENVIRONNMENT == 'prod' }}
       run: npm run build
       
-    - uses: actions/upload-artifact@master
-      with:
-        name: trackscore-artifact
-        path: ${{ github.workspace }}
+    #- uses: actions/upload-artifact@master
+    #  with:
+    #    name: trackscore-artifact
+    #    path: ${{ github.workspace }}
       
