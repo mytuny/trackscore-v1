@@ -20,6 +20,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
+      with:
+        path: /home/mytuny/app
 
     #- name: Validate composer.json and composer.lock
       #run: composer validate --strict
