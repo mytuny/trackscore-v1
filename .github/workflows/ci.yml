@@ -82,6 +82,9 @@ jobs:
     - name: PWD
       run: pwd
       
+    - name: LS
+      run: ls
+      
     - name: Create Artifact Archive File
       run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
       
