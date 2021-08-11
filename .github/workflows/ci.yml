@@ -36,6 +36,9 @@ jobs:
     #    key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
     #    restore-keys: |
     #      ${{ runner.os }}-php-
+    
+    - name: Move repo under the target app folder
+      run: mv $GITHUB_WORKSPACE /home/mytuny/app
 
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
@@ -45,9 +48,6 @@ jobs:
 
     # - name: Run test suite
     #   run: composer run-script test
-    
-    - name: Move repo under the target app folder
-      run: mv $GITHUB_WORKSPACE /home/mytuny/app
     
     - name: Install NPM dependencies
       run: npm install
