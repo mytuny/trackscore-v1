@@ -13,6 +13,7 @@ jobs:
     
     env:
       ENVIRONNMENT: dev
+      GITHUB_WORKSPACE: /home/mytuny/app
       
     defaults:
       run:
