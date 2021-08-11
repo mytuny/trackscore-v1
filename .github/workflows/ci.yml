@@ -23,8 +23,6 @@ jobs:
 
     steps:
     - uses: actions/checkout@v2
-      with:
-        path: ./build
     
     - name: Check Composer Version
       run: composer --version
