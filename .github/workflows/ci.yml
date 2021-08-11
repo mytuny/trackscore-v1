@@ -37,8 +37,8 @@ jobs:
     #    restore-keys: |
     #      ${{ runner.os }}-php-
     
-    - name: Move repo under the target app folder
-      run: mv $GITHUB_WORKSPACE /home/mytuny/app
+    - name: Copy repo under the target app folder
+      run: cp -r $GITHUB_WORKSPACE /home/mytuny/app
 
     - name: Install dependencies
       run: composer install --prefer-dist --no-progress
