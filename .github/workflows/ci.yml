@@ -19,6 +19,7 @@ jobs:
     
     env:
       ENVIRONNMENT: dev
+      working-directory: ./build
 
     steps:
     - uses: actions/checkout@v2
