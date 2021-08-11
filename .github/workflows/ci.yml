@@ -81,5 +81,5 @@ jobs:
     - uses: actions/upload-artifact@master
       with:
         name: trackscore-artifact
-        path: $GITHUB_WORKSPACE
+        path: ${{ github.workspace }}
       
