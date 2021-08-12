@@ -83,18 +83,21 @@ jobs:
     - name: Build assets for prod environnment
       if: ${{ env.ENVIRONNMENT == 'prod' }}
       run: npm run build
-      
+    
     - name: PWD
       run: pwd
       
     - name: LS
       run: ls
       
+    - name: Remove node-modules
+      run: rm -r ./node-modules
+      
     - name: Create Artifact Archive File
       run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
       
-    #- uses: actions/upload-artifact@master
-    #  with:
-    #    name: trackscore-artifact
-    #    path: ${{ github.workspace }}
+    - uses: actions/upload-artifact@master
+      with:
+        name: trackscore-artifact-${{ env.ENVIRONNMENT }}
+        path: ${{ github.workspace }}
       
