@@ -112,7 +112,7 @@ jobs:
       ENVIRONNMENT: dev
     
     steps:
-    - uses: actions/checkout@v2
+    #- uses: actions/checkout@v2
     
     - uses: actions/download-artifact@master
       with:
@@ -135,7 +135,10 @@ jobs:
       run: ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
       
     - name: Extract Artifact Archive File
-      run: tar -xvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
+      run: tar -xvf ${{ github.workspace }}/artifact.tar.gz
       
-    - name: Deploy with rsync
-      run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
+    - name: LS
+      run: ls
+      
+    #- name: Deploy with rsync
+    #  run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
