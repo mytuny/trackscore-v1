@@ -140,5 +140,5 @@ jobs:
     - name: LS
       run: ls
       
-    #- name: Deploy with rsync
-    #  run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
+    - name: Deploy with rsync
+      run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
