@@ -54,6 +54,7 @@ jobs:
     - name: Set Build Environnment
       run: |
         rm .env
+        echo "APP_ENV=${{ env.ENVIRONNMENT }}" >> .env
         export APP_ENV=${{ env.ENVIRONNMENT }}
         export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
       
