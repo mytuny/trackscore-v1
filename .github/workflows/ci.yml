@@ -90,8 +90,8 @@ jobs:
     - name: LS
       run: ls
       
-    - name: Remove node-modules
-      run: rm -r ./node-modules
+    - name: Remove node_modules
+      run: rm -r ./node_modules
       
     - name: Create Artifact Archive File
       run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
