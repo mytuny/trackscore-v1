@@ -100,4 +100,42 @@ jobs:
       with:
         name: trackscore-artifact-${{ env.ENVIRONNMENT }}
         path: ${{ github.workspace }}
+  
+  
+  deploy:
+  
+    runs-on: ${{ matrix.os }}
+    
+    needs: build
+    
+    env:
+      ENVIRONNMENT: dev
+    
+    steps:
+    - uses: actions/checkout@v2
+    
+    - uses: actions/download-artifact@master
+      with:
+        name: trackscore-artifact-${{ env.ENVIRONNMENT }}
+        path: ${{ github.workspace }}
+        
+    - name: PWD
+      run: pwd
       
+    - name: LS
+      run: ls
+        
+    - name: Install SSH Key
+      uses: shimataro/ssh-key-action@v2
+      with:
+        key: ${{ secrets.SSH_PRIVATE_KEY }} 
+        known_hosts: 'just-a-placeholder-so-we-dont-get-errors'
+        
+    - name: Adding Known Hosts
+      run: ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+      
+    - name: Extract Artifact Archive File
+      run: tar -xvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
+      
+    - name: Deploy with rsync
+      run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
