@@ -15,9 +15,9 @@
         <div class="col-sm">
                 <label class="form-label">Public Link</label>
             <div class="input-group mb-3">
-                <a class="input-group-text btn" id="share-visit1" href="{{ path('leaderboard_show', {uuid: leaderboard.uuidPublic}) }}">Visit</a>
-                <input type="text" class="form-control" id="share-link1" value="{{ path('leaderboard_show', {uuid: leaderboard.uuidPublic}) }}">
-                <span class="input-group-text" id="share-copy1">Copy</span>
+                <a class="input-group-text btn" id="share-visit1" href="{{ absolute_url(path('leaderboard_show', {uuid: leaderboard.uuidPublic})) }}" target="_blank">Visit</a>
+                <input type="text" class="form-control" id="share-link1" value="{{ absolute_url(path('leaderboard_show', {uuid: leaderboard.uuidPublic})) }}">
+                {# <span class="input-group-text" id="share-copy1">Copy</span> #}
             </div>
         </div>
     </div>
@@ -26,9 +26,9 @@
         <div class="col-sm">
                 <label class="form-label">Admin Link</label>
             <div class="input-group mb-3">
-                <a class="input-group-text btn" id="share-visit2" href="{{ path('leaderboard_show', {uuid: leaderboard.uuidAdmin}) }}">Visit</a>
-                <input type="text" class="form-control" id="share-link2" value="{{ path('leaderboard_show', {uuid: leaderboard.uuidAdmin}) }}">
-                <span class="input-group-text" id="share-copy2">Copy</span>
+                <a class="input-group-text btn" id="share-visit2" href="{{ absolute_url(path('leaderboard_show', {uuid: leaderboard.uuidAdmin})) }}" target="_blank">Visit</a>
+                <input type="text" class="form-control" id="share-link2" value="{{ absolute_url(path('leaderboard_show', {uuid: leaderboard.uuidAdmin})) }}">
+                {# <span class="input-group-text" id="share-copy2">Copy</span> #}
             </div>
         </div>
     </div>
