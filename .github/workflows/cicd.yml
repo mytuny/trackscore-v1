@@ -131,8 +131,10 @@ jobs:
     - name: Extract Artifact Archive File
       run: tar -xvf ${{ github.workspace }}/artifact.tar.gz
       
-    - name: Remove .env file
-      run: rm ./build/.env
+    - name: Remove .env files
+      run: |
+        rm ./build/.env
+        rm ./build/.env.prod
       
     - name: Deploy with rsync
       run: rsync -avz ./build/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}
