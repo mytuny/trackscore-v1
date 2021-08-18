@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Latest Scoreboards{% endblock %}
+
+{% block body %}
+
+<main class="container">
+    <div class="latest-header text-center">
+        <h1>Latest Scoreboards</h1>
+        <p>
+        These are the latest created scoreboards.
+        </p>
+    </div>
+    <table class="table table-light table-striped table-hover table-bordered">
+        <thead>
+            <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for scoreboard in scoreboards %}
+            <tr>
+                <th scope="row" width="50">{{ loop.index }}</th>
+                <td><a href="{{ absolute_url(path('leaderboard_show', {uuid: scoreboard.uuidPublic})) }}" class="scoreboard-latest__link">{{ scoreboard.title }}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+{% endblock %}

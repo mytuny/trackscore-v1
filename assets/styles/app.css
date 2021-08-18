@@ -18,3 +18,11 @@ body {
     margin-top: 2rem;
     font-size: x-large;
 }
+
+.latest-header {
+    margin: 3rem 0;
+}
+
+.scoreboard-latest__link {
+    text-decoration: none !important;
+}
