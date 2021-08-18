@@ -32,4 +32,12 @@ class HomeController extends AbstractController
             'scoreboards' => $latest,
         ]);
     }
+
+    /**
+     * @Route("/privacy", name="privacy")
+     */
+    public function privacy(): Response
+    {
+        return $this->render('home/privacy.html.twig', []);
+    }
 }
