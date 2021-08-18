@@ -93,8 +93,8 @@ jobs:
     - name: Delete node_modules
       run: rm -r ./node_modules
 
-    - name: Clear Cache
-      run: php bin/console cache:clear
+    - name: Delete var/
+      run: rm -r ./var
       
     - name: Create Artifact Archive File
       run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
