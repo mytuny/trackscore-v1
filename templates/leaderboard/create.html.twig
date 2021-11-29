@@ -22,6 +22,11 @@
             {{ form_label(form.description, 'Description (Optional)') }}
             {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
         </div>
+        <div class="form-check">
+            {{ form_widget(form.public, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(form.public, 'Make this board public?', {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+        <br />
         {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
     {{ form_end(form) }}
 </div>

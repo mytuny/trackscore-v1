@@ -8,6 +8,7 @@ use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use App\Entity\Score;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -31,6 +32,7 @@ final class Leaderboard extends AbstractController
         $form = $this->createFormBuilder($leaderboard)
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
+            ->add('public', CheckboxType::class, ['required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Next'])
             ->getForm()
         ;
@@ -119,7 +121,8 @@ final class Leaderboard extends AbstractController
         $formAddPlayer = $this->createFormBuilder($newPlayer)
             ->add('fullName', TextType::class)
             ->add('submit', SubmitType::class, ['label' => 'Add'])
-            ->getForm();
+            ->getForm()
+        ;
 
         $formAddPlayer->handleRequest($request);
 
@@ -203,19 +206,23 @@ final class Leaderboard extends AbstractController
 
         $oldScore = $score->getScore();
         $newScore = $oldScore;
+
         switch ($operation) {
             case 'add':
                 $newScore = $oldScore + $value;
 
                 break;
+
             case 'sub':
                 $newScore = $oldScore - $value;
 
                 break;
+
             case 'set':
                 $newScore = $value;
 
                 break;
+
             default:
                 $newScore = $oldScore;
 
@@ -246,7 +253,7 @@ final class Leaderboard extends AbstractController
         $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
 
         return $this->render('leaderboard/share.html.twig', [
-            'leaderboard' => $leaderboard
+            'leaderboard' => $leaderboard,
         ]);
     }
 }
