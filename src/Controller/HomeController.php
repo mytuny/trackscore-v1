@@ -26,7 +26,7 @@ class HomeController extends AbstractController
     {
         $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
 
-        $latest = $repository->findBy([], ['createdAt' => 'DESC'], 30);
+        $latest = $repository->findBy(['public' => true], ['createdAt' => 'DESC'], 30);
 
         return $this->render('home/latest.html.twig', [
             'scoreboards' => $latest,
