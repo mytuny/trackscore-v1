@@ -75,12 +75,12 @@ jobs:
     # - name: Run test suite
     #   run: composer run-script test
     
+    - name: Install NPM dependencies
+      run: npm install
+
     #- name: Install Webpack Encore (Production)
     #  if: ${{ env.ENVIRONNMENT == 'prod' }}
     #  run: npm install @symfony/webpack-encore@0.31.0 --dev
-    
-    - name: Install NPM dependencies
-      run: npm install --production
       
     - name: Build assets (Development)
       if: ${{ env.ENVIRONNMENT == 'dev' }}
