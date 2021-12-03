@@ -77,7 +77,7 @@ jobs:
     
     - name: Install Webpack Encore (Production)
       if: ${{ env.ENVIRONNMENT == 'prod' }}
-      run: npm install @symfony/webpack-encore@0.31.0 --dev
+      run: npm install @symfony/webpack-encore@0.31.0
     
     - name: Install NPM dependencies
       run: npm install --production
