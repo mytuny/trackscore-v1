@@ -9,6 +9,7 @@ use App\Entity\Player;
 use App\Entity\Score;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -33,6 +34,13 @@ final class Leaderboard extends AbstractController
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
             ->add('public', CheckboxType::class, ['required' => false])
+            ->add('score_format', ChoiceType::class, [
+                'choices' => [
+                    'No decimal places' => 'decimal_zero',
+                    '1 decimal place (ex: 15.3)' => 'decimal_one',
+                    '2 decimal places (ex: 15.33)' => 'decimal_two',
+                ],
+            ])
             ->add('submit', SubmitType::class, ['label' => 'Next'])
             ->getForm()
         ;

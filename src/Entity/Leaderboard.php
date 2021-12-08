@@ -15,6 +15,15 @@ use Symfony\Component\Uid\Uuid;
 class Leaderboard
 {
     /**
+     * @ORM\Column(type="datetime")
+     */
+    protected $createdAt;
+
+    /**
+     * @ORM\Column(type="datetime", nullable=true)
+     */
+    protected $updatedAt;
+    /**
      * @ORM\Id
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
@@ -47,16 +56,6 @@ class Leaderboard
     private $players;
 
     /**
-     * @ORM\Column(type="datetime")
-     */
-    protected $createdAt;
-
-    /**
-     * @ORM\Column(type="datetime", nullable=true)
-     */
-    protected $updatedAt;
-
-    /**
      * @ORM\OneToMany(targetEntity=Score::class, mappedBy="leaderboard")
      */
     private $scores;
@@ -65,6 +64,11 @@ class Leaderboard
      * @ORM\Column(type="boolean", nullable=true)
      */
     private $public;
+
+    /**
+     * @ORM\Column(type="integer", columnDefinition="ENUM('0', '1', '2')")
+     */
+    private $score_format;
 
     public function __construct()
     {
@@ -112,7 +116,8 @@ class Leaderboard
     }
 
     /**
-     * Gets triggered only on insert
+     * Gets triggered only on insert.
+     *
      * @ORM\PrePersist
      */
     public function onPrePersist()
@@ -122,16 +127,17 @@ class Leaderboard
 
         $this->uuidAdmin = $uuidAdmin->toBase58();
         $this->uuidPublic = $uuidPublic->toBase58();
-        $this->createdAt = new \DateTime("now");
+        $this->createdAt = new \DateTime('now');
     }
 
     /**
-     * Gets triggered every time on update
+     * Gets triggered every time on update.
+     *
      * @ORM\PreUpdate
      */
     public function onPreUpdate()
     {
-        $this->updatedAt = new \DateTime("now");
+        $this->updatedAt = new \DateTime('now');
     }
 
     /**
@@ -199,6 +205,18 @@ class Leaderboard
     public function setPublic(?bool $public): self
     {
         $this->public = $public;
+
+        return $this;
+    }
+
+    public function getScoreFormat(): ?string
+    {
+        return $this->score_format ?? '0';
+    }
+
+    public function setScoreFormat(string $score_format): self
+    {
+        $this->score_format = $score_format;
 
         return $this;
     }

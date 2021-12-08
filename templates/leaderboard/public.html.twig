@@ -35,9 +35,9 @@
                     <td>{{ player.fullName }}</td>
                     <td>
                         {% if player.getScore(leaderboard) %}
-                        {{ player.getScore(leaderboard).getScore() }}
+                        {{ player.getScore(leaderboard).getScore() | number_format(leaderboard.getScoreFormat()) }}
                         {% else %}
-                        0
+                        --.--
                         {% endif %}
                     </td>
                 </tr>

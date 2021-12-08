@@ -22,6 +22,10 @@
             {{ form_label(form.description, 'Description (Optional)') }}
             {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
         </div>
+        <div class="form-group">
+            {{ form_label(form.score_format, 'Score Format') }}
+            {{ form_widget(form.score_format, {'attr': {'class': 'custom-select'}}) }}
+        </div>
         <div class="form-check">
             {{ form_widget(form.public, {'attr': {'class': 'form-check-input'}}) }}
             {{ form_label(form.public, 'Make this board public?', {'label_attr': {'class': 'form-check-label'}}) }}
