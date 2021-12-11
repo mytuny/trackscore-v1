@@ -22,9 +22,15 @@
             {{ form_label(form.description, 'Description (Optional)') }}
             {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
         </div>
-        <div class="form-group">
-            {{ form_label(form.score_format, 'Score Format') }}
-            {{ form_widget(form.score_format, {'attr': {'class': 'custom-select'}}) }}
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                {{ form_label(form.score_format, 'Score Format') }}
+                {{ form_widget(form.score_format, {'attr': {'class': 'custom-select'}}) }}
+            </div>
+            <div class="form-group col-md-6">
+                {{ form_label(form.score_unit, 'Score Unit') }}
+                {{ form_widget(form.score_unit, {'attr': {'class': 'form-control', 'placeholder': 'ex: $, hours, pts, ❤'}}) }}
+            </div>
         </div>
         <div class="form-check">
             {{ form_widget(form.public, {'attr': {'class': 'form-check-input'}}) }}

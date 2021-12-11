@@ -36,11 +36,12 @@ final class Leaderboard extends AbstractController
             ->add('public', CheckboxType::class, ['required' => false])
             ->add('score_format', ChoiceType::class, [
                 'choices' => [
-                    'No decimal places' => 'decimal_zero',
-                    '1 decimal place (ex: 15.3)' => 'decimal_one',
-                    '2 decimal places (ex: 15.33)' => 'decimal_two',
+                    'No decimal places' => '0',
+                    '1 decimal place (ex: 15.3)' => '1',
+                    '2 decimal places (ex: 15.33)' => '2',
                 ],
             ])
+            ->add('score_unit', TextType::class)
             ->add('submit', SubmitType::class, ['label' => 'Next'])
             ->getForm()
         ;

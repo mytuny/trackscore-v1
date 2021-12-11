@@ -36,6 +36,7 @@
                     <td>
                         {% if player.getScore(leaderboard) %}
                         {{ player.getScore(leaderboard).getScore() | number_format(leaderboard.getScoreFormat()) }}
+                        {{ leaderboard.getScoreUnit() }}
                         {% else %}
                         --.--
                         {% endif %}

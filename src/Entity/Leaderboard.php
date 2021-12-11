@@ -70,6 +70,11 @@ class Leaderboard
      */
     private $score_format;
 
+    /**
+     * @ORM\Column(type="string", length=25, nullable=true)
+     */
+    private $score_unit;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
@@ -217,6 +222,18 @@ class Leaderboard
     public function setScoreFormat(string $score_format): self
     {
         $this->score_format = $score_format;
+
+        return $this;
+    }
+
+    public function getScoreUnit(): ?string
+    {
+        return $this->score_unit;
+    }
+
+    public function setScoreUnit(?string $score_unit): self
+    {
+        $this->score_unit = $score_unit;
 
         return $this;
     }
