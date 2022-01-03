@@ -2,10 +2,13 @@
 
 namespace App\Controller;
 
+use App\Entity\Feedback;
 use App\Entity\Leaderboard as LeaderboardEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class HomeController extends AbstractController
 {
@@ -39,5 +42,31 @@ class HomeController extends AbstractController
     public function privacy(): Response
     {
         return $this->render('home/privacy.html.twig', []);
+    }
+
+    /**
+     * @Route("/feedback", name="feedback", methods={"POST"})
+     */
+    public function feedback(Request $request, ValidatorInterface $validator): Response
+    {
+        $feedback = new Feedback();
+        $data = json_decode($request->getContent(), true);
+
+        $feedback->setLabels($data['labels'] ?? '');
+        $feedback->setEmail($data['email'] ?? '');
+        $feedback->setMessage($data['message'] ?? '');
+        $feedback->setCreatedAt(new \DateTime('now'));
+
+        $errors = $validator->validate($feedback);
+
+        if (count($errors) > 0) {
+            return $this->json($errors, Response::HTTP_BAD_REQUEST);
+        }
+
+        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager->persist($feedback);
+        $entityManager->flush();
+
+        return $this->json($feedback, Response::HTTP_CREATED);
     }
 }
