@@ -26,3 +26,33 @@ body {
 .scoreboard-latest__link {
     text-decoration: none !important;
 }
+
+/* Feedback fixed button */
+#feedback { 
+    height: 104px; 
+    width: 104px; 
+    position: fixed; 
+    top: 40%; 
+    z-index: 999; 
+    transform: rotate(-90deg); 
+    -webkit-transform: rotate(-90deg); 
+    -moz-transform: rotate(-90deg); 
+    -o-transform: rotate(-90deg); 
+}
+
+#feedback a { 
+    display: block; 
+    background: #549EB9; 
+    height: 40px; 
+    width: 105px; 
+    padding: 4px 15px; 
+    color: #fff;   
+    font-size: 16px; 
+    font-weight: bold; 
+    text-decoration: none; 
+    border: solid 1px #333;
+}
+
+#feedback a:hover { 
+    color: #ddd; 
+}

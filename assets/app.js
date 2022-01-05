@@ -7,10 +7,14 @@
 
 // any CSS you import will output into a single css file (app.css in this case)
 import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import "toastify-js/src/toastify.css";
 import './styles/app.css';
 
 // Need jQuery? Install it with "yarn add jquery", then uncomment to import it.
 import $ from 'jquery';
+import 'bootstrap';
+import 'block-ui';
+import Toastify from 'toastify-js';
 
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
@@ -46,3 +50,48 @@ function copyToClipboard(elemId) {
     /* Copy the text inside the element */
     document.execCommand("copy");
 }
+
+$('#feedback-btn-submit').on('click', function(event) {
+    $('#form-feedback').trigger('submit');
+});
+
+$('#form-feedback').on('submit', function(event) {
+    event.preventDefault();
+    $('#feedbackModal .modal-content').block({ message: 'Sending...' });
+    var labelsChecked = $("input[name='labels']:checked",this);
+    var labels = '';
+    if (labelsChecked) {
+        var labelsArray = [];
+        $.each(labelsChecked, function(i, elem) {
+            labelsArray.push($(elem).val());
+        });
+        labels = labelsArray.join(',');
+    }
+
+    var email = $("input[name='feedback-email']",this).val();
+    var message = $("textarea[name='feedback-message']",this).val();
+
+    var data = {labels: labels, email: email, message: message};
+
+    $.ajax({
+        url: $(this).attr('action'),
+        type: $(this).attr('method'),
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+    })
+    .done(function() {
+        $.each(labelsChecked, function(i,e) {
+            $(e).prop('checked', false);
+        });
+        $("input[name='feedback-email']").val('');
+        $("textarea[name='feedback-message']").val('');
+        $('#feedbackModal').modal('hide');
+        Toastify({text: "Thank you!", className: "alert-success"}).showToast();
+    })
+    .fail(function() {
+        Toastify({text: "Something went wrong!", className: "alert-danger"}).showToast();
+    })
+    .always(function() {
+        $('#feedbackModal .modal-content').unblock();
+    });
+});
