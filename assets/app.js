@@ -95,3 +95,35 @@ $('#form-feedback').on('submit', function(event) {
         $('#feedbackModal .modal-content').unblock();
     });
 });
+
+
+$(document.getElementById('#myboards')).ready(function() {
+    var myBoards = localStorage.getItem('leaderboards');
+    myBoards = (myBoards !== null) ? myBoards.split(',') : [];
+    
+    $.ajax({
+        url: '/ajax/myboards',
+        type: 'POST',
+        contentType: 'application/json',
+        dataType: 'json',
+        data: JSON.stringify({boards: myBoards}),
+    })
+    .done(function(response) {
+        if (Array.isArray(response) && response.length > 0) {
+            $('#myboards').html('');
+            $.each(response, function(i, board) {
+                if (board.uuidAdmin && board.title && board.createdAt) {
+                    $('#myboards').append('<tr><td><a href="/leaderboard/'+board.uuidAdmin+'">'+board.title+'</a></td><td>'+formatDate(board.createdAt)+'</td></tr>');
+                }
+            });
+        } else {
+            $('#alert-no-boards').show();
+        }
+    });
+});
+
+
+function formatDate(date) {
+    var d = new Date(Date.parse(date));
+    return [d.getFullYear(), d.getMonth()+1, d.getDate()].join('-');
+} 

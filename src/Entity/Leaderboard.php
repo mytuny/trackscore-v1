@@ -120,6 +120,16 @@ class Leaderboard
         return $this;
     }
 
+    public function getCreatedAt(): ?\DateTime
+    {
+        return $this->createdAt;
+    }
+
+    public function getUpdatedAt(): ?\DateTime
+    {
+        return $this->updatedAt;
+    }
+
     /**
      * Gets triggered only on insert.
      *

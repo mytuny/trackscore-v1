@@ -69,4 +69,40 @@ class HomeController extends AbstractController
 
         return $this->json($feedback, Response::HTTP_CREATED);
     }
+
+    /**
+     * @Route("/myboards", name="myboards")
+     */
+    public function myBoards(): Response
+    {
+        return $this->render('home/myboards.html.twig');
+    }
+
+    /**
+     * @Route("/ajax/myboards", name="ajax-myboards", methods={"POST"})
+     */
+    public function ajaxMBoards(Request $request): Response
+    {
+        $data = !empty($request->getContent()) ? json_decode($request->getContent(), true) : [];
+
+        $json = [];
+
+        if (isset($data['boards'])) {
+            $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
+
+            $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);
+
+            foreach ($boards as $board) {
+                $json[] = (object) [
+                    'uuidAdmin' => $board->getUuidAdmin(),
+                    'uuidPublic' => $board->getUuidPublic(),
+                    'title' => $board->getTitle(),
+                    'createdAt' => $board->getCreatedAt(),
+                    'updatedAt' => $board->getUpdatedAt(),
+                ];
+            }
+        }
+
+        return $this->json($json);
+    }
 }

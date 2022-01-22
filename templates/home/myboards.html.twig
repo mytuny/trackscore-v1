@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Boards{% endblock %}
+
+{% block body %}
+
+<main class="container">
+    <div class="latest-header text-center">
+        <h1>My Boards</h1>
+        <p>
+        These are the boards that you previously created on this browser.
+        </p>
+    </div>
+    <div id="alert-no-boards" class="alert alert-info text-center mb-3" style="display: none;">
+            You have no boards.
+    </div>
+    <table class="table table-light table-striped table-hover table-bordered">
+        <thead>
+            <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Created @</th>
+            </tr>
+        </thead>
+        <tbody id="myboards">
+            
+        </tbody>
+    </table>
+</main>
+
+{% endblock %}

@@ -80,4 +80,18 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript">
+    var uuidAdmin = '{{ leaderboard.uuidAdmin }}';
+    (function() {
+        // Handle leaderboard uuid-admin saving in localStorage
+        var myBoards = localStorage.getItem('leaderboards');
+        myBoards = (myBoards !== null) ? myBoards.split(',') : [];
+        if (Array.isArray(myBoards) && !myBoards.includes(uuidAdmin)) {
+            myBoards.push(uuidAdmin);
+            localStorage.setItem('leaderboards', myBoards);
+        }
+    })();
+</script>
+
 {% endblock %}
