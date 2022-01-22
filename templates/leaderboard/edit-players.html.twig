@@ -12,6 +12,14 @@
     </div>
 {% endfor %}
 
+{% for message in app.flashes('warning') %}
+    <div class="container">
+        <div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
+            {{ message }}
+        </div>
+    </div>
+{% endfor %}
+
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
   <h1 class="display-4">{{ leaderboard.getTitle() }}</h1>
   <p class="lead">{{ leaderboard.getDescription() }}</p>

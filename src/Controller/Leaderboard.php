@@ -23,6 +23,8 @@ use Symfony\Component\Uid\Uuid;
  */
 final class Leaderboard extends AbstractController
 {
+    public const MAX_PLAYERS_LIMIT = 150;
+
     /**
      * @Route("/create", name="leaderboard_create")
      */
@@ -136,8 +138,17 @@ final class Leaderboard extends AbstractController
         $formAddPlayer->handleRequest($request);
 
         if ($formAddPlayer->isSubmitted() && $formAddPlayer->isValid()) {
+            // Max Players Limit Control
+            if (count($leaderboard->getPlayers()) >= self::MAX_PLAYERS_LIMIT) {
+                $this->addFlash('warning', 'You have reached the maximum players limit!');
+
+                return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
+            }
+
+            // Alright.. Add the new player!
             $player = $formAddPlayer->getData();
             $leaderboard->addPlayers($player);
+
             // Update leaderboard >> Save the new player
             $entityManager = $this->getDoctrine()->getManager();
             $entityManager->persist($player);
