@@ -98,6 +98,8 @@ $('#form-feedback').on('submit', function(event) {
 
 
 $(document.getElementById('#myboards')).ready(function() {
+    $.blockUI();
+
     var myBoards = localStorage.getItem('leaderboards');
     myBoards = (myBoards !== null) ? myBoards.split(',') : [];
     
@@ -119,6 +121,9 @@ $(document.getElementById('#myboards')).ready(function() {
         } else {
             $('#alert-no-boards').show();
         }
+    })
+    .always(function() {
+        $.unblockUI();
     });
 });
 
