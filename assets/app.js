@@ -97,34 +97,36 @@ $('#form-feedback').on('submit', function(event) {
 });
 
 
-$(document.getElementById('#myboards')).ready(function() {
-    $.blockUI();
-
-    var myBoards = localStorage.getItem('leaderboards');
-    myBoards = (myBoards !== null) ? myBoards.split(',') : [];
+$(document).ready(function() {
+    if ($('#myboards').length) {
+        $.blockUI();
     
-    $.ajax({
-        url: '/ajax/myboards',
-        type: 'POST',
-        contentType: 'application/json',
-        dataType: 'json',
-        data: JSON.stringify({boards: myBoards}),
-    })
-    .done(function(response) {
-        if (Array.isArray(response) && response.length > 0) {
-            $('#myboards').html('');
-            $.each(response, function(i, board) {
-                if (board.uuidAdmin && board.title && board.createdAt) {
-                    $('#myboards').append('<tr><td><a href="/leaderboard/'+board.uuidAdmin+'">'+board.title+'</a></td><td>'+formatDate(board.createdAt)+'</td></tr>');
-                }
-            });
-        } else {
-            $('#alert-no-boards').show();
-        }
-    })
-    .always(function() {
-        $.unblockUI();
-    });
+        var myBoards = localStorage.getItem('leaderboards');
+        myBoards = (myBoards !== null) ? myBoards.split(',') : [];
+        
+        $.ajax({
+            url: '/ajax/myboards',
+            type: 'POST',
+            contentType: 'application/json',
+            dataType: 'json',
+            data: JSON.stringify({boards: myBoards}),
+        })
+        .done(function(response) {
+            if (Array.isArray(response) && response.length > 0) {
+                $('#myboards').html('');
+                $.each(response, function(i, board) {
+                    if (board.uuidAdmin && board.title && board.createdAt) {
+                        $('#myboards').append('<tr><td><a href="/leaderboard/'+board.uuidAdmin+'">'+board.title+'</a></td><td>'+formatDate(board.createdAt)+'</td></tr>');
+                    }
+                });
+            } else {
+                $('#alert-no-boards').show();
+            }
+        })
+        .always(function() {
+            $.unblockUI();
+        });
+    }
 });
 
 
