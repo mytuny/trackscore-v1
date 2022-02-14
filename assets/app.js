@@ -57,7 +57,7 @@ $('#feedback-btn-submit').on('click', function(event) {
 
 $('#form-feedback').on('submit', function(event) {
     event.preventDefault();
-    $('#feedbackModal .modal-content').block({ message: 'Sending...' });
+    
     var labelsChecked = $("input[name='labels']:checked",this);
     var labels = '';
     if (labelsChecked) {
@@ -71,7 +71,14 @@ $('#form-feedback').on('submit', function(event) {
     var email = $("input[name='feedback-email']",this).val();
     var message = $("textarea[name='feedback-message']",this).val();
 
+    if (message == '') {
+        $("textarea[name='feedback-message']",this).addClass('is-invalid');
+        return false;
+    }
+
     var data = {labels: labels, email: email, message: message};
+    
+    $('#feedbackModal .modal-content').block({ message: 'Sending...' });
 
     $.ajax({
         url: $(this).attr('action'),
@@ -94,6 +101,10 @@ $('#form-feedback').on('submit', function(event) {
     .always(function() {
         $('#feedbackModal .modal-content').unblock();
     });
+});
+
+$("textarea[name='feedback-message']").on('focusin', function() {
+    $(this).removeClass('is-invalid');
 });
 
 
