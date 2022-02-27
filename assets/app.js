@@ -15,6 +15,7 @@ import $ from 'jquery';
 import 'bootstrap';
 import 'block-ui';
 import Toastify from 'toastify-js';
+import copy from 'copy-to-clipboard';
 
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
@@ -105,6 +106,12 @@ $('#form-feedback').on('submit', function(event) {
 
 $("textarea[name='feedback-message']").on('focusin', function() {
     $(this).removeClass('is-invalid');
+});
+
+$('.clip-button').on('click', function(event) {
+    var target = $(this).data('clipboard-target');console.log(target);
+    copy($(target).val());
+    Toastify({text: "Copied!", className: "alert-success"}).showToast();
 });
 
 

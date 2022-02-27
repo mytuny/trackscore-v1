@@ -105,4 +105,18 @@ class HomeController extends AbstractController
 
         return $this->json($json);
     }
+
+    /**
+     * @Route("/embed/{uuid}", name="embed")
+     */
+    public function embed(string $uuid): Response
+    {
+        $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
+
+        $leaderboard = $repository->findOneBy(['uuidPublic' => $uuid]);
+
+        return $this->render('home/embed.html.twig', [
+            'leaderboard' => $leaderboard,
+        ]);
+    }
 }
