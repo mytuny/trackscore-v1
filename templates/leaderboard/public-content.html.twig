@@ -17,7 +17,7 @@
             <tbody>
                 {% for player in players %}
                 <tr>
-                    <th scope="row">{{ loop.index }}</th>
+                    <th scope="row">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</th>
                     <td>{{ player.fullName }}</td>
                     <td>
                         {% if player.getScore(leaderboard) %}
