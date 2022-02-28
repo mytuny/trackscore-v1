@@ -111,9 +111,19 @@ final class Leaderboard extends AbstractController
         }
 
         if (is_object($isPublic)) {
+            $players = $isPublic->getPlayers()->toArray();
+            
+            usort($players, function ($a, $b) use ($isPublic) {
+                $s1 = $a->getScore($isPublic)->getScore();
+                $s2 = $b->getScore($isPublic)->getScore();
+
+                return ($s1 > $s2) ? -1 : 1;
+            });
+
             // Show Admin Board
             return $this->render('leaderboard/public.html.twig', [
                 'leaderboard' => $isPublic,
+                'players' => $players
             ]);
         }
     }

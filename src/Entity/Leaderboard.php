@@ -52,6 +52,7 @@ class Leaderboard
 
     /**
      * @ORM\ManyToMany(targetEntity=Player::class, mappedBy="board")
+     * @ORM\OrderBy({"fullName" = "ASC"})
      */
     private $players;
 
