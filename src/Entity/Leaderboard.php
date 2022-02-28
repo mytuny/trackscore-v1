@@ -72,6 +72,11 @@ class Leaderboard
     private $score_format;
 
     /**
+     * @ORM\Column(type="string", columnDefinition="ENUM('up', 'down')")
+     */
+    private $score_sort;
+
+    /**
      * @ORM\Column(type="string", length=25, nullable=true)
      */
     private $score_unit;
@@ -245,6 +250,18 @@ class Leaderboard
     public function setScoreUnit(?string $score_unit): self
     {
         $this->score_unit = $score_unit;
+
+        return $this;
+    }
+
+    public function getScoreSort(): ?string
+    {
+        return $this->score_sort ?? 'up';
+    }
+
+    public function setScoreSort(string $score_sort): self
+    {
+        $this->score_sort = $score_sort;
 
         return $this;
     }

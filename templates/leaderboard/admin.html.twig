@@ -46,10 +46,18 @@
             {{ form_label(form.description, 'Description (Optional)') }}
             {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
         </div>
+        <div class="form-group">
+            <label for="">Score movement</label>
+            <select name="" id="" class="form-control">
+                <option value="up" {{ leaderboard.scoreSort == 'up' ? 'selected' : '' }}>UP (The higher the score the higher the ranking)</option>
+                <option value="down" {{ leaderboard.scoreSort == 'down' ? 'selected' : '' }}>DOWN (The lower the score the higher the ranking)</option>
+            </select>
+        </div>
         {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
     {{ form_end(form) }}
 
-    <br />
+    <hr />
+
 
     <section>
         <table class="table">
