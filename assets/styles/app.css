@@ -56,3 +56,53 @@ body {
 #feedback a:hover { 
     color: #ddd; 
 }
+
+.theme {
+    background: var(--background-color);
+    font-family: var(--body-font-family, 'Roboto', sans-serif) !important;
+    font-size: var(--body-font-size);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    color: var(--body-color);
+}
+
+.board-title {
+    font: var(--h1-font);
+    color: var(--primary-color);
+}
+
+.board-descrption {
+    color: var(--primary-color);
+}
+
+.board-table {
+    border: var(--border);
+    box-shadow: var(--secondary-shadow);
+    border-radius: var(--border-radius);
+    background-color: var(--board-background-color);
+    color: var(--primary-color);
+}
+
+.board-table .board-row:nth-child(even) {
+    background-color: rgba(0,0,0,.04);
+}
+
+.board-table .board-row:nth-child(odd) {
+    background-color: rgba(255,255,255,.06);
+}
+
+/**
+* Custom Theme: Dark
+**/
+.theme.dark {
+    --background-color: #1a0933;
+    --board-background-color: #1a0933;
+    --primary-color: #30ebd7;
+    --secondary-color: #7e55cd;
+    --primary-shadow: 0 0 1px rgba(50, 251, 226, 0.6), 0 0 3px rgba(50, 251, 226, 0.9), 0 0 0.5rem rgba(50, 251, 226, 0.3), 0 0 2rem rgba(50, 251, 226, 0.2);
+    --secondary-shadow: 0 0 1px rgba(216, 85, 205, 0.6), 0 0 3px rgba(216, 85, 205, 0.5), 0 0 0.5rem rgba(216, 85, 205, 0.3), 0 0 2rem rgba(216, 85, 205, 0.2);
+    --h1-font: 50px 'Montserrat', sans-serif;
+    --border: 1px solid var(--secondary-color);
+    --border-radius: 5px;
+    --body-font-family: 'Montserrat';
+}
