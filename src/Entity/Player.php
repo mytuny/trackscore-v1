@@ -89,7 +89,7 @@ class Player
         return $this->scores;
     }
 
-    public function getScore(Leaderboard $board): ?Score
+    public function getScore(Leaderboard $board): Score
     {
         if ($this->board->contains($board)) {
             $filteredScore = $this->scores->filter(function (Score $score) {
@@ -100,7 +100,7 @@ class Player
                 return $filteredScore->first();
             }
 
-            return null;
+            return new Score();
         }
     }
 
