@@ -83,6 +83,10 @@ body {
     color: var(--primary-color);
 }
 
+.board-row {
+    cursor: pointer;
+}
+
 .board-table .board-row:nth-child(even) {
     background-color: rgba(0,0,0,.04);
 }

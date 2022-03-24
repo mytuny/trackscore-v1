@@ -5,32 +5,23 @@
 
 <div class="board-container container content">
     
-    <section>
-        <table class="board-table table table-striped table-hover table-borderless">
-            <thead>
-                <tr>
-                <th scope="col">#</th>
-                <th scope="col">Name</th>
-                <th scope="col">Score</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for player in players %}
-                <tr class="board-row">
-                    <th class="board-row_position" scope="row">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</th>
-                    <td class="board-row_name">{{ player.fullName }}</td>
-                    <td class="board-row_score">
-                        {% if player.getScore(leaderboard) %}
-                        {{ player.getScore(leaderboard).getScore() | number_format(leaderboard.getScoreFormat()) }}
-                        {{ leaderboard.getScoreUnit() }}
-                        {% else %}
-                        --
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </section>
+    <div class="board-table list-group table-striped table-hover">
+        {% for player in players %}
+        <div class="board-row list-group-item">
+            <div class="row">
+                <div class="board-row_position col-sm-2">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</div>
+                <div class="board-row_name col-sm">{{ player.fullName }}</div>
+                <div class="board-row_score col-sm-3">
+                {% if player.getScore(leaderboard) %}
+                    {{ player.getScore(leaderboard).getScore() | number_format(leaderboard.getScoreFormat()) }}
+                    {{ leaderboard.getScoreUnit() }}
+                    {% else %}
+                    --
+                {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 
 </div>

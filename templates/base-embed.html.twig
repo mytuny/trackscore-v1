@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}{% endblock %} - TrackScoreOnline</title>
+        <title>Embedded Leaderboard - TrackScoreOnline</title>
         <meta name="description" content="An online tool for creating scoreboards and leaderboards. Fast, free and ideal for school, games and sport!">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
@@ -19,7 +19,7 @@
             gtag('config', 'G-GLVC5EKKJ3');
         </script>
     </head>
-    <body>
+    <body class="theme {{ leaderboard.getTheme() }}">
         
         {% block body %}{% endblock %}
 

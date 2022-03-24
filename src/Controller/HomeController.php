@@ -115,8 +115,11 @@ class HomeController extends AbstractController
 
         $leaderboard = $repository->findOneBy(['uuidPublic' => $uuid]);
 
+        $players = $leaderboard->getPlayers()->toArray();
+
         return $this->render('home/embed.html.twig', [
             'leaderboard' => $leaderboard,
+            'players' => $players,
         ]);
     }
 }
