@@ -53,6 +53,10 @@
                 <option value="down" {{ leaderboard.scoreSort == 'down' ? 'selected' : '' }}>DOWN (The lower the score the higher the ranking)</option>
             </select>
         </div>
+        <div class="form-group">
+            {{ form_label(form.theme, 'Theme') }}
+            {{ form_widget(form.theme, {'attr': {'class': 'form-control'}}) }}
+        </div>
         {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
     {{ form_end(form) }}
 

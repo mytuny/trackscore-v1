@@ -81,6 +81,11 @@ class Leaderboard
      */
     private $score_unit;
 
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $theme;
+
     public function __construct()
     {
         $this->players = new ArrayCollection();
@@ -262,6 +267,18 @@ class Leaderboard
     public function setScoreSort(string $score_sort): self
     {
         $this->score_sort = $score_sort;
+
+        return $this;
+    }
+
+    public function getTheme(): ?string
+    {
+        return $this->theme;
+    }
+
+    public function setTheme(string $theme): self
+    {
+        $this->theme = $theme;
 
         return $this;
     }

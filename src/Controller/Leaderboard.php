@@ -86,6 +86,12 @@ final class Leaderboard extends AbstractController
             $form = $this->createFormBuilder($isAdmin)
                 ->add('title', TextType::class)
                 ->add('description', TextareaType::class)
+                ->add('theme', ChoiceType::class, [
+                    'choices' => [
+                        'Default theme' => 'default',
+                        'Dark' => 'dark',
+                    ],
+                ])
                 ->add('submit', SubmitType::class, ['label' => 'Update'])
                 ->getForm()
             ;
