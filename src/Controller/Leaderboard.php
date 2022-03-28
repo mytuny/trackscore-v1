@@ -91,6 +91,7 @@ final class Leaderboard extends AbstractController
                         'Default theme' => 'default',
                         'Dark' => 'dark',
                         'Spring' => 'spring',
+                        'Handwrittn' => 'handwrittn',
                     ],
                 ])
                 ->add('submit', SubmitType::class, ['label' => 'Update'])
