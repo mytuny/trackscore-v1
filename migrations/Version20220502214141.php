@@ -26,6 +26,6 @@ final class Version20220502214141 extends AbstractMigration
     public function down(Schema $schema) : void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE leaderboard CHANGE theme theme VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NOT NULL');
+        $this->addSql('ALTER TABLE leaderboard CHANGE theme theme VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL');
     }
 }
