@@ -43,7 +43,7 @@ final class Leaderboard extends AbstractController
                     '2 decimal places (ex: 15.33)' => '2',
                 ],
             ])
-            ->add('score_unit', TextType::class)
+            ->add('score_unit', TextType::class, ['required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Next'])
             ->getForm()
         ;
