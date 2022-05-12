@@ -32,7 +32,7 @@ class LeaderboardControllerTest extends WebTestCase
         $form['form[title]'] = 'Test Title';
         $form['form[description]'] = 'Test Description';
         $form['form[score_format]'] = '0';
-        $form['form[score_unit]'] = 'OoO';
+        $form['form[score_unit]'] = 'pts';
         $form['form[public]'] = true;
 
         $crawler = $client->submit($form);
