@@ -14,7 +14,15 @@ jobs:
     defaults:
       run:
         working-directory: ./build
-    
+
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+
     strategy:
       matrix:
         os: [ubuntu-latest]
@@ -24,85 +32,88 @@ jobs:
       ENVIRONNMENT: prod
 
     steps:
-    - uses: actions/checkout@v2
-      with:
-        path: ./build
-    
-    - name: Check Composer Version
-      run: composer --version
-    
-    - name: Install PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: ${{ matrix.php }}
-        #extensions: intl #optional
-        #ini-values: "post_max_size=256M" #optional
-        
-    - name: Check PHP Version
-      run: php -v
-      
-    - name: Setup Node.js environment
-      uses: actions/setup-node@v2.4.0
-      #with:
-        #node-version: # optional
-        
-    - name: Check Node/NPM Versions
-      run: |
-        node -v
-        npm -v
-        
-    - name: Set Build Environnment
-      run: |
-        rm .env
-        echo "APP_ENV=${{ env.ENVIRONNMENT }}" >> .env
-        export APP_ENV=${{ env.ENVIRONNMENT }}
-        export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
-      
-    - name: Install dependencies (Development)
-      if: ${{ env.ENVIRONNMENT == 'dev' }}
-      run: composer install --prefer-dist --no-progress
+      - uses: actions/checkout@v2
+        with:
+          path: ./build
 
-    - name: Install dependencies (Production)
-      if: ${{ env.ENVIRONNMENT == 'prod' }}
-      run: composer install --prefer-dist --no-progress --no-dev --optimize-autoloader
-      
-    - name: Clear Symfony Cache
-      run: APP_ENV=${{ env.ENVIRONNMENT }} APP_DEBUG=0 php bin/console cache:clear
+      - name: Check Composer Version
+        run: composer --version
 
-    # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
-    # Docs: https://getcomposer.org/doc/articles/scripts.md
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          #extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_mysql, dom, filter, gd, iconv, json, mbstring
+          #ini-values: "post_max_size=256M" #optional
 
-    # - name: Run test suite
-    #   run: composer run-script test
-    
-    - name: Install NPM dependencies
-      run: npm install
+      - name: Check PHP Version
+        run: php -v
 
-    #- name: Install Webpack Encore (Production)
-    #  if: ${{ env.ENVIRONNMENT == 'prod' }}
-    #  run: npm install @symfony/webpack-encore@0.31.0 --dev
-      
-    - name: Build assets (Development)
-      if: ${{ env.ENVIRONNMENT == 'dev' }}
-      run: npm run dev
-      
-    - name: Build assets (Production)
-      if: ${{ env.ENVIRONNMENT == 'prod' }}
-      run: npm run build
-      
-    - name: Delete node_modules
-      run: rm -r ./node_modules
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v2.4.0
+        #with:
+          #node-version: # optional
 
-    - name: Delete var/
-      run: rm -r ./var
-      
-    - name: Create Artifact Archive File
-      run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
-      
-    - uses: actions/upload-artifact@master
-      with:
-        name: trackscore-artifact-${{ env.ENVIRONNMENT }}
-        path: ${{ github.workspace }}
+      - name: Check Node/NPM Versions
+        run: |
+          node -v
+          npm -v
+
+      - name: Set Build Environnment
+        run: |
+          rm .env
+          echo "APP_ENV=${{ env.ENVIRONNMENT }}" >> .env
+          export APP_ENV=${{ env.ENVIRONNMENT }}
+          export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
+
+      - name: Install dependencies (Development)
+        if: ${{ env.ENVIRONNMENT == 'dev' }}
+        run: composer install --prefer-dist --no-progress
+
+      - name: Install dependencies (Production)
+        if: ${{ env.ENVIRONNMENT == 'prod' }}
+        run: composer install --prefer-dist --no-progress --no-dev --optimize-autoloader
+
+      - name: Clear Symfony Cache
+        run: APP_ENV=${{ env.ENVIRONNMENT }} APP_DEBUG=0 php bin/console cache:clear
+
+      # Add a test script to composer.json, for instance: "test": "vendor/bin/phpunit"
+      # Docs: https://getcomposer.org/doc/articles/scripts.md
+
+      # - name: Run test suite
+      #   run: composer run-script test
+
+      - name: Install NPM dependencies
+        run: npm install
+
+      #- name: Install Webpack Encore (Production)
+      #  if: ${{ env.ENVIRONNMENT == 'prod' }}
+      #  run: npm install @symfony/webpack-encore@0.31.0 --dev
+
+      - name: Build assets (Development)
+        if: ${{ env.ENVIRONNMENT == 'dev' }}
+        run: npm run dev
+
+      - name: Build assets (Production)
+        if: ${{ env.ENVIRONNMENT == 'prod' }}
+        run: npm run build
+
+      - name: Run functionnal and unit tests
+        run: ./vendor/phpunit/phpunit/phpunit --testdox
+
+      - name: Delete node_modules
+        run: rm -r ./node_modules
+
+      - name: Delete var/
+        run: rm -r ./var
+
+      - name: Create Artifact Archive File
+        run: tar -czvf ${{ github.workspace }}/artifact.tar.gz ${{ github.workspace }}/build
+
+      - uses: actions/upload-artifact@master
+        with:
+          name: trackscore-artifact-${{ env.ENVIRONNMENT }}
+          path: ${{ github.workspace }}
   
   
   deploy:
