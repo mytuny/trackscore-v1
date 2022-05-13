@@ -99,7 +99,10 @@ jobs:
         run: npm run build
 
       - name: Run functionnal and unit tests
-        run: ./vendor/phpunit/phpunit/phpunit --testdox
+        run: |
+          php bin/console --env=test doctrine:database:create
+          php bin/console --env=test doctrine:schema:create
+          ./vendor/phpunit/phpunit/phpunit --testdox
 
       - name: Delete node_modules
         run: rm -r ./node_modules
