@@ -111,6 +111,10 @@ jobs:
     env:
       ENVIRONNMENT: test
 
+    defaults:
+      run:
+        working-directory: ./build
+
     services:
       mysql:
         image: mysql:5.7
@@ -130,7 +134,7 @@ jobs:
 
       - name: Remove vendor directory
         run: |
-          rm -rf ./build/vendor
+          rm -rf ./vendor
 
       - name: Install dependencies (test environnement)
         run: composer install --prefer-dist --no-progress
