@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Tests;
+
+use Doctrine\Common\Collections\ArrayCollection;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class LeaderboardControllerTest extends WebTestCase
+{
+    public function testLeaderboardCreate()
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/leaderboard/create');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('input[id=form_title]');
+        $this->assertSelectorExists('textarea[id=form_description]');
+        $this->assertSelectorExists('select[id=form_score_format]');
+        $this->assertSelectorExists('input[id=form_score_unit]');
+        $this->assertSelectorExists('input[id=form_public]');
+    }
+
+    public function testLeaderboardCreateSubmit()
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', '/leaderboard/create');
+
+        $form = $crawler->selectButton('Next')->form();
+
+        $form['form[title]'] = 'Test Title';
+        $form['form[description]'] = 'Test Description';
+        $form['form[score_format]'] = '0';
+        $form['form[score_unit]'] = 'pts';
+        $form['form[public]'] = true;
+
+        $crawler = $client->submit($form);
+
+        $this->assertResponseRedirects();
+
+        $crawler = $client->followRedirect();
+
+        $this->assertResponseIsSuccessful();
+
+        $form = $crawler->selectButton('Add')->form();
+
+        $fakePlayerName = 'Test Player';
+        $form['form[fullName]'] = $fakePlayerName;
+
+        $client->submit($form);
+
+        $this->assertResponseRedirects();
+        $crawler = $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+        $this->assertSelectorTextContains('td', $fakePlayerName);
+
+        $link = $crawler->selectLink('Next')->link();
+        $crawler = $client->click($link);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#share-visit1');
+        $this->assertSelectorExists('#share-visit1');
+
+        $crawler->selectLink('Visit')->each(function  ($elem, $idx) use ($client) {
+            $link = $elem->link();
+            $crawler = $client->click($link);
+
+            $this->assertResponseIsSuccessful();
+        });
+    }
+
+    public function testLeaderboardShow()
+    {
+        $client = static::createClient();
+
+        $leaderboardIds = $this->_createLeaderboard($client);
+
+        $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->public);
+
+        $fakeLeaderboardTitle = 'Test Title';
+        $fakeLeaderboardDesc = 'Test Description';
+        $fakePlayerName = 'Test Player';
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1.board-title', $fakeLeaderboardTitle);
+        $this->assertSelectorTextContains('p.board-descrption', $fakeLeaderboardDesc);
+        $this->assertSelectorTextContains('div.board-row_name', $fakePlayerName);
+    }
+
+    public function testLeaderboardDeletePlayer()
+    {
+        $client = static::createClient();
+
+        $leaderboardIds = $this->_createLeaderboard($client);
+
+        $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->admin . '/players');
+
+        $link = $crawler->selectLink('Delete')->link();
+        $client->click($link);
+
+        $fakePlayerName = 'Test Player';
+
+        $this->assertResponseRedirects();
+        $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+        $this->assertSelectorNotExists('td', $fakePlayerName);
+    }
+
+    public function testLeaderboardUpdatePlayerScore()
+    {
+        $client = static::createClient();
+
+        $leaderboardIds = $this->_createLeaderboard($client);
+
+        $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->admin);
+
+        $form = $crawler->selectButton('OK')->form();
+
+        $formUri = explode('leaderboard/', $form->getUri())[1];
+        echo $formUri;
+        $data = array();
+        $data['operation'] = 'add';
+        $data['value'] = '10';
+
+        $crawler = $client->request('POST', '/leaderboard/' . $formUri, $data);
+
+        $this->assertResponseIsSuccessful();
+    }
+
+    private function _createLeaderboard($client)
+    {
+        $crawler = $client->request('GET', '/leaderboard/create');
+
+        $form = $crawler->selectButton('Next')->form();
+
+        $form['form[title]'] = 'Test Title';
+        $form['form[description]'] = 'Test Description';
+        $form['form[score_format]'] = '0';
+        $form['form[score_unit]'] = 'pts';
+        $form['form[public]'] = true;
+
+        $client->submit($form);
+        $crawler = $client->followRedirect();
+
+        $form = $crawler->selectButton('Add')->form();
+
+        $fakePlayerName = 'Test Player';
+        $form['form[fullName]'] = $fakePlayerName;
+
+        $client->submit($form);
+        $crawler = $client->followRedirect();
+
+        $link = $crawler->selectLink('Next')->link();
+        $crawler = $client->click($link);
+
+        $ids = [];
+        $crawler->selectLink('Visit')->each(function  ($elem) use ($client, &$ids) {
+            $link = $elem->link();
+            $crawler = $client->click($link);
+
+            $ids[] = (new ArrayCollection(explode('/', $crawler->getUri())))->last();
+        });
+
+        return (object) [
+            'public' => $ids[0],
+            'admin' => $ids[1]
+        ];
+    }
+}
