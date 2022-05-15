@@ -15,14 +15,6 @@ jobs:
       run:
         working-directory: ./build
 
-    services:
-      mysql:
-        image: mysql:5.7
-        env:
-          MYSQL_ROOT_PASSWORD: root
-        ports:
-          - 3306:3306
-
     strategy:
       matrix:
         os: [ubuntu-latest]
@@ -98,12 +90,6 @@ jobs:
         if: ${{ env.ENVIRONNMENT == 'prod' }}
         run: npm run build
 
-      - name: Run functionnal and unit tests
-        run: |
-          php bin/console doctrine:database:create
-          php bin/console doctrine:schema:create
-          ./vendor/phpunit/phpunit/phpunit --testdox
-
       - name: Delete node_modules
         run: rm -r ./node_modules
 
@@ -118,12 +104,48 @@ jobs:
           name: trackscore-artifact-${{ env.ENVIRONNMENT }}
           path: ${{ github.workspace }}
   
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: build
+    env:
+      ENVIRONNMENT: test
+
+    services:
+      mysql:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+    
+    steps:
+      - uses: actions/download-artifact@master
+        with:
+          name: trackscore-artifact-prod
+          path: ${{ github.workspace }}
+
+      - name: Extract Artifact Archive File
+        run: tar -xvf ${{ github.workspace }}/artifact.tar.gz
+
+      - name: Remove vendor directory
+        run: |
+          rm -rf ./build/vendor
+
+      - name: Install dependencies (test environnement)
+        run: composer install --prefer-dist --no-progress
+
+      - name: Run functionnal and unit tests
+        run: |
+          php bin/console --env=test doctrine:database:create
+          php bin/console --env=test doctrine:schema:create
+          ./vendor/phpunit/phpunit/phpunit --testdox
   
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
     
-    needs: build
+    needs: [build, test]
     
     env:
       ENVIRONNMENT: prod
