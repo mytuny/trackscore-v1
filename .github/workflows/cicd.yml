@@ -148,8 +148,9 @@ jobs:
         run: |
           php bin/console --env=test doctrine:database:create
           php bin/console --env=test doctrine:schema:create
+          php bin/console --env=test doctrine:migrations:migrate
           ./vendor/phpunit/phpunit/phpunit --testdox
-  
+
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
