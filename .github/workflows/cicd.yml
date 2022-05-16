@@ -59,7 +59,7 @@ jobs:
           export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
 
       - name: Check Symfony requirements
-          run: composer require symfony/requirements-checker
+        run: composer require symfony/requirements-checker
 
       - name: Install dependencies (Development)
         if: ${{ env.ENVIRONNMENT == 'dev' }}
