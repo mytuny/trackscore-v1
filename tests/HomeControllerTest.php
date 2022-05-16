@@ -14,7 +14,7 @@ class HomeControllerTest extends WebTestCase
         $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextSame('h1', 'The Lightweight Online Scoreboards Maker');
+        $this->assertSelectorTextSame('h1', 'Simple Online Scoreboard and Leaderboard Maker');
         $this->assertSelectorExists('a', 'Create New Leaderboard');
     }
 
