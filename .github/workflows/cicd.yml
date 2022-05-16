@@ -58,9 +58,6 @@ jobs:
           export APP_ENV=${{ env.ENVIRONNMENT }}
           export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
 
-      - name: Check Symfony requirements
-        run: composer require symfony/requirements-checker
-
       - name: Install dependencies (Development)
         if: ${{ env.ENVIRONNMENT == 'dev' }}
         run: composer install --prefer-dist --no-progress
@@ -139,8 +136,10 @@ jobs:
         run: |
           rm -rf ./vendor
 
-      - name: Check Symfony requirements
-        run: composer require symfony/requirements-checker
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
 
       - name: Install dependencies (test environnement)
         run: composer install --prefer-dist --no-progress
