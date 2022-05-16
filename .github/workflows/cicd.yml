@@ -58,6 +58,9 @@ jobs:
           export APP_ENV=${{ env.ENVIRONNMENT }}
           export SYMFONY_ENV=${{ env.ENVIRONNMENT }}
 
+      - name: Check Symfony requirements
+          run: composer require symfony/requirements-checker
+
       - name: Install dependencies (Development)
         if: ${{ env.ENVIRONNMENT == 'dev' }}
         run: composer install --prefer-dist --no-progress
@@ -135,6 +138,9 @@ jobs:
       - name: Remove vendor directory
         run: |
           rm -rf ./vendor
+
+      - name: Check Symfony requirements
+        run: composer require symfony/requirements-checker
 
       - name: Install dependencies (test environnement)
         run: composer install --prefer-dist --no-progress
