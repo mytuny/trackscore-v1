@@ -156,15 +156,12 @@ jobs:
     
     needs: [build, test]
     
-    env:
-      ENVIRONNMENT: prod
-    
     steps:
     #- uses: actions/checkout@v2
     
     - uses: actions/download-artifact@master
       with:
-        name: trackscore-artifact-${{ env.ENVIRONNMENT }}
+        name: trackscore-artifact-prod
         path: ${{ github.workspace }}
         
     - name: Install SSH Key
