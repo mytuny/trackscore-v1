@@ -1,7 +1,5 @@
 <?php
 
-// src/Controller/Leaderboard.php
-
 namespace App\Controller;
 
 use App\Entity\Leaderboard as EntityLeaderboard;
@@ -15,13 +13,13 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Uid\Uuid;
 
 /**
  * @Route("/leaderboard")
  */
-final class Leaderboard extends AbstractController
+class LeaderboardController extends AbstractController
 {
     public const MAX_PLAYERS_LIMIT = 150;
 
