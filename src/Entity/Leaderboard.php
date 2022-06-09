@@ -62,17 +62,17 @@ class Leaderboard
     private $scores;
 
     /**
-     * @ORM\Column(type="boolean", nullable=true)
+     * @ORM\Column(type="boolean", nullable=true, options={"default":false})
      */
     private $public;
 
     /**
-     * @ORM\Column(type="integer", columnDefinition="ENUM('0', '1', '2')")
+     * @ORM\Column(type="string", columnDefinition="ENUM('0', '1', '2')", options={"default":"0"})
      */
     private $score_format;
 
     /**
-     * @ORM\Column(type="string", columnDefinition="ENUM('up', 'down')")
+     * @ORM\Column(type="string", columnDefinition="ENUM('up', 'down')", options={"default":"down"})
      */
     private $score_sort;
 
@@ -82,9 +82,11 @@ class Leaderboard
     private $score_unit;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255, nullable=true)
      */
     private $theme;
+
+
 
     public function __construct()
     {
