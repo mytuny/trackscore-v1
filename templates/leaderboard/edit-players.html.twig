@@ -74,7 +74,7 @@
                             {% if player.image is not empty %}
                                 <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image">
                             {% endif %}
-                            <a href="{{ path('leaderboard_edit_player', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}">
+                            <a href="{{ path('leaderboard_edit_player', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}" id="player-{{ player.id }}" class="players-list__fullname">
                                 {{ player.fullName }}
                             </a>
                         </td>

@@ -130,6 +130,61 @@ class LeaderboardControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
     }
 
+    public function testLeaderboardManagePlayers()
+    {
+        $client = static::createClient();
+
+        $leaderboardIds = $this->_createLeaderboard($client);
+
+        $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->admin . '/players');
+
+        $form = $crawler->selectButton('Add')->form();
+
+        $fakePlayerName = 'Test Player';
+        $form['form[fullName]'] = $fakePlayerName;
+
+        $crawler = $client->submit($form);
+
+        $this->assertResponseRedirects();
+        $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('div.players-list td a', $fakePlayerName);
+    }
+
+    public function testLeaderboardEditPlayer()
+    {
+        $client = static::createClient();
+
+        $leaderboardIds = $this->_createLeaderboard($client);
+
+        $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->admin . '/players');
+
+        $form = $crawler->selectButton('Add')->form();
+
+        $fakePlayerName = 'Test Player';
+        $form['form[fullName]'] = $fakePlayerName;
+
+        $client->submit($form);
+
+        $this->assertResponseRedirects();
+        $crawler = $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('div.players-list td a', $fakePlayerName);
+
+        $link = $crawler->selectLink($fakePlayerName)->link();
+        $crawler = $client->click($link);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('.card-header h4', 'Edit Player');
+        $this->assertInputValueSame('form[fullName]', $fakePlayerName);
+
+        $form = $crawler->selectButton('Save Changes')->form();
+        $client->submit($form);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+    }
+
     private function _createLeaderboard($client)
     {
         $crawler = $client->request('GET', '/leaderboard/create');
