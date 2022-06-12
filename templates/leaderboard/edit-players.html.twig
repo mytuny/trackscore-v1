@@ -70,7 +70,14 @@
                     {% for player in players %}
                     <tr>
                         <th scope="row">{{ loop.index }}</th>
-                        <td>{{ player.fullName }}</td>
+                        <td>
+                            {% if player.image is not empty %}
+                                <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image">
+                            {% endif %}
+                            <a href="{{ path('leaderboard_edit_player', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}" id="player-{{ player.id }}" class="players-list__fullname">
+                                {{ player.fullName }}
+                            </a>
+                        </td>
                         <td>
                             <a href="{{ path('leaderboard_player_delete', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}" class="btn -btn-sm btn-danger">Delete</a>
                         </td>

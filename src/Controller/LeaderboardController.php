@@ -1,7 +1,5 @@
 <?php
 
-// src/Controller/Leaderboard.php
-
 namespace App\Controller;
 
 use App\Entity\Leaderboard as EntityLeaderboard;
@@ -10,18 +8,24 @@ use App\Entity\Score;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Uid\Uuid;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use Symfony\Component\Validator\Constraints\File;
+use function foo\func;
 
 /**
  * @Route("/leaderboard")
  */
-final class Leaderboard extends AbstractController
+class LeaderboardController extends AbstractController
 {
     public const MAX_PLAYERS_LIMIT = 150;
 
@@ -186,6 +190,101 @@ final class Leaderboard extends AbstractController
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $leaderboard->getPlayers(),
             'leaderboard' => $leaderboard,
+        ]);
+    }
+
+    /**
+     * @Route("/{adminUuid}/players/{playerId}", name="leaderboard_edit_player")
+     */
+    public function editPlayer(string $adminUuid, int $playerId, Request $request, SluggerInterface $slugger)
+    {
+        // Retreive the leaderoard
+        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
+        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        if (!$leaderboard) {
+            throw $this->createNotFoundException('Invalid Board');
+        }
+
+        $players = $leaderboard->getPlayers();
+
+        $player = null;
+        foreach ($players as $p) {
+            if ($p->getId() == $playerId) {
+                $player = $p;
+                break;
+            }
+        }
+
+        if (!$player) {
+            throw $this->createNotFoundException('Unknown player!');
+        }
+
+        $builder = $this->createFormBuilder($player)
+            ->add('fullName', TextType::class)
+            ->add('newImage', FileType::class, [
+                'label' => 'Player image',
+                'required' => false,
+                'data_class' => null,
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5120k',
+                        'mimeTypes' => [
+                            'image/png',
+                            'image/jpeg',
+                            'image/svg+xml',
+                            'image/bmp',
+                        ],
+                        'mimeTypesMessage' => 'Please upload a valid image (png, jpg, jpeg, bmp, svg)'
+                    ])
+                ]
+            ])
+            ->add('image', HiddenType::class)
+            ->add('submit', SubmitType::class, ['label' => 'Save Changes'])
+        ;
+
+        $formEditPlayer = $builder->getForm();
+
+        $formEditPlayer->handleRequest($request);
+
+        if ($formEditPlayer->isSubmitted() && $formEditPlayer->isValid()) {
+            $updatedPlayer = $formEditPlayer->getData();
+            $image = $formEditPlayer->get('newImage')->getData();
+
+            if ($image) {
+
+                $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($filename);
+                $uniqueFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
+
+                $updatedPlayer->setImage($uniqueFilename);
+
+                // Do upload..
+                try {
+                    $image->move(
+                        $this->getParameter('uploads_dir'),
+                        $uniqueFilename
+                    );
+                } catch (FileException $e) {
+                    $this->addFlash('error', 'Upload Error: ' . $e->getMessage());
+                    $this->redirectToRoute('leaderboard_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+                }
+            }
+
+            // Update player
+            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager->persist($updatedPlayer);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Player Updated!');
+            $this->redirectToRoute('leaderboard_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+        }
+
+        return $this->render('leaderboard/player.html.twig', [
+            'player' => $player,
+            'leaderboard' => $leaderboard,
+            'formEditPlayer' => $formEditPlayer->createView(),
         ]);
     }
 

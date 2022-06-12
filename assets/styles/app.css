@@ -153,3 +153,10 @@ body {
     --body-font-family: 'Permanent Marker';
     background: url('/static/images/seamless_paper.jpg');
 }
+
+.players-list__image {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 8px;
+}

@@ -34,6 +34,11 @@ class Player
      */
     private $scores;
 
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    private $image;
+
     public function __construct()
     {
         $this->board = new ArrayCollection();
@@ -122,6 +127,18 @@ class Player
                 $score->setPlayer(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): self
+    {
+        $this->image = $image;
 
         return $this;
     }
