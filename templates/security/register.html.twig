@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+
+    {% for message in app.flashes('error') %}
+        <div class="container">
+            <div class="alert alert-danger text-center mb-3 alert-dismissible fade show">
+                {{ message }}
+            </div>
+        </div>
+    {% endfor %}
+
+    <section class="vh-100">
+        <div class="container-fluid">
+            <div class="row justify-content-center align-items-center h-100 d-flex">
+                <div class="col-md-9 col-lg-6 col-xl-5">
+                    <img src="{{ asset('static/images/draw2.webp') }}"
+                         class="img-fluid" alt="Sample image">
+                </div>
+                <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+                    <form method="post">
+                        <div class="f-flex flex-row align-items-center justify-content-center justify-content-lg-start">
+
+                            {% if app.user %}
+                                <div class="mb-3">
+                                    You are logged in as {{ app.user.username }}, <a href="{{ path('logout') }}">Logout</a>
+                                </div>
+                            {% endif %}
+
+                            {% if not app.user %}
+
+                            <h1 class="h3 mb-3 font-weight-normal">Register</h1>
+                            {{ form_start(form) }}
+                            <div class="form-outline mb-4">
+                                {{ form_label(form.email) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+
+                            <div class="form-outline mb-4">
+                                {{ form_label(form.password) }}
+                                {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+
+                            <div class="form-outline mb-4">
+                                <label for="inputPasswordVerif">Password verification</label>
+                                <input type="password" name="passVerif" id="inputPasswordVerif" class="form-control">
+                            </div>
+
+                            <div class="text-center text-lg-start mt-4 pt-2">
+                                <button type="submit" class="btn btn-primary btn-lg"
+                                        style="padding-left: 2.5rem; padding-right: 2.5rem;">Register</button>
+                            </div>
+                            {{ form_end(form) }}
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
