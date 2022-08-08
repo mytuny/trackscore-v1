@@ -34,6 +34,11 @@ class User implements UserInterface
      */
     private $password;
 
+    /**
+     * @ORM\OneToOne(targetEntity=PasswordResetToken::class, inversedBy="passwordResetToken")
+     */
+    private $passwordResetToken;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -110,5 +115,22 @@ class User implements UserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
+    }
+
+    public function getPasswordResetToken(): ?PasswordResetToken
+    {
+        return $this->passwordResetToken;
+    }
+
+    public function setPasswordResetToken(PasswordResetToken $passwordResetToken): self
+    {
+        $this->passwordResetToken = $passwordResetToken;
+
+        // set the owning side of the relation if necessary
+        if ($passwordResetToken->getUser() !== $this) {
+            $passwordResetToken->setUser($this);
+        }
+
+        return $this;
     }
 }
