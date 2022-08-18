@@ -90,6 +90,12 @@ class LeaderboardController extends AbstractController
             $form = $this->createFormBuilder($isAdmin)
                 ->add('title', TextType::class)
                 ->add('description', TextareaType::class)
+                ->add('scoreSort', ChoiceType::class, [
+                    'choices' => [
+                        'UP (The higher the score the higher the ranking)' => 'up',
+                        'DOWN (The lower the score the higher the ranking)' => 'down'
+                    ],
+                ])
                 ->add('theme', ChoiceType::class, [
                     'choices' => [
                         'Default theme' => 'default',

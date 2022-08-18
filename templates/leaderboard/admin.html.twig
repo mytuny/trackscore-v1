@@ -47,11 +47,8 @@
             {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
         </div>
         <div class="form-group">
-            <label for="">Score movement</label>
-            <select name="" id="" class="form-control">
-                <option value="up" {{ leaderboard.scoreSort == 'up' ? 'selected' : '' }}>UP (The higher the score the higher the ranking)</option>
-                <option value="down" {{ leaderboard.scoreSort == 'down' ? 'selected' : '' }}>DOWN (The lower the score the higher the ranking)</option>
-            </select>
+            {{ form_label(form.scoreSort, 'Score movement') }}
+            {{ form_widget(form.scoreSort, {'attr': {'class': 'form-control'}}) }}
         </div>
         <div class="form-group">
             {{ form_label(form.theme, 'Theme') }}
