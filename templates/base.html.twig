@@ -54,60 +54,6 @@
 
         {% block body %}{% endblock %}
 
-        <div id="feedback">
-            <a href="#" data-toggle="modal" data-target="#feedbackModal">Feedback</a>
-        </div>
-        
-        <!-- Modal -->
-        <div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog" aria-labelledby="feedbackModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="feedbackModalLabel">Feedback</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form id="form-feedback" action="/feedback" method="POST">
-                        <div class="form-group">
-                            <label for="feedback-labels">Categories</label> <br />
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" id="inlineCheckbox1" name="labels" value="idea">
-                                <label class="form-check-label" for="inlineCheckbox1">Idea</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" id="inlineCheckbox2" name="labels" value="comment">
-                                <label class="form-check-label" for="inlineCheckbox2">Comment</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" id="inlineCheckbox3" name="labels" value="error">
-                                <label class="form-check-label" for="inlineCheckbox3">Error</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" id="inlineCheckbox4" name="labels" value="other">
-                                <label class="form-check-label" for="inlineCheckbox4">Other</label>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="feedback-email">Email (optional)</label>
-                            <input type="email" class="form-control" id="feedback-email" name="feedback-email" placeholder="Your email">
-                            <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
-                        </div>
-                        <div class="form-group">
-                            <label for="feedback-message">Message</label>
-                            <textarea class="form-control" id="feedback-message" name="feedback-message" rows="3"></textarea>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" id="feedback-btn-submit">Send</button>
-                </div>
-                </div>
-            </div>
-        </div>
-
         <footer class="pt-4 my-md-5 pt-md-5 border-top">
             <div class="row text-center">
                 <div class="col-6 col-md">

@@ -53,68 +53,11 @@ function copyToClipboard(elemId) {
     document.execCommand("copy");
 }
 
-$('#feedback-btn-submit').on('click', function(event) {
-    $('#form-feedback').trigger('submit');
-});
-
-$('#form-feedback').on('submit', function(event) {
-    event.preventDefault();
-    
-    var labelsChecked = $("input[name='labels']:checked",this);
-    var labels = '';
-    if (labelsChecked) {
-        var labelsArray = [];
-        $.each(labelsChecked, function(i, elem) {
-            labelsArray.push($(elem).val());
-        });
-        labels = labelsArray.join(',');
-    }
-
-    var email = $("input[name='feedback-email']",this).val();
-    var message = $("textarea[name='feedback-message']",this).val();
-
-    if (message == '') {
-        $("textarea[name='feedback-message']",this).addClass('is-invalid');
-        return false;
-    }
-
-    var data = {labels: labels, email: email, message: message};
-    
-    $('#feedbackModal .modal-content').block({ message: 'Sending...' });
-
-    $.ajax({
-        url: $(this).attr('action'),
-        type: $(this).attr('method'),
-        contentType: 'application/json',
-        data: JSON.stringify(data),
-    })
-    .done(function() {
-        $.each(labelsChecked, function(i,e) {
-            $(e).prop('checked', false);
-        });
-        $("input[name='feedback-email']").val('');
-        $("textarea[name='feedback-message']").val('');
-        $('#feedbackModal').modal('hide');
-        Toastify({text: "Thank you!", className: "alert-success"}).showToast();
-    })
-    .fail(function() {
-        Toastify({text: "Something went wrong!", className: "alert-danger"}).showToast();
-    })
-    .always(function() {
-        $('#feedbackModal .modal-content').unblock();
-    });
-});
-
-$("textarea[name='feedback-message']").on('focusin', function() {
-    $(this).removeClass('is-invalid');
-});
-
 $('.clip-button').on('click', function(event) {
     var target = $(this).data('clipboard-target');console.log(target);
     copy($(target).val());
     Toastify({text: "Copied!", className: "alert-success"}).showToast();
 });
-
 
 $(document).ready(function() {
     if ($('#myboards').length) {
@@ -147,6 +90,7 @@ $(document).ready(function() {
         });
     }
 
+    // Render Feedback.js Button
     new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
 });
 
