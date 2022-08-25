@@ -814,6 +814,11 @@
     "lodash" "^4.17.19"
     "to-fast-properties" "^2.0.0"
 
+"@betahuhn/feedback-js@^2.1.14":
+  "integrity" "sha512-MLlQV6AyK69qvLJaG8H3eFZqERSdKBEcXPQ/mGlwiaySNO0h7gy/mr29dxofg29KkYv/SaIEGWXAp5k3yksUVw=="
+  "resolved" "https://registry.npmjs.org/@betahuhn/feedback-js/-/feedback-js-2.1.14.tgz"
+  "version" "2.1.14"
+
 "@symfony/webpack-encore@^0.31.0":
   "integrity" "sha512-EBYk8YYi26izrBBeH3mPFIQjvZY8ga1e+Rwm9Awc99ZXlU4oF6upppR301xesoCQxoSw2Rx7N8X42zyVcgMt6g=="
   "resolved" "https://registry.npmjs.org/@symfony/webpack-encore/-/webpack-encore-0.31.0.tgz"

@@ -52,7 +52,7 @@ class HomeController extends AbstractController
         $feedback = new Feedback();
         $data = json_decode($request->getContent(), true);
 
-        $feedback->setLabels($data['labels'] ?? '');
+        $feedback->setLabels($data['feedbackType'] ?? '');
         $feedback->setEmail($data['email'] ?? '');
         $feedback->setMessage($data['message'] ?? '');
         $feedback->setCreatedAt(new \DateTime('now'));
@@ -67,7 +67,7 @@ class HomeController extends AbstractController
         $entityManager->persist($feedback);
         $entityManager->flush();
 
-        return $this->json($feedback, Response::HTTP_CREATED);
+        return $this->json('OK', Response::HTTP_OK);
     }
 
     /**

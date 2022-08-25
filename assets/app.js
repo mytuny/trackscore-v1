@@ -16,6 +16,7 @@ import 'bootstrap';
 import 'block-ui';
 import Toastify from 'toastify-js';
 import copy from 'copy-to-clipboard';
+import Feedback from '@betahuhn/feedback-js';
 
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
@@ -145,6 +146,8 @@ $(document).ready(function() {
             $.unblockUI();
         });
     }
+
+    new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
 });
 
 
