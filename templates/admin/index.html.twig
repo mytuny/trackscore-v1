@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello AdminController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Hello Admin! ✅</h1>
+    <br />
+    <div class="row">
+        <div class="col-3">
+            Total users: <strong style="font-size: x-large">{{ usersCount }}</strong>
+        </div>
+        <div class="col-3">
+            Total boards: <strong style="font-size: x-large">{{ boardsCount }}</strong>
+        </div>
+        <div class="col-3">
+            Total feedbacks: <strong style="font-size: x-large">{{ feedbacksCount }}</strong>
+        </div>
+    </div>
+</div>
+{% endblock %}
