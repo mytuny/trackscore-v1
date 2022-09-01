@@ -13,13 +13,13 @@
     <br />
     <div class="row">
         <div class="col-3">
-            Total users: <strong style="font-size: x-large">{{ usersCount }}</strong>
+            Total users: <a href="{{ path('admin_users') }}"><strong style="font-size: x-large">{{ usersCount }}</strong></a>
         </div>
         <div class="col-3">
-            Total boards: <strong style="font-size: x-large">{{ boardsCount }}</strong>
+            Total boards: <a href="{{ path('admin_boards') }}"><strong style="font-size: x-large">{{ boardsCount }}</strong></a>
         </div>
         <div class="col-3">
-            Total feedbacks: <strong style="font-size: x-large">{{ feedbacksCount }}</strong>
+            Total feedbacks: <a href="{{ path('admin_feedbacks') }}"><strong style="font-size: x-large">{{ feedbacksCount }}</strong></a>
         </div>
     </div>
 </div>

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello AdminController!{% endblock %}
+
+{% block body %}
+
+    <div class="container-fluid">
+        <h1>Boards</h1>
+        <br />
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Admin</th>
+                <th scope="col">Public</th>
+                <th scope="col">Title</th>
+                <th scope="col">Visibility</th>
+                <th scope="col">Created</th>
+                <th scope="col">Updated</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for board in boards %}
+                <tr>
+                    <th scope="row">{{ board.id }}</th>
+                    <td>{{ board.uuidAdmin }}</td>
+                    <td>{{ board.uuidPublic }}</td>
+                    <td>{{ board.title }}</td>
+                    <td>{{ board.public ? 'public' : 'private' }}</td>
+                    <td>{{ board.createdAt | date("m-d-Y g:ia") }}</td>
+                    <td>{{ board.updatedAt | date("m-d-Y g:ia") }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+{% endblock %}
