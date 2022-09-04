@@ -4,9 +4,15 @@ namespace App\Controller;
 
 use App\Entity\Feedback;
 use App\Entity\Leaderboard;
+use App\Entity\Page;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -69,6 +75,84 @@ class AdminController extends AbstractController
 
         return $this->render('admin/feedbacks.html.twig', [
             'feedbacks' => $feedbacks,
+        ]);
+    }
+
+    /**
+     * @Route("/admin/pages", name="admin_pages")
+     */
+    public function pages(EntityManagerInterface $em): Response
+    {
+        $pagesRepo = $em->getRepository(Page::class);
+        $pages = $pagesRepo->findAll();
+
+        return $this->render('admin/pages/index.html.twig', [
+            'pages' => $pages,
+        ]);
+    }
+
+    /**
+     * @Route("/admin/pages/create", name="admin_pages_create")
+     */
+    public function pagesCreate(EntityManagerInterface $em, Request $request): Response
+    {
+        $page = new Page();
+        
+        $form = $this->createFormBuilder($page)
+            ->add('title', TextType::class)
+            ->add('permalink', TextType::class)
+            ->add('content', TextareaType::class, ['attr' => ['rows' => 10]])
+            ->add('published', CheckboxType::class, ['required' => false])
+            ->add('submit', SubmitType::class, ['label' => 'Save'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $page = $form->getData();
+
+            $em->persist($page);
+            $em->flush();
+
+            $this->addFlash('success', 'Page created!');
+            return $this->redirectToRoute('admin_pages');
+        }
+
+        return $this->render('admin/pages/create.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    /**
+     * @Route("/admin/pages/{page_id}/edit", name="admin_pages_edit")
+     */
+    public function pagesEdit(EntityManagerInterface $em, Request $request, int $page_id): Response
+    {
+        $pagesRepo = $em->getRepository(Page::class);
+        $page = $pagesRepo->findOneBy(['id' => $page_id]);
+
+        $form = $this->createFormBuilder($page)
+            ->add('title', TextType::class)
+            ->add('permalink', TextType::class)
+            ->add('content', TextareaType::class, ['attr' => ['rows' => 10]])
+            ->add('published', CheckboxType::class, ['required' => false])
+            ->add('submit', SubmitType::class, ['label' => 'Save'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $page = $form->getData();
+
+            $em->persist($page);
+            $em->flush();
+
+            $this->addFlash('success', 'Page updated!');
+            return $this->redirectToRoute('admin_pages_edit', ['page_id' => $page_id]);
+        }
+
+        return $this->render('admin/pages/edit.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }
