@@ -2,7 +2,7 @@
 
 namespace App\Tests;
 
-use PHPUnit\Framework\TestCase;
+use App\Entity\Page;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 class HomeControllerTest extends WebTestCase
@@ -36,5 +36,45 @@ class HomeControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextSame('h1', 'My Boards');
+    }
+
+    public function testPage(): void
+    {
+        $kernel = self::bootKernel();
+        $em = $kernel->getContainer()->get('doctrine')->getManager();
+
+        // Create Fake Page 
+        $permalink = 'test-page';
+        $title = 'Test Page';
+
+        $page = new Page();
+        $page->setTitle($title);
+        $page->setPermalink($permalink);
+        $page->setPublished(true);
+
+        $em->persist($page);
+        $em->flush();
+
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+
+        $client->request('GET', '/page/' . $permalink);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextSame('title', $title);
+    }
+
+    /**
+     * @group page
+     */
+    public function testPageNotFound(): void
+    {
+        $client = static::createClient();
+        
+        $client->request('GET', '/page/page-not-exist');
+        $responseCode = $client->getResponse()->getStatusCode();
+
+        $this->assertSame(404, $responseCode);
     }
 }
