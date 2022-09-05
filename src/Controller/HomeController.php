@@ -4,9 +4,11 @@ namespace App\Controller;
 
 use App\Entity\Feedback;
 use App\Entity\Leaderboard as LeaderboardEntity;
+use App\Entity\Page;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -121,5 +123,21 @@ class HomeController extends AbstractController
             'leaderboard' => $leaderboard,
             'players' => $players,
         ]);
+    }
+
+    /**
+     * @Route("/page/{permalink}", name="page")
+     */
+    public function page(string $permalink): Response
+    {
+        $repository = $this->getDoctrine()->getRepository(Page::class);
+
+        $page = $repository->findOneBy(['permalink' => $permalink]);
+
+        if (is_null($page) || !$page->getPublished()) {
+            throw $this->createNotFoundException();
+        }
+
+        return $this->render('home/page.html.twig', ['page' => $page]);
     }
 }

@@ -26,16 +26,16 @@
             <div class="container">
                 <div class="row">
                     <div class="col-5">
-                        <a class="h5 my-0 me-md-auto fw-normal" href="{{ absolute_url(path('home')) }}" style="text-decoration: none;">Track Score Online</a>
+                        <a class="h5 my-0 me-md-auto fw-normal" href="{{ absolute_url(path('home')) }}" style="text-decoration: none;">Track Score Online <small>(TSO)</small></a>
                     </div>
-                    {# <nav class="my-2 my-md-0 me-md-3"> #}
-                        {# <a class="p-2 text-dark" href="#">Home</a> #}
-                    {# </nav> #}
-                    <div class="col-4">
-                    {% if app.user %}
-                        Welcome {{ app.user.username }}, <a href="{{ path('logout') }}">Logout</a>
-                    {% endif %}
-                    </div>
+                    <nav class="col-3">
+                        <a class="p-2 text-dark" href="/page/about">About TSO</a>
+                    </nav>
+                    {# <div class="col-3"> #}
+                    {# {% if app.user %} #}
+                        {# Welcome {{ app.user.username }}, <a href="{{ path('logout') }}">Logout</a> #}
+                    {# {% endif %} #}
+                    {# </div> #}
                     <div class="col-3">
                         <div class="row">
                             <div class="col-6" style="padding: 0;">
