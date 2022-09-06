@@ -2,13 +2,13 @@
 
 namespace App\Entity;
 
-use App\Repository\PlayerRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
  * @ORM\Entity(repositoryClass=PlayerRepository::class)
+ * @ORM\HasLifecycleCallbacks
  */
 class Player
 {
@@ -125,6 +125,7 @@ class Player
             // set the owning side to null (unless already changed)
             if ($score->getPlayer() === $this) {
                 $score->setPlayer(null);
+                $score->setLeaderboard(null);
             }
         }
 
@@ -141,5 +142,20 @@ class Player
         $this->image = $image;
 
         return $this;
+    }
+
+    /**
+     * Gets triggered only on delete player.
+     *
+     * @ORM\PreRemove
+     */
+    public function onPreRemove()
+    {
+        $scores = $this->getScores();
+        if (empty($scores)) return;
+
+        foreach($scores as $score) {
+            $this->removeScore($score);
+        }
     }
 }
