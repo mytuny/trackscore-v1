@@ -79,6 +79,7 @@ class HomeController extends AbstractController
      */
     public function myBoards(Security $security): Response
     {
+        $userBoards = [];
         if ($security->getUser() instanceof UserInterface) {
             $userBoards = $security->getUser()->getLeaderboards();
         }
