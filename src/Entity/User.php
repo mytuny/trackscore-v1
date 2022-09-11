@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -38,6 +40,16 @@ class User implements UserInterface
      * @ORM\OneToOne(targetEntity=PasswordResetToken::class, inversedBy="passwordResetToken")
      */
     private $passwordResetToken;
+
+    /**
+     * @ORM\OneToMany(targetEntity=Leaderboard::class, mappedBy="user")
+     */
+    private $leaderboards;
+
+    public function __construct()
+    {
+        $this->leaderboards = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -129,6 +141,36 @@ class User implements UserInterface
         // set the owning side of the relation if necessary
         if ($passwordResetToken->getUser() !== $this) {
             $passwordResetToken->setUser($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Leaderboard[]
+     */
+    public function getLeaderboards(): Collection
+    {
+        return $this->leaderboards;
+    }
+
+    public function addLeaderboard(Leaderboard $leaderboard): self
+    {
+        if (!$this->leaderboards->contains($leaderboard)) {
+            $this->leaderboards[] = $leaderboard;
+            $leaderboard->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLeaderboard(Leaderboard $leaderboard): self
+    {
+        if ($this->leaderboards->removeElement($leaderboard)) {
+            // set the owning side to null (unless already changed)
+            if ($leaderboard->getUser() === $this) {
+                $leaderboard->setUser(null);
+            }
         }
 
         return $this;

@@ -22,7 +22,16 @@
             </tr>
         </thead>
         <tbody id="myboards">
-            
+            {% for board in boards %}
+            <tr>
+                <td>
+                    <a href="/leaderboard/{{ board.uuidAdmin }}">{{ board.title }}</a>
+                </td>
+                <td>
+                    {{ board.createdAt | date("m-d-Y") }}
+                </td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
 </main>
