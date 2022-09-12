@@ -19,6 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Generator\UrlGenerator;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\Uid\Uuid;
@@ -144,7 +145,7 @@ class SecurityController extends AbstractController
 
             // 3. Send an email with the reset link :)
 
-            $link = $this->generateUrl('password_reset_create', ['token' => $token]);
+            $link = $this->generateUrl('password_reset_create', ['token' => $token], UrlGenerator::ABSOLUTE_URL);
             $email = (new TemplatedEmail())
                 ->from('no-reply@trackscore.online')
                 ->to($recipient)
