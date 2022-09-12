@@ -86,6 +86,11 @@ class Leaderboard
      */
     private $theme;
 
+    /**
+     * @ORM\ManyToOne(targetEntity=User::class, inversedBy="leaderboards")
+     */
+    private $user;
+
 
 
     public function __construct()
@@ -281,6 +286,18 @@ class Leaderboard
     public function setTheme(string $theme): self
     {
         $this->theme = $theme;
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): self
+    {
+        $this->user = $user;
 
         return $this;
     }

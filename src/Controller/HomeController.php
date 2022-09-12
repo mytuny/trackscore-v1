@@ -10,6 +10,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class HomeController extends AbstractController
@@ -75,21 +77,25 @@ class HomeController extends AbstractController
     /**
      * @Route("/myboards", name="myboards")
      */
-    public function myBoards(): Response
+    public function myBoards(Security $security): Response
     {
-        return $this->render('home/myboards.html.twig');
+        $userBoards = [];
+        if ($security->getUser() instanceof UserInterface) {
+            $userBoards = $security->getUser()->getLeaderboards();
+        }
+        return $this->render('home/myboards.html.twig', ['boards' => $userBoards]);
     }
 
     /**
      * @Route("/ajax/myboards", name="ajax-myboards", methods={"POST"})
      */
-    public function ajaxMBoards(Request $request): Response
+    public function ajaxMBoards(Request $request, Security $security): Response
     {
         $data = !empty($request->getContent()) ? json_decode($request->getContent(), true) : [];
 
         $json = [];
 
-        if (isset($data['boards'])) {
+        if (isset($data['boards']) && !($security->getUser() instanceof UserInterface)) {
             $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
 
             $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);

@@ -18,6 +18,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\Validator\Constraints\File;
 use function foo\func;
@@ -32,7 +34,7 @@ class LeaderboardController extends AbstractController
     /**
      * @Route("/create", name="leaderboard_create")
      */
-    public function create(Request $request)
+    public function create(Request $request, Security $security)
     {
         $leaderboard = new EntityLeaderboard();
 
@@ -56,6 +58,10 @@ class LeaderboardController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $leaderboard = $form->getData();
+            // Check if there is a user's session to set him as creator 
+            if ($security->getUser() instanceof UserInterface) {
+                $leaderboard->setUser($security->getUser());
+            }
             // Save the new leaderboard
             $entityManager = $this->getDoctrine()->getManager();
             $entityManager->persist($leaderboard);

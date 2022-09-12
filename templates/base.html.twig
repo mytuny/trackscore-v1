@@ -28,14 +28,9 @@
                     <div class="col-5">
                         <a class="h5 my-0 me-md-auto fw-normal" href="{{ absolute_url(path('home')) }}" style="text-decoration: none;">Track Score Online <small>(TSO)</small></a>
                     </div>
-                    <nav class="col-3">
+                    <nav class="col-2">
                         <a class="p-2 text-dark" href="/page/about">About TSO</a>
                     </nav>
-                    {# <div class="col-3"> #}
-                    {# {% if app.user %} #}
-                        {# Welcome {{ app.user.username }}, <a href="{{ path('logout') }}">Logout</a> #}
-                    {# {% endif %} #}
-                    {# </div> #}
                     <div class="col-3">
                         <div class="row">
                             <div class="col-6" style="padding: 0;">
@@ -47,6 +42,11 @@
                             </div>
                             {% endif %}
                         </div>
+                    </div>
+                    <div class="col-2">
+                    {% if app.user %}
+                        <a href="{{ path('logout') }}">Logout</a>
+                    {% endif %}
                     </div>
                 </div>
             </div>
