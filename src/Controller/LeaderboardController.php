@@ -42,6 +42,7 @@ class LeaderboardController extends AbstractController
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
             ->add('public', CheckboxType::class, ['required' => false])
+            ->add('commentable', CheckboxType::class, ['required' => false])
             ->add('score_format', ChoiceType::class, [
                 'choices' => [
                     'No decimal places' => '0',

@@ -91,6 +91,11 @@ class Leaderboard
      */
     private $user;
 
+    /**
+     * @ORM\Column(type="boolean", options={"default":false})
+     */
+    private $commentable;
+
 
 
     public function __construct()
@@ -298,6 +303,18 @@ class Leaderboard
     public function setUser(?User $user): self
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getCommentable(): ?bool
+    {
+        return $this->commentable;
+    }
+
+    public function setCommentable(bool $commentable): self
+    {
+        $this->commentable = $commentable;
 
         return $this;
     }
