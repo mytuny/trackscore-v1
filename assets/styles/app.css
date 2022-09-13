@@ -81,6 +81,7 @@ body {
     border-radius: var(--board-radius);
     background-color: var(--board-background-color);
     color: var(--primary-color);
+    margin-bottom: 2rem;
 }
 
 .board-row {
