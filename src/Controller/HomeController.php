@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard as LeaderboardEntity;
 use App\Entity\Page;
@@ -119,14 +120,18 @@ class HomeController extends AbstractController
      */
     public function embed(string $uuid): Response
     {
-        $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
+        $repository = $this->getDoctrine()->getRepository(Board::class);
 
-        $leaderboard = $repository->findOneBy(['uuidPublic' => $uuid]);
+        $board = $repository->findOneBy(['uuidPublic' => $uuid]);
 
-        $players = $leaderboard->getPlayers()->toArray();
+        if (!$board) {
+            throw $this->createNotFoundException('Board Not Found');
+        }
+
+        $players = $board->getPlayers()->toArray();
 
         return $this->render('home/embed.html.twig', [
-            'leaderboard' => $leaderboard,
+            'board' => $board,
             'players' => $players,
         ]);
     }
@@ -145,5 +150,15 @@ class HomeController extends AbstractController
         }
 
         return $this->render('home/page.html.twig', ['page' => $page]);
+    }
+
+    /**
+     * @Route("/products", name="products")
+     */
+    public function products(): Response
+    {
+        return $this->render('home/products.html.twig', [
+            'controller_name' => 'HomeController',
+        ]);
     }
 }

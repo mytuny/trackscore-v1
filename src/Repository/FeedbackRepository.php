@@ -20,15 +20,15 @@ class FeedbackRepository extends ServiceEntityRepository
     }
 
     // /**
-    //  * @return Feedback[] Returns an array of Feedback objects
+    //  * @return Page[] Returns an array of Feedback objects
     //  */
     /*
     public function findByExampleField($value)
     {
-        return $this->createQueryBuilder('f')
-            ->andWhere('f.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
-            ->orderBy('f.id', 'ASC')
+            ->orderBy('r.id', 'ASC')
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()
@@ -39,8 +39,8 @@ class FeedbackRepository extends ServiceEntityRepository
     /*
     public function findOneBySomeField($value): ?Feedback
     {
-        return $this->createQueryBuilder('f')
-            ->andWhere('f.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
             ->getQuery()
             ->getOneOrNullResult()

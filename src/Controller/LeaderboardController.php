@@ -2,9 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\Board;
 use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use App\Entity\Score;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -27,65 +29,31 @@ use function foo\func;
 /**
  * @Route("/leaderboard")
  */
-class LeaderboardController extends AbstractController
+class LeaderboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
+
+    public function __construct(EntityManagerInterface $em)
+    {
+        parent::__construct($em);
+    }
 
     /**
      * @Route("/create", name="leaderboard_create")
      */
     public function create(Request $request, Security $security)
     {
-        $leaderboard = new EntityLeaderboard();
-
-        $form = $this->createFormBuilder($leaderboard)
-            ->add('title', TextType::class)
-            ->add('description', TextareaType::class)
-            ->add('public', CheckboxType::class, ['required' => false])
-            ->add('commentable', CheckboxType::class, ['required' => false])
-            ->add('score_format', ChoiceType::class, [
-                'choices' => [
-                    'No decimal places' => '0',
-                    '1 decimal place (ex: 15.3)' => '1',
-                    '2 decimal places (ex: 15.33)' => '2',
-                ],
-            ])
-            ->add('score_unit', TextType::class, ['required' => false])
-            ->add('submit', SubmitType::class, ['label' => 'Next'])
-            ->getForm()
-        ;
-
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $leaderboard = $form->getData();
-            // Check if there is a user's session to set him as creator 
-            if ($security->getUser() instanceof UserInterface) {
-                $leaderboard->setUser($security->getUser());
-            }
-            // Save the new leaderboard
-            $entityManager = $this->getDoctrine()->getManager();
-            $entityManager->persist($leaderboard);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $leaderboard->getUuidAdmin()]);
-        }
-
-        return $this->render('leaderboard/create.html.twig', [
-            'form' => $form->createView(),
-        ]);
+        return parent::createBoard('leaderboard', $request, $security);
     }
 
     /**
      * @Route("/{uuid}", name="leaderboard_show")
      */
-    public function show(string $uuid, Request $request)
+    public function show(string $uuid, Request $request, EntityManagerInterface $em)
     {
-        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-
         // Check UUID: Admin or Public ?
-        $isAdmin = $repository->findOneBy(['uuidAdmin' => $uuid]);
-        $isPublic = $repository->findOneBy(['uuidPublic' => $uuid]);
+        $isAdmin = $this->repository->findOneBy(['uuidAdmin' => $uuid, 'type' => 'leaderboard']);
+        $isPublic = $this->repository->findOneBy(['uuidPublic' => $uuid, 'type' => 'leaderboard']);
 
         if (is_null($isAdmin) && is_null($isPublic)) {
             throw $this->createNotFoundException('Leaderboard Not Found');
@@ -93,46 +61,7 @@ class LeaderboardController extends AbstractController
 
         if (is_object($isAdmin)) {
             // Show Admin Board
-
-            $form = $this->createFormBuilder($isAdmin)
-                ->add('title', TextType::class)
-                ->add('description', TextareaType::class)
-                ->add('scoreSort', ChoiceType::class, [
-                    'choices' => [
-                        'UP (The higher the score the higher the ranking)' => 'up',
-                        'DOWN (The lower the score the higher the ranking)' => 'down'
-                    ],
-                ])
-                ->add('theme', ChoiceType::class, [
-                    'choices' => [
-                        'Default theme' => 'default',
-                        'Dark' => 'dark',
-                        'Spring' => 'spring',
-                        'Handwrittn' => 'handwrittn',
-                    ],
-                ])
-                ->add('submit', SubmitType::class, ['label' => 'Update'])
-                ->getForm()
-            ;
-
-            $form->handleRequest($request);
-
-            if ($form->isSubmitted() && $form->isValid()) {
-                $leaderboard = $form->getData();
-                // Update leaderboard
-                $entityManager = $this->getDoctrine()->getManager();
-                $entityManager->persist($leaderboard);
-                $entityManager->flush();
-
-                $this->addFlash('success', 'Leaderboard Updated!');
-
-                return $this->redirectToRoute('leaderboard_show', ['uuid' => $leaderboard->getUuidAdmin()]);
-            }
-
-            return $this->render('leaderboard/admin.html.twig', [
-                'leaderboard' => $isAdmin,
-                'form' => $form->createView(),
-            ]);
+            return $this->admin('leaderboard', $isAdmin, $request);
         }
 
         if (is_object($isPublic)) {
@@ -150,8 +79,8 @@ class LeaderboardController extends AbstractController
             });
 
             // Show Admin Board
-            return $this->render('leaderboard/public.html.twig', [
-                'leaderboard' => $isPublic,
+            return $this->render('board/leaderboard/public.html.twig', [
+                'board' => $isPublic,
                 'players' => $players,
             ]);
         }
@@ -163,8 +92,7 @@ class LeaderboardController extends AbstractController
     public function editPlayers(string $adminUuid, Request $request)
     {
         // Retreive the leaderoard
-        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
+        $leaderboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'leaderboard']);
 
         $newPlayer = new Player();
 
@@ -199,10 +127,10 @@ class LeaderboardController extends AbstractController
             return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('leaderboard/edit-players.html.twig', [
+        return $this->render('board/leaderboard/edit-players.html.twig', [
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $leaderboard->getPlayers(),
-            'leaderboard' => $leaderboard,
+            'board' => $leaderboard,
         ]);
     }
 
@@ -211,94 +139,7 @@ class LeaderboardController extends AbstractController
      */
     public function editPlayer(string $adminUuid, int $playerId, Request $request, SluggerInterface $slugger)
     {
-        // Retreive the leaderoard
-        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
-
-        if (!$leaderboard) {
-            throw $this->createNotFoundException('Invalid Board');
-        }
-
-        $players = $leaderboard->getPlayers();
-
-        $player = null;
-        foreach ($players as $p) {
-            if ($p->getId() == $playerId) {
-                $player = $p;
-                break;
-            }
-        }
-
-        if (!$player) {
-            throw $this->createNotFoundException('Unknown player!');
-        }
-
-        $builder = $this->createFormBuilder($player)
-            ->add('fullName', TextType::class)
-            ->add('newImage', FileType::class, [
-                'label' => 'Player image',
-                'required' => false,
-                'data_class' => null,
-                'mapped' => false,
-                'constraints' => [
-                    new File([
-                        'maxSize' => '5120k',
-                        'mimeTypes' => [
-                            'image/png',
-                            'image/jpeg',
-                            'image/svg+xml',
-                            'image/bmp',
-                        ],
-                        'mimeTypesMessage' => 'Please upload a valid image (png, jpg, jpeg, bmp, svg)'
-                    ])
-                ]
-            ])
-            ->add('image', HiddenType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Save Changes'])
-        ;
-
-        $formEditPlayer = $builder->getForm();
-
-        $formEditPlayer->handleRequest($request);
-
-        if ($formEditPlayer->isSubmitted() && $formEditPlayer->isValid()) {
-            $updatedPlayer = $formEditPlayer->getData();
-            $image = $formEditPlayer->get('newImage')->getData();
-
-            if ($image) {
-
-                $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
-                $safeFilename = $slugger->slug($filename);
-                $uniqueFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
-
-                $updatedPlayer->setImage($uniqueFilename);
-
-                // Do upload..
-                try {
-                    $image->move(
-                        $this->getParameter('uploads_dir'),
-                        $uniqueFilename
-                    );
-                } catch (FileException $e) {
-                    $this->addFlash('error', 'Upload Error: ' . $e->getMessage());
-                    $this->redirectToRoute('leaderboard_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
-                }
-            }
-
-            // Update player
-            $entityManager = $this->getDoctrine()->getManager();
-            $entityManager->persist($updatedPlayer);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Player Updated!');
-            $this->redirectToRoute('leaderboard_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
-        }
-
-        return $this->render('leaderboard/player.html.twig', [
-            'player' => $player,
-            'leaderboard' => $leaderboard,
-            'formEditPlayer' => $formEditPlayer->createView(),
-        ]);
+        return $this->editBoardPlayer('leaderboard', $adminUuid, $playerId, $request, $slugger);
     }
 
     /**
@@ -308,93 +149,7 @@ class LeaderboardController extends AbstractController
      */
     public function deletePlayer(string $adminUuid, int $playerId)
     {
-        // Retreive the leaderoard
-        $repository1 = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository1->findOneBy(['uuidAdmin' => $adminUuid]);
-        // Retreive the player
-        $repository2 = $this->getDoctrine()->getRepository(Player::class);
-        $player = $repository2->findOneBy(['id' => $playerId]);
-
-        $leaderboard->removePlayers($player);
-
-        $entityManager = $this->getDoctrine()->getManager();
-        $entityManager->remove($player);
-        $entityManager->persist($leaderboard);
-        $entityManager->flush();
-
-        $this->addFlash('success', 'Player Deleted!');
-
-        return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
-    }
-
-    /**
-     * Update/Add the score of a player in a leaderboard.
-     *
-     * @Route("/{adminUuid}/players/{playerId}/score", name="leaderboard_score_post", methods={"POST","HEAD"})
-     */
-    public function score(string $adminUuid, int $playerId, Request $request)
-    {
-        $operation = $request->request->get('operation');
-        $value = $request->request->get('value');
-
-        // Retreive the leaderoard
-        $repository1 = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository1->findOneBy(['uuidAdmin' => $adminUuid]);
-        // Retreive the player
-        $repository2 = $this->getDoctrine()->getRepository(Player::class);
-        $player = $repository2->findOneBy(['id' => $playerId]);
-
-        // Retreive the score
-        $repository3 = $this->getDoctrine()->getRepository(Score::class);
-        $score = $repository3->findOneBy([
-            'leaderboard' => $leaderboard->getId(),
-            'player' => $player->getId(),
-        ]);
-
-        if (is_null($score)) {
-            $score = new Score();
-            $score->setLeaderboard($leaderboard);
-            $score->setPlayer($player);
-            $score->setScore(0);
-        }
-
-        $oldScore = $score->getScore();
-        $newScore = $oldScore;
-
-        switch ($operation) {
-            case 'add':
-                $newScore = $oldScore + $value;
-
-                break;
-
-            case 'sub':
-                $newScore = $oldScore - $value;
-
-                break;
-
-            case 'set':
-                $newScore = $value;
-
-                break;
-
-            default:
-                $newScore = $oldScore;
-
-                break;
-        }
-
-        $score->setScore($newScore);
-
-        $entityManager = $this->getDoctrine()->getManager();
-        $entityManager->persist($score);
-        $entityManager->flush();
-
-        $data = [
-            'playerId' => $player->getId(),
-            'score' => $score->getScore(),
-        ];
-
-        return new JsonResponse($data);
+        return $this->editBoardDeletePlayer('leaderboard', $adminUuid, $playerId);
     }
 
     /**
@@ -402,12 +157,6 @@ class LeaderboardController extends AbstractController
      */
     public function share(string $adminUuid, Request $request)
     {
-        // Retreive the leaderoard
-        $repository = $this->getDoctrine()->getRepository(EntityLeaderboard::class);
-        $leaderboard = $repository->findOneBy(['uuidAdmin' => $adminUuid]);
-
-        return $this->render('leaderboard/share.html.twig', [
-            'leaderboard' => $leaderboard,
-        ]);
+        return parent::shareBoard('leaderboard', $adminUuid, $request);
     }
 }

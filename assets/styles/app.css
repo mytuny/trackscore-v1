@@ -71,7 +71,7 @@ body {
     color: var(--primary-color);
 }
 
-.board-descrption {
+.board-description {
     color: var(--primary-color);
 }
 
@@ -100,6 +100,14 @@ body {
 
 .board-table .board-row:nth-child(odd) {
     background-color: var(--board-background-row-odd);
+}
+
+.round-container {
+    background-color: var(--board-background-row-even);
+}
+
+.round-list-item {
+    background-color: var(--board-background-color);
 }
 
 /**

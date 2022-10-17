@@ -19,6 +19,7 @@ class LeaderboardControllerTest extends WebTestCase
         $this->assertSelectorExists('select[id=form_score_format]');
         $this->assertSelectorExists('input[id=form_score_unit]');
         $this->assertSelectorExists('input[id=form_public]');
+        $this->assertSelectorExists('input[id=form_commentable]');
     }
 
     public function testLeaderboardCreateSubmit()
@@ -34,6 +35,7 @@ class LeaderboardControllerTest extends WebTestCase
         $form['form[score_format]'] = '0';
         $form['form[score_unit]'] = 'pts';
         $form['form[public]'] = true;
+        $form['form[commentable]'] = false;
 
         $crawler = $client->submit($form);
 
@@ -85,7 +87,7 @@ class LeaderboardControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1.board-title', $fakeLeaderboardTitle);
-        $this->assertSelectorTextContains('p.board-descrption', $fakeLeaderboardDesc);
+        $this->assertSelectorTextContains('p.board-description', $fakeLeaderboardDesc);
         $this->assertSelectorTextContains('div.board-row_name', $fakePlayerName);
     }
 
@@ -119,13 +121,13 @@ class LeaderboardControllerTest extends WebTestCase
 
         $form = $crawler->selectButton('OK')->form();
 
-        $formUri = explode('leaderboard/', $form->getUri())[1];
+        $formUri = explode('board/', $form->getUri())[1];
         echo $formUri;
         $data = array();
         $data['operation'] = 'add';
         $data['value'] = '10';
 
-        $crawler = $client->request('POST', '/leaderboard/' . $formUri, $data);
+        $crawler = $client->request('POST', '/api/board/' . $formUri, $data);
 
         $this->assertResponseIsSuccessful();
     }
@@ -196,6 +198,7 @@ class LeaderboardControllerTest extends WebTestCase
         $form['form[score_format]'] = '0';
         $form['form[score_unit]'] = 'pts';
         $form['form[public]'] = true;
+        $form['form[commentable]'] = false;
 
         $client->submit($form);
         $crawler = $client->followRedirect();

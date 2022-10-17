@@ -1,0 +1,31 @@
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+  <h1 class="board-title display-4">{{ board.getTitle() }}</h1>
+  <p class="board-description lead">{{ board.getDescription() }}</p>
+</div>
+
+<div class="board-container container content">
+    
+    <div class="board-table list-group table-striped table-hover">
+        {% if board.layout in ['table', 'compact'] %}
+        {{ include('/board/scoreboard/public-content-layout-' ~ board.layout ~'.html.twig') }}
+        {% endif %}
+    </div>
+
+    {% if board.commentable %}
+    <div id="disqus_thread"></div>
+    <script>
+        var disqus_config = function () {
+        this.page.url = '{{ url("home") }}';  // Replace PAGE_URL with your page's canonical URL variable
+        this.page.identifier = '{{ board.getUuidPublic() }}'; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+        };
+        
+        (function() { // DON'T EDIT BELOW THIS LINE
+        var d = document, s = d.createElement('script');
+        s.src = 'https://trackscore.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    {% endif %}
+</div>

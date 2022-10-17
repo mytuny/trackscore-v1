@@ -20,15 +20,15 @@ class PasswordResetTokenRepository extends ServiceEntityRepository
     }
 
     // /**
-    //  * @return PasswordResetToken[] Returns an array of PasswordResetToken objects
+    //  * @return Round[] Returns an array of PasswordResetToken objects
     //  */
     /*
     public function findByExampleField($value)
     {
-        return $this->createQueryBuilder('p')
-            ->andWhere('p.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
-            ->orderBy('p.id', 'ASC')
+            ->orderBy('r.id', 'ASC')
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()
@@ -39,8 +39,8 @@ class PasswordResetTokenRepository extends ServiceEntityRepository
     /*
     public function findOneBySomeField($value): ?PasswordResetToken
     {
-        return $this->createQueryBuilder('p')
-            ->andWhere('p.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
             ->getQuery()
             ->getOneOrNullResult()

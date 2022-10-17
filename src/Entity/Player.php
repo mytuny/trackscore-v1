@@ -26,7 +26,7 @@ class Player
     private $fullName;
 
     /**
-     * @ORM\ManyToMany(targetEntity=Leaderboard::class, inversedBy="playersList")
+     * @ORM\ManyToMany(targetEntity=Board::class, inversedBy="playersList")
      */
     private $board;
 
@@ -64,14 +64,14 @@ class Player
     }
 
     /**
-     * @return Collection|Leaderboard[]
+     * @return Collection|Board[]
      */
     public function getBoard(): Collection
     {
         return $this->board;
     }
 
-    public function addBoard(Leaderboard $board): self
+    public function addBoard(Board $board): self
     {
         if (!$this->board->contains($board)) {
             $this->board[] = $board;
@@ -80,7 +80,7 @@ class Player
         return $this;
     }
 
-    public function removeBoard(Leaderboard $board): self
+    public function removeBoard(Board $board): self
     {
         $this->board->removeElement($board);
 
@@ -95,10 +95,10 @@ class Player
         return $this->scores;
     }
 
-    public function getScore(Leaderboard $board): Score
+    public function getScore(Board $board): Score
     {
         if ($this->board->contains($board)) {
-            $filteredScore = $this->scores->filter(function (Score $score) {
+            $filteredScore = $this->getScores()->filter(function (Score $score) {
                 return $score->getPlayer()->getId() === $this->getId();
             });
 
@@ -110,24 +110,26 @@ class Player
         }
     }
 
+    /**
+     * @return Collection|Score[]
+     */
+    public function getTotalScore(Board $board): Collection
+    {
+        if ($this->board->contains($board)) {
+            $currentPlayer = $this;
+            return $this->getScores()->filter(function (Score $score) use ($currentPlayer) {
+                return $score->getPlayer()->getId() === $currentPlayer->getId();
+            });
+        }
+
+        return new ArrayCollection();
+    }
+
     public function addScore(Score $score): self
     {
         if (!$this->scores->contains($score)) {
             $this->scores[] = $score;
             $score->setPlayer($this);
-        }
-
-        return $this;
-    }
-
-    public function removeScore(Score $score): self
-    {
-        if ($this->scores->removeElement($score)) {
-            // set the owning side to null (unless already changed)
-            if ($score->getPlayer() === $this) {
-                $score->setPlayer(null);
-                $score->setLeaderboard(null);
-            }
         }
 
         return $this;
@@ -143,20 +145,5 @@ class Player
         $this->image = $image;
 
         return $this;
-    }
-
-    /**
-     * Gets triggered only on delete player.
-     *
-     * @ORM\PreRemove
-     */
-    public function onPreRemove()
-    {
-        $scores = $this->getScores();
-        if (empty($scores)) return;
-
-        foreach($scores as $score) {
-            $this->removeScore($score);
-        }
     }
 }

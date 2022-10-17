@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Scoreboard Round{% endblock %}
+
+{% block body %}
+
+    <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+        <h1 class="display-4">Add Round</h1>
+    </div>
+
+    <div class="container content">
+        <div class="row">
+            <div class="col-sm col-lg" style="text-align: left;">
+                <a class="btn btn-outline-secondary" href="{{ path(board.type ~ '_show', {uuid: board.uuidAdmin}) }}">Back</a>
+            </div>
+        </div>
+        <br />
+        {{ form_start(form) }}
+        <div class="form-group">
+            <h5>Round name</h5>
+            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            <div class="form-error">
+                {{ form_errors(form.name) }}
+            </div>
+        </div>
+        <hr>
+        <h5>Round scores</h5>
+        <div class="row">
+        {% for player in board.getPlayers() %}
+            <div class="col-lg-6 col-md-6 col-sm-12 form-group round-add-player-score">
+                {{ player.fullName }}
+                <input type="text" name="player[{{ player.id }}]" class="form-control" value="{{ round.getScores() | filter(s => s.getPlayer().getId() == player.getId()) | map(m => m.getScore()) | first | default('0') }}">
+            </div>
+        {% endfor %}
+        </div>
+        <br />
+        {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+        {{ form_end(form) }}
+    </div>
+
+{% endblock %}

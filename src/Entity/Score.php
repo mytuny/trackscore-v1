@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ScoreRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -18,10 +20,10 @@ class Score
     private $id;
 
     /**
-     * @ORM\ManyToOne(targetEntity=Leaderboard::class, inversedBy="scores")
+     * @ORM\ManyToOne(targetEntity=Board::class, inversedBy="scores")
      * @ORM\JoinColumn(nullable=false)
      */
-    private $leaderboard;
+    private $board;
 
     /**
      * @ORM\ManyToOne(targetEntity=Player::class, inversedBy="scores")
@@ -34,19 +36,24 @@ class Score
      */
     private $score;
 
+    /**
+     * @ORM\ManyToOne(targetEntity=Round::class, inversedBy="scores")
+     */
+    private $round;
+
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getLeaderboard(): ?Leaderboard
+    public function getBoard(): ?Board
     {
-        return $this->leaderboard;
+        return $this->board;
     }
 
-    public function setLeaderboard(?Leaderboard $leaderboard): self
+    public function setBoard(?Board $board): self
     {
-        $this->leaderboard = $leaderboard;
+        $this->board = $board;
 
         return $this;
     }
@@ -71,6 +78,18 @@ class Score
     public function setScore(?float $score): self
     {
         $this->score = $score;
+
+        return $this;
+    }
+
+    public function getRound(): ?Round
+    {
+        return $this->round;
+    }
+
+    public function setRound(?Round $round): self
+    {
+        $this->round = $round;
 
         return $this;
     }
