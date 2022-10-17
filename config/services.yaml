@@ -5,6 +5,7 @@
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
     uploads_dir: '%kernel.project_dir%/public/uploads'
+    maintenance_file: '%kernel.project_dir%/public/.maintenance'
 
 services:
     # default configuration for services in *this* file
@@ -30,3 +31,10 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    App\EventListener\RequestListener:
+        arguments:
+            - '%maintenance_file%'
+            - '@twig'
+        tags:
+            - { name: kernel.event_listener, event: kernel.request }
