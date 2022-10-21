@@ -147,6 +147,9 @@ jobs:
       - name: Install dependencies (test environnement)
         run: composer install --prefer-dist --no-progress
 
+      - name: Fix Symfony Flex Moved Infrastructure Issue
+        run: composer update symfony/flex --no-plugins --no-scripts
+
       - name: Run functionnal and unit tests
         run: |
           php bin/console --env=test doctrine:database:create
