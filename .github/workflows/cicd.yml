@@ -65,6 +65,9 @@ jobs:
       - name: Install dependencies (Production)
         if: ${{ env.ENVIRONNMENT == 'prod' }}
         run: composer install --prefer-dist --no-progress --no-dev --optimize-autoloader
+      
+      - name: Fix Symfony Flex Moved Infrastructure Issue
+        run: composer update symfony/flex --no-plugins --no-scripts
 
       - name: Clear Symfony Cache
         run: APP_ENV=${{ env.ENVIRONNMENT }} APP_DEBUG=0 php bin/console cache:clear
