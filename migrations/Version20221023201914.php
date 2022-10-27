@@ -24,11 +24,8 @@ final class Version20221023201914 extends AbstractMigration
         $this->addSql('RENAME TABLE leaderboard TO board');
         $this->addSql('ALTER TABLE board ADD layout VARCHAR(255) DEFAULT NULL');
         $this->addSql('ALTER TABLE board ADD type ENUM("leaderboard", "scoreboard") DEFAULT "leaderboard"');
-        // $this->addSql('CREATE TABLE player_board (player_id INT NOT NULL, board_id INT NOT NULL, INDEX IDX_E724500199E6F5DF (player_id), INDEX IDX_E7245001E7EC5785 (board_id), PRIMARY KEY(player_id, board_id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
-        $this->addSql('CREATE TABLE round (id INT AUTO_INCREMENT NOT NULL, board_id INT DEFAULT NULL, name VARCHAR(255) DEFAULT NULL, INDEX IDX_C5EEEA34E7EC5785 (board_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
         $this->addSql('ALTER TABLE board ADD CONSTRAINT FK_58562B47A76ED395 FOREIGN KEY (user_id) REFERENCES user (id)');
-        // $this->addSql('ALTER TABLE player_board ADD CONSTRAINT FK_E724500199E6F5DF FOREIGN KEY (player_id) REFERENCES player (id) ON DELETE CASCADE');
-        // $this->addSql('ALTER TABLE player_board ADD CONSTRAINT FK_E7245001E7EC5785 FOREIGN KEY (board_id) REFERENCES board (id) ON DELETE CASCADE');
+        $this->addSql('CREATE TABLE round (id INT AUTO_INCREMENT NOT NULL, board_id INT NOT NULL, name VARCHAR(255) DEFAULT NULL, INDEX IDX_C5EEEA34E7EC5785 (board_id), PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8mb4 COLLATE `utf8mb4_unicode_ci` ENGINE = InnoDB');
         $this->addSql('ALTER TABLE round ADD CONSTRAINT FK_C5EEEA34E7EC5785 FOREIGN KEY (board_id) REFERENCES board (id) ON DELETE CASCADE');
         $this->addSql('RENAME TABLE player_leaderboard TO player_board');
         $this->addSql('ALTER TABLE player_board CHANGE leaderboard_id board_id INT NOT NULL');
