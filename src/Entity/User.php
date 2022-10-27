@@ -43,9 +43,9 @@ class User implements UserInterface
     private $passwordResetToken;
 
     /**
-     * @ORM\OneToMany(targetEntity=Leaderboard::class, mappedBy="user")
+     * @ORM\OneToMany(targetEntity=Board::class, mappedBy="user")
      */
-    private $leaderboards;
+    private $boards;
 
     /**
      * @ORM\Column(type="datetime")
@@ -54,7 +54,7 @@ class User implements UserInterface
 
     public function __construct()
     {
-        $this->leaderboards = new ArrayCollection();
+        $this->boards = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -153,29 +153,29 @@ class User implements UserInterface
     }
 
     /**
-     * @return Collection|Leaderboard[]
+     * @return Collection|Board[]
      */
-    public function getLeaderboards(): Collection
+    public function getBoards(): Collection
     {
-        return $this->leaderboards;
+        return $this->boards;
     }
 
-    public function addLeaderboard(Leaderboard $leaderboard): self
+    public function addBoard(Board $board): self
     {
-        if (!$this->leaderboards->contains($leaderboard)) {
-            $this->leaderboards[] = $leaderboard;
-            $leaderboard->setUser($this);
+        if (!$this->boards->contains($board)) {
+            $this->boards[] = $board;
+            $board->setUser($this);
         }
 
         return $this;
     }
 
-    public function removeLeaderboard(Leaderboard $leaderboard): self
+    public function removeBoard(Board $board): self
     {
-        if ($this->leaderboards->removeElement($leaderboard)) {
+        if ($this->boards->removeElement($board)) {
             // set the owning side to null (unless already changed)
-            if ($leaderboard->getUser() === $this) {
-                $leaderboard->setUser(null);
+            if ($board->getUser() === $this) {
+                $board->setUser(null);
             }
         }
 

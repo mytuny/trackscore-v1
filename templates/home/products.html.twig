@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choose Board Type{% endblock %}
+
+{% block body %}
+
+    <main class="container-sm">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Leaderboard</h5>
+                        <p class="card-text">Simple ranking list of scores of the leading competitors.</p>
+                        <a href="{{ path('leaderboard_create') }}" class="btn btn-primary">Go</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Scoreboard</h5>
+                        <p class="card-text">Same as a leaderboard except it supports multiple rounds.</p>
+                        <a href="{{ path('scoreboard_create') }}" class="btn btn-primary">Go</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+{% endblock %}

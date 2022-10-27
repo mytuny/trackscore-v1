@@ -1,14 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Latest Public Leaderboards{% endblock %}
+{% block title %}Latest Public Boards{% endblock %}
 
 {% block body %}
 
 <main class="container">
     <div class="latest-header text-center">
-        <h1>Latest Leaderboards</h1>
+        <h1>Latest Boards</h1>
         <p>
-        These are the latest created leaderboards.
+        These are the latest created public boards.
         </p>
     </div>
     <table class="table table-light table-striped table-hover table-bordered">
@@ -19,10 +19,10 @@
             </tr>
         </thead>
         <tbody>
-            {% for scoreboard in scoreboards %}
+            {% for board in boards %}
             <tr>
                 <th scope="row" width="50">{{ loop.index }}</th>
-                <td><a href="{{ absolute_url(path('leaderboard_show', {uuid: scoreboard.uuidPublic})) }}" class="scoreboard-latest__link">{{ scoreboard.title }}</a></td>
+                <td><a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidPublic})) }}" class="scoreboard-latest__link">{{ board.title }}</a></td>
             </tr>
             {% endfor %}
         </tbody>

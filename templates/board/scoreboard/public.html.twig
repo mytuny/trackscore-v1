@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ leaderboard.getTitle() }} | TrackScoreOnline</title>
+        <title>{{ board.getTitle() }} | TrackScoreOnline</title>
         <meta name="description" content="An online tool for creating scoreboards and leaderboards. Fast, free and ideal for school, games and sport!">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
@@ -20,7 +20,7 @@
             gtag('config', 'G-GLVC5EKKJ3');
         </script>
     </head>
-    <body class="theme {{ leaderboard.getTheme() }}">
+    <body class="theme {{ board.getTheme() }}">
         <header class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
             <div class="container">
                 <div class="row">
@@ -47,7 +47,7 @@
 
 
 
-        {{ include('/leaderboard/public-content.html.twig') }}
+        {{ include('/board/scoreboard/public-content.html.twig') }}
 
 
 

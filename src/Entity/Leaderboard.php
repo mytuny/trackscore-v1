@@ -96,12 +96,18 @@ class Leaderboard
      */
     private $commentable;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Round::class, mappedBy="board")
+     */
+    private $rounds;
+
 
 
     public function __construct()
     {
         $this->players = new ArrayCollection();
         $this->scores = new ArrayCollection();
+        $this->rounds = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -315,6 +321,36 @@ class Leaderboard
     public function setCommentable(bool $commentable): self
     {
         $this->commentable = $commentable;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Round[]
+     */
+    public function getRounds(): Collection
+    {
+        return $this->rounds;
+    }
+
+    public function addRound(Round $round): self
+    {
+        if (!$this->rounds->contains($round)) {
+            $this->rounds[] = $round;
+            $round->setBoard($this);
+        }
+
+        return $this;
+    }
+
+    public function removeRound(Round $round): self
+    {
+        if ($this->rounds->removeElement($round)) {
+            // set the owning side to null (unless already changed)
+            if ($round->getBoard() === $this) {
+                $round->setBoard(null);
+            }
+        }
 
         return $this;
     }

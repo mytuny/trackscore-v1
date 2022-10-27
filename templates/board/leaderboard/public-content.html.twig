@@ -1,6 +1,6 @@
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-  <h1 class="board-title display-4">{{ leaderboard.getTitle() }}</h1>
-  <p class="board-descrption lead">{{ leaderboard.getDescription() }}</p>
+  <h1 class="board-title display-4">{{ board.getTitle() }}</h1>
+  <p class="board-description lead">{{ board.getDescription() }}</p>
 </div>
 
 <div class="board-container container content">
@@ -17,9 +17,9 @@
                     {{ player.fullName }}
                 </div>
                 <div class="board-row_score col-sm-3">
-                {% if player.getScore(leaderboard) %}
-                    {{ player.getScore(leaderboard).getScore() | number_format(leaderboard.getScoreFormat()) }}
-                    {{ leaderboard.getScoreUnit() }}
+                {% if player.getScore(board) %}
+                    {{ player.getScore(board).getScore() | number_format(board.getScoreFormat()) }}
+                    {{ board.getScoreUnit() }}
                     {% else %}
                     --
                 {% endif %}
@@ -29,12 +29,12 @@
         {% endfor %}
     </div>
 
-    {% if leaderboard.commentable %}
+    {% if board.commentable %}
     <div id="disqus_thread"></div>
     <script>
         var disqus_config = function () {
         this.page.url = '{{ url("home") }}';  // Replace PAGE_URL with your page's canonical URL variable
-        this.page.identifier = '{{ leaderboard.getUuidPublic() }}'; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+        this.page.identifier = '{{ board.getUuidPublic() }}'; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
         };
         
         (function() { // DON'T EDIT BELOW THIS LINE

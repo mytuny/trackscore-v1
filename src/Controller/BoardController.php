@@ -1,0 +1,248 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Board;
+use App\Entity\Leaderboard as EntityLeaderboard;
+use App\Entity\Player;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use Symfony\Component\Validator\Constraints\File;
+
+class BoardController extends AbstractController
+{
+    protected $repository;
+
+    public function __construct(EntityManagerInterface $em)
+    {
+        $this->repository = $em->getRepository(Board::class);
+    }
+
+    public function createBoard(string $type, Request $request, Security $security)
+    {
+        $board = new Board($type);
+
+        $form = $this->createFormBuilder($board)
+            ->add('title', TextType::class)
+            ->add('description', TextareaType::class)
+            ->add('public', CheckboxType::class, ['required' => false])
+            ->add('commentable', CheckboxType::class, ['required' => false])
+            ->add('score_format', ChoiceType::class, [
+                'choices' => [
+                    'No decimal places' => '0',
+                    '1 decimal place (ex: 15.3)' => '1',
+                    '2 decimal places (ex: 15.33)' => '2',
+                ],
+            ])
+            ->add('score_unit', TextType::class, ['required' => false])
+            ->add('submit', SubmitType::class, ['label' => 'Next'])
+            ->getForm()
+        ;
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $board = $form->getData();
+            // Check if there is a user's session to set him as creator
+            if ($security->getUser() instanceof UserInterface) {
+                $board->setUser($security->getUser());
+            }
+            // Save the new leaderboard
+            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager->persist($board);
+            $entityManager->flush();
+
+            return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $board->getUuidAdmin()]);
+        }
+
+        return $this->render('board/'. $type .'/create.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    public function shareBoard(string $type, string $adminUuid, Request $request)
+    {
+        $leaderboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        return $this->render('board/'. $type .'/share.html.twig', [
+            'board' => $leaderboard,
+        ]);
+    }
+
+    public function editBoardPlayer(string $type, string $adminUuid, int $playerId, Request $request, SluggerInterface $slugger)
+    {
+        // Retrieve the board
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        if (!$board) {
+            throw $this->createNotFoundException('Invalid Board');
+        }
+
+        $players = $board->getPlayers();
+
+        $player = null;
+        foreach ($players as $p) {
+            if ($p->getId() == $playerId) {
+                $player = $p;
+                break;
+            }
+        }
+
+        if (!$player) {
+            throw $this->createNotFoundException('Unknown player!');
+        }
+
+        $builder = $this->createFormBuilder($player)
+            ->add('fullName', TextType::class)
+            ->add('newImage', FileType::class, [
+                'label' => 'Player image',
+                'required' => false,
+                'data_class' => null,
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5120k',
+                        'mimeTypes' => [
+                            'image/png',
+                            'image/jpeg',
+                            'image/svg+xml',
+                            'image/bmp',
+                        ],
+                        'mimeTypesMessage' => 'Please upload a valid image (png, jpg, jpeg, bmp, svg)'
+                    ])
+                ]
+            ])
+            ->add('image', HiddenType::class)
+            ->add('submit', SubmitType::class, ['label' => 'Save Changes'])
+        ;
+
+        $formEditPlayer = $builder->getForm();
+
+        $formEditPlayer->handleRequest($request);
+
+        if ($formEditPlayer->isSubmitted() && $formEditPlayer->isValid()) {
+            $updatedPlayer = $formEditPlayer->getData();
+            $image = $formEditPlayer->get('newImage')->getData();
+
+            if ($image) {
+
+                $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($filename);
+                $uniqueFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
+
+                $updatedPlayer->setImage($uniqueFilename);
+
+                // Do upload..
+                try {
+                    $image->move(
+                        $this->getParameter('uploads_dir'),
+                        $uniqueFilename
+                    );
+                } catch (FileException $e) {
+                    $this->addFlash('error', 'Upload Error: ' . $e->getMessage());
+                    $this->redirectToRoute($type . '_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+                }
+            }
+
+            // Update player
+            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager->persist($updatedPlayer);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Player Updated!');
+            $this->redirectToRoute($type . '_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+        }
+
+        return $this->render('board/'. $type .'/player.html.twig', [
+            'player' => $player,
+            'board' => $board,
+            'formEditPlayer' => $formEditPlayer->createView(),
+        ]);
+    }
+
+    public function editBoardDeletePlayer(string $type, string $adminUuid, int $playerId)
+    {
+        // Retreive the board
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => $type]);
+        // Retreive the player
+        $playerRepository = $this->getDoctrine()->getRepository(Player::class);
+        $player = $playerRepository->findOneBy(['id' => $playerId]);
+
+        $board->removePlayers($player);
+
+        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager->remove($player);
+        $entityManager->persist($board);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Player Deleted!');
+
+        return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $adminUuid]);
+    }
+
+    public function admin(string $type, Board $board, Request $request)
+    {
+        $form = $this->createFormBuilder($board)
+            ->add('title', TextType::class)
+            ->add('description', TextareaType::class)
+            ->add('scoreSort', ChoiceType::class, [
+                'choices' => [
+                    'UP (The higher the score the higher the ranking)' => 'up',
+                    'DOWN (The lower the score the higher the ranking)' => 'down'
+                ],
+            ])
+            ->add('theme', ChoiceType::class, [
+                'choices' => [
+                    'Default theme' => 'default',
+                    'Dark' => 'dark',
+                    'Spring' => 'spring',
+                    'Handwrittn' => 'handwrittn',
+                ],
+            ])
+            ->add('submit', SubmitType::class, ['label' => 'Update'])
+        ;
+
+        if ($board->getType() == 'scoreboard') {
+            $form->add('layout', ChoiceType::class, [
+                'choices' => [
+                    'Table layout' => 'table',
+                    'Compact layout' => 'compact',
+                ]
+            ]);
+        }
+
+        $form = $form->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $board = $form->getData();
+            // Update board
+            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager->persist($board);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Board updated!');
+
+            return $this->redirectToRoute($type . '_show', ['uuid' => $board->getUuidAdmin()]);
+        }
+
+        return $this->render('board/admin.html.twig', [
+            'type' => $type,
+            'board' => $board,
+            'form' => $form->createView(),
+        ]);
+    }
+}

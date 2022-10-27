@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Leaderboard | Admin{% endblock %}
+{% block title %}Board | Admin{% endblock %}
 
 {% block body %}
 
@@ -14,22 +14,34 @@
 
 
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-  <h1 class="display-4">{{ leaderboard.getTitle() }}</h1>
-  <p class="lead">{{ leaderboard.getDescription() }}</p>
+  <h1 class="display-4">{{ board.getTitle() }}</h1>
+  <p class="lead">{{ board.getDescription() }}</p>
 </div>
 
 <div class="container content">
     <nav class="navbar navbar-expand-lg navbar-light bg-transparent">
         <button 
-        class="btn btn-sm btn-outline-info" 
+        class="btn btn-sm btn-info"
         type="button"  
         data-toggle="modal" 
         data-target="#modal-share">Share</button>
         <a 
         class="btn btn-sm btn-outline-info" 
         type="button"
-        href="{{ url('leaderboard_edit_players', {'adminUuid': leaderboard.uuidAdmin}) }}"
+        href="{{ url(type ~ '_edit_players', {'adminUuid': board.uuidAdmin}) }}"
         >Edit players</a>
+        {% if board.type == 'scoreboard' %}
+        <a
+                class="btn btn-sm btn-outline-info"
+                type="button"
+                href="{{ url(board.type ~ '_rounds', {'adminUuid': board.uuidAdmin}) }}"
+        >Edit rounds</a>
+        <a
+                class="btn btn-sm btn-outline-info"
+                type="button"
+                href="{{ url(board.type ~ '_round_add', {'adminUuid': board.uuidAdmin}) }}"
+        >Add round</a>
+        {% endif %}
     </nav>
 
     <hr />
@@ -54,12 +66,17 @@
             {{ form_label(form.theme, 'Theme') }}
             {{ form_widget(form.theme, {'attr': {'class': 'form-control'}}) }}
         </div>
+        {% if board.type == 'scoreboard' %}
+        <div class="form-group">
+            {{ form_label(form.layout, 'Layout') }}
+            {{ form_widget(form.layout, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        {% endif %}
         {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
     {{ form_end(form) }}
 
+    {% if board.type == 'leaderboard' %}
     <hr />
-
-
     <section>
         <table class="table">
             <thead>
@@ -71,31 +88,31 @@
                 </tr>
             </thead>
             <tbody>
-                {% for player in leaderboard.getPlayers() %}
+                {% for player in board.getPlayers() %}
                 <tr>
                     <th scope="row">{{ loop.index }}</th>
                     <td>
                         {% if player.image is not empty %}
                             <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image">
                         {% endif %}
-                        <a href="{{ path('leaderboard_edit_player', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}">
+                        <a href="{{ path(type ~ '_edit_player', {adminUuid: board.uuidAdmin, playerId: player.id}) }}">
                             {{ player.fullName }}
                         </a>
                     </td>
                     <td id="sp-{{ player.getId() }}">
-                        {% if player.getScore(leaderboard) %}
-                        {{ player.getScore(leaderboard).getScore() }}
+                        {% if player.getScore(board) %}
+                        {{ player.getScore(board).getScore() }}
                         {% else %}
                         0
                         {% endif %}
                     </td>
                     <td>
-                        <form class="form-inline form-score" action="{{ path('leaderboard_score_post', {adminUuid: leaderboard.uuidAdmin, playerId: player.id}) }}">
+                        <form class="form-inline form-score" action="{{ path('api_board_score_create', {adminUuid: board.uuidAdmin, playerId: player.id}) }}">
                             <div class="form-group mb-2">
                                 <select class="form-control form-score_operation">
                                     <option value="add">Add</option>
-                                    <option value="sub">Substruct</option>
-                                    <option value="set">Set To</option>
+                                    <option value="sub">Subtract</option>
+                                    <option value="set">Set to</option>
                                 </select>
                             </div>
                             <div class="form-group mx-sm-3 mb-2">
@@ -109,6 +126,7 @@
             </tbody>
         </table>
     </section>
+    {% endif %}
 </div>
 
 <!-- Modal -->
@@ -125,11 +143,11 @@
         <p>🔐 <strong>Public link</strong>. People with this link can view your board but can't change
         it.
         <div class="input-group">
-            <input type="text" class="form-control" id="public-link" value="{{ url('leaderboard_show', {'uuid': leaderboard.uuidPublic}) }}" readonly="">
+            <input type="text" class="form-control" id="public-link" value="{{ url(type ~ '_show', {'uuid': board.uuidPublic}) }}" readonly="">
             <button class="clip-button btn btn-info" data-clipboard-target="#public-link" type="button" data-bs-original-title="" title="">
         Copy
         </button>
-        <a id="view_readonly" class="btn btn-info" href="{{ url('leaderboard_show', {'uuid': leaderboard.uuidPublic}) }}" target="_blank" role="button">
+        <a id="view_readonly" class="btn btn-info" href="{{ url(type ~ '_show', {'uuid': board.uuidPublic}) }}" target="_blank" role="button">
         View
         </a>
         </div>
@@ -137,7 +155,7 @@
         <p><strong>🔓️ Admin link with full write access</strong> (this is the page you're currently
         on). People with this link can edit the board.</p>
         <div class="input-group">
-        <input type="text" class="form-control" id="edit-link" value="{{ url('leaderboard_show', {'uuid': leaderboard.uuidAdmin}) }}" readonly="">
+        <input type="text" class="form-control" id="edit-link" value="{{ url(type ~ '_show', {'uuid': board.uuidAdmin}) }}" readonly="">
         <button class="clip-button btn btn-info" data-clipboard-target="#edit-link" type="button" data-bs-original-title="" title="">
         Copy
         </button>
@@ -147,7 +165,7 @@
         paste the code below.
         </p>
         <div class="input-group mb-3">
-        <input type="text" class="form-control" id="embed-code" value="<iframe id=&quot;iframe-{{ leaderboard.uuidPublic }}&quot; src=&quot;{{ url('embed', {'uuid': leaderboard.uuidPublic}) }}&quot; style=&quot;width:100%;border:none;&quot;></iframe><script>window.onmessage = (e) => {if (e.data.hasOwnProperty(&quot;frameHeight&quot;)){document.getElementById(&quot;iframe-&quot; + e.data.board_token).style.height = `${e.data.frameHeight}px`;}};</script>" readonly="">
+        <input type="text" class="form-control" id="embed-code" value="<iframe id=&quot;iframe-{{ board.uuidPublic }}&quot; src=&quot;{{ url('embed', {'uuid': board.uuidPublic}) }}&quot; style=&quot;width:100%;border:none;&quot;></iframe><script>window.onmessage = (e) => {if (e.data.hasOwnProperty(&quot;frameHeight&quot;)){document.getElementById(&quot;iframe-&quot; + e.data.board_token).style.height = `${e.data.frameHeight}px`;}};</script>" readonly="">
         <button class="clip-button btn btn-info" data-clipboard-target="#embed-code" title="">
         Copy
         </button>

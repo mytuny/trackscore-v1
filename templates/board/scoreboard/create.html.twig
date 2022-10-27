@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Leaderboard{% endblock %}
+
+{% block body %}
+
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+  <h1 class="display-4">Scoreboard</h1>
+  <p class="lead">Quickly build an effective leaderboard for your competition/game. It only takes a minute to see the result!</p>
+</div>
+
+<div class="container content">
+    {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.title, 'Title') }}
+            {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+            <div class="form-error">
+                {{ form_errors(form.title) }}
+            </div>
+        </div>
+        <div class="form-group">
+            {{ form_label(form.description, 'Description (Optional)') }}
+            {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                {{ form_label(form.score_format, 'Score Format') }}
+                {{ form_widget(form.score_format, {'attr': {'class': 'custom-select'}}) }}
+            </div>
+            <div class="form-group col-md-6">
+                {{ form_label(form.score_unit, 'Score Unit') }}
+                {{ form_widget(form.score_unit, {'attr': {'class': 'form-control', 'placeholder': 'ex: $, hours, pts, ❤'}}) }}
+            </div>
+        </div>
+        <div class="form-check">
+            {{ form_widget(form.commentable, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(form.commentable, 'Allow comments', {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+        <div class="form-check">
+            {{ form_widget(form.public, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(form.public, 'Make this board public? (If checked, your board will appear under "Latest Boards")', {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+        <br />
+        {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+    {{ form_end(form) }}
+</div>
+
+{% endblock %}

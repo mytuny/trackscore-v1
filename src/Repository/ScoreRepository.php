@@ -20,15 +20,15 @@ class ScoreRepository extends ServiceEntityRepository
     }
 
     // /**
-    //  * @return Score[] Returns an array of Score objects
+    //  * @return Round[] Returns an array of Round objects
     //  */
     /*
     public function findByExampleField($value)
     {
-        return $this->createQueryBuilder('s')
-            ->andWhere('s.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
-            ->orderBy('s.id', 'ASC')
+            ->orderBy('r.id', 'ASC')
             ->setMaxResults(10)
             ->getQuery()
             ->getResult()
@@ -37,10 +37,10 @@ class ScoreRepository extends ServiceEntityRepository
     */
 
     /*
-    public function findOneBySomeField($value): ?Score
+    public function findOneBySomeField($value): ?Round
     {
-        return $this->createQueryBuilder('s')
-            ->andWhere('s.exampleField = :val')
+        return $this->createQueryBuilder('r')
+            ->andWhere('r.exampleField = :val')
             ->setParameter('val', $value)
             ->getQuery()
             ->getOneOrNullResult()
