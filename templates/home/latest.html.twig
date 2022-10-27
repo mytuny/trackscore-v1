@@ -19,10 +19,10 @@
             </tr>
         </thead>
         <tbody>
-            {% for scoreboard in scoreboards %}
+            {% for board in boards %}
             <tr>
                 <th scope="row" width="50">{{ loop.index }}</th>
-                <td><a href="{{ absolute_url(path('leaderboard_show', {uuid: scoreboard.uuidPublic})) }}" class="scoreboard-latest__link">{{ scoreboard.title }}</a></td>
+                <td><a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidPublic})) }}" class="scoreboard-latest__link">{{ board.title }}</a></td>
             </tr>
             {% endfor %}
         </tbody>

@@ -32,12 +32,12 @@ class HomeController extends AbstractController
      */
     public function latest(): Response
     {
-        $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
+        $repository = $this->getDoctrine()->getRepository(Board::class);
 
         $latest = $repository->findBy(['public' => true], ['createdAt' => 'DESC'], 30);
 
         return $this->render('home/latest.html.twig', [
-            'scoreboards' => $latest,
+            'boards' => $latest,
         ]);
     }
 
