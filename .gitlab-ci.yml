@@ -27,10 +27,10 @@ build:
     only:
         - master
     artifacts:
-      untracked: false
-      expire_in: 30 days
+      untracked: true
+      expire_in: 1 hour
       paths:
-        - ./
+        - ./build
     before_script:
       - apt-get update -yqq
       - apt-get install -yqq git libpq-dev libcurl4-gnutls-dev libicu-dev libvpx-dev libjpeg-dev libpng-dev libxpm-dev zlib1g-dev libfreetype6-dev libxml2-dev libexpat1-dev libbz2-dev libgmp3-dev libldap2-dev unixodbc-dev libsqlite3-dev libaspell-dev libsnmp-dev libpcre3-dev libtidy-dev libonig-dev libzip-dev
@@ -57,7 +57,7 @@ build:
 test:
   script:
     #- vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
-    - pwd && ls -la
+    - pwd && ls -la && ls -la build
 
 deploy:
   stage: deploy
