@@ -46,7 +46,7 @@ build:
         - npm install
         - npm run build
         - rm -r node_modules
-        - mkdir -p var chmod -R 777 var
+        - mkdir -p var && chmod -R 777 var
 
 # Run our tests
 # If Xdebug was installed you can generate a coverage report and see code coverage metrics.
