@@ -37,25 +37,35 @@ variables:
   MYSQL_ROOT_PASSWORD: root
 
 build:
-    stage: build
-    only:
-        - master
-    artifacts:
-      untracked: true
-      expire_in: 1 hour
-      paths:
-        - ./
-    script:
-        - export APP_ENV=prod
-        - composer install --no-dev --optimize-autoloader --prefer-dist --no-plugins --no-scripts
-        - npm install
-        - npm run build
-        - rm -r node_modules
-        - mkdir -p var && chmod -R 777 var
+  stage: build
+  only:
+      - master
+  artifacts:
+    untracked: true
+    expire_in: 1 hour
+    paths:
+      - ./
+  script:
+      - export APP_ENV=prod
+      - composer install --no-dev --optimize-autoloader --prefer-dist --no-plugins --no-scripts
+      - npm install
+      - npm run build
+      - rm -r node_modules
+      - mkdir -p var && chmod -R 777 var
 
 # Run our tests
 # If Xdebug was installed you can generate a coverage report and see code coverage metrics.
 test:
+  stage: test
+  only:
+      - master
+  dependencies:
+    - build
+  artifacts:
+      untracked: false
+      expire_in: 1 hour
+      paths:
+        - ./
   script:
     #- vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
     - mv ./vendor ./vendor-prod
@@ -73,6 +83,7 @@ deploy:
   dependencies:
     - test
   script:
+    - pwd && ls -la
     - rm -rf ./vendor && mv ./vendor-prod ./vendor
     - pwd && ls -la
     - php bin/console cache:clear
