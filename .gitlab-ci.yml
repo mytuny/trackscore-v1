@@ -59,7 +59,7 @@ test:
   stage: test
   only:
       - master
-  dependencies:
+  needs:
     - build
   artifacts:
       untracked: false
@@ -80,13 +80,21 @@ test:
 
 deploy:
   stage: deploy
-  dependencies:
+  needs:
     - test
+  before_script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config'
   script:
     - pwd && ls -la
     - rm -rf ./vendor && mv ./vendor-prod ./vendor
     - pwd && ls -la
     - export APP_ENV=prod
     - php bin/console cache:clear
-    - echo "Define your deployment script!"
+    - zip -r $CI_COMMIT_SHA.zip
+    - ls -la
   environment: production
