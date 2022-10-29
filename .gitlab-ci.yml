@@ -61,6 +61,10 @@ test:
     - mv ./vendor ./vendor-prod
     - composer install --prefer-dist --no-progress --no-plugins --no-scripts
     - pwd && ls -la
+    - echo $DATABASE_URL
+    - php bin/console cache:clear
+    - export DATABASE_URL=mysql://root:root@mysql:3306/trackscore_test?serverVersion=5.7
+    - echo $DATABASE_URL
     - php bin/console --env=test doctrine:database:create
     - php bin/console --env=test doctrine:migrations:migrate
     - ./vendor/phpunit/phpunit/phpunit --testdox
