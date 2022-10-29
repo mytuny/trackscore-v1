@@ -11,20 +11,6 @@ cache:
   paths:
     - vendor/
 
-before_script:
-  - apt-get update -yqq
-  - apt-get install -yqq git libpq-dev libcurl4-gnutls-dev libicu-dev libvpx-dev libjpeg-dev libpng-dev libxpm-dev zlib1g-dev libfreetype6-dev libxml2-dev libexpat1-dev libbz2-dev libgmp3-dev libldap2-dev unixodbc-dev libsqlite3-dev libaspell-dev libsnmp-dev libpcre3-dev libtidy-dev libonig-dev libzip-dev
-  # Install PHP extensions
-  - docker-php-ext-install mbstring pdo pdo_mysql curl intl gd xml zip bz2 opcache
-  # Install & enable Xdebug for code coverage reports
-  #- pecl install xdebug
-  #- docker-php-ext-enable xdebug
-  # Install and run Composer
-  - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-  # Install Node.JS
-  - curl -sL https://deb.nodesource.com/setup_14.x | bash
-  - apt-get install -yqq nodejs
-
 # Bring in any services we need https://docs.gitlab.com/ee/ci/services/index.html
 # See http://docs.gitlab.com/ee/ci/services/README.html for examples.
 services:
@@ -40,6 +26,24 @@ build:
     stage: build
     only:
         - master
+    artifacts:
+      untracked: false
+      expire_in: 30 days
+      paths:
+        - ./
+    before_script:
+      - apt-get update -yqq
+      - apt-get install -yqq git libpq-dev libcurl4-gnutls-dev libicu-dev libvpx-dev libjpeg-dev libpng-dev libxpm-dev zlib1g-dev libfreetype6-dev libxml2-dev libexpat1-dev libbz2-dev libgmp3-dev libldap2-dev unixodbc-dev libsqlite3-dev libaspell-dev libsnmp-dev libpcre3-dev libtidy-dev libonig-dev libzip-dev
+      # Install PHP extensions
+      - docker-php-ext-install mbstring pdo pdo_mysql curl intl gd xml zip bz2 opcache
+      # Install & enable Xdebug for code coverage reports
+      #- pecl install xdebug
+      #- docker-php-ext-enable xdebug
+      # Install and run Composer
+      - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+      # Install Node.JS
+      - curl -sL https://deb.nodesource.com/setup_14.x | bash
+      - apt-get install -yqq nodejs
     script:
         - export APP_ENV=prod
         - composer install --no-dev --optimize-autoloader --prefer-dist --no-plugins --no-scripts
@@ -52,7 +56,8 @@ build:
 # If Xdebug was installed you can generate a coverage report and see code coverage metrics.
 test:
   script:
-    - vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+    #- vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+    - pwd && ls -la
 
 deploy:
   stage: deploy
