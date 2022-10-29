@@ -55,15 +55,19 @@ build:
 # Run our tests
 # If Xdebug was installed you can generate a coverage report and see code coverage metrics.
 test:
+  before_script:
+    - mv ./vendor ./vendor-prod
+    - composer install --prefer-dist --no-progress --no-plugins --no-scripts
   script:
     #- vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
     - pwd && ls -la
-    - php -v
     - php bin/console --env=test doctrine:database:create
     - php bin/console --env=test doctrine:migrations:migrate
     - ./vendor/phpunit/phpunit/phpunit --testdox
 
 deploy:
   stage: deploy
-  script: echo "Define your deployment script!"
+  script:
+    - rm -rf ./vendor && mv ./vendor-prod ./vendor
+    - echo "Define your deployment script!"
   environment: production
