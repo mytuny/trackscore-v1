@@ -86,7 +86,6 @@ deploy:
     - pwd && ls -la
     - rm -rf ./vendor && mv ./vendor-prod ./vendor
     - pwd && ls -la
-    - php bin/console cache:clear
     - export APP_ENV=prod
     - php bin/console cache:clear
     - echo "Define your deployment script!"
