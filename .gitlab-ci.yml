@@ -86,6 +86,7 @@ deploy:
   needs:
     - test
   before_script:
+    - apt-get update -yqq
     - apt-get install -yqq zip unzip
     - apt-get install -yqq openssh-client
     - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
