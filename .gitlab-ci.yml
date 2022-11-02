@@ -101,9 +101,8 @@ deploy:
     - pwd && ls -la
     - export APP_ENV=prod
     - php bin/console cache:clear
-    - zip -r $CI_COMMIT_SHA.zip
     - ls -la
-    - zip -r $CI_COMMIT_SHA.zip
+    - zip -r $CI_COMMIT_SHA.zip .
     - ls -la
     - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER/
   environment: production
