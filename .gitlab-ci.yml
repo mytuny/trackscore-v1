@@ -105,5 +105,6 @@ deploy:
     - ls -la
     - zip -r $CI_COMMIT_SHA.zip .
     - ls -la
-    - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER/
+    - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER
+    - ssh $SSH_USER@$SSH_HOST "cd  $PROJECT_FOLDER && unzip -q $CI_COMMIT_SHA.zip -d $CI_COMMIT_SHA && rm $CI_COMMIT_SHA.zip && cp .env.local $CI_COMMIT_SHA/ && ln -sfn $CI_COMMIT_SHA build && exit"
   environment: production
