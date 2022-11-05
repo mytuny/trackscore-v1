@@ -82,7 +82,7 @@ class HomeController extends AbstractController
     {
         $userBoards = [];
         if ($security->getUser() instanceof UserInterface) {
-            $userBoards = $security->getUser()->getLeaderboards();
+            $userBoards = $security->getUser()->getBoards();
         }
         return $this->render('home/myboards.html.twig', ['boards' => $userBoards]);
     }
