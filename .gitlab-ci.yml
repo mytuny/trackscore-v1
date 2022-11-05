@@ -81,7 +81,7 @@ test:
     - php bin/console --env=test doctrine:migrations:migrate
     - ./vendor/phpunit/phpunit/phpunit --testdox
 
-deploy:
+deploy_staging:
   stage: deploy
   needs:
     - test
@@ -97,14 +97,21 @@ deploy:
     - chmod 700 ~/.ssh
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config'
   script:
-    - pwd && ls -la
     - rm -rf ./vendor && mv ./vendor-prod ./vendor
-    - pwd && ls -la
-    - export APP_ENV=prod
-    - php bin/console cache:clear
-    - ls -la
     - zip -r $CI_COMMIT_SHA.zip .
-    - ls -la
-    - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER
-    - ssh $SSH_USER@$SSH_HOST "cd  $PROJECT_FOLDER && unzip -q $CI_COMMIT_SHA.zip -d $CI_COMMIT_SHA && rm $CI_COMMIT_SHA.zip && cp .env.local $CI_COMMIT_SHA/ && ln -sfn $CI_COMMIT_SHA build && exit"
-  environment: production
+    - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER_STAGING
+    - ssh $SSH_USER@$SSH_HOST "cd  $PROJECT_FOLDER_STAGING && unzip -q $CI_COMMIT_SHA.zip -d $CI_COMMIT_SHA && rm $CI_COMMIT_SHA.zip && cp .env.local $CI_COMMIT_SHA/ && ln -sfn $CI_COMMIT_SHA build && exit"
+  environment:
+    name: staging
+    url: https://staging.trackscore.online
+
+deploy_prod:
+  stage: deploy
+  script:
+    - echo "Deploy to production server"
+  environment:
+    name: production
+    url: https://trackscore.online
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
