@@ -98,7 +98,9 @@ deploy_staging:
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config'
   script:
     - rm -rf ./vendor && mv ./vendor-prod ./vendor
+    - rm -rf .git
     - zip -r $CI_COMMIT_SHA.zip .
+    - ls -lh | grep $CI_COMMIT_SHA.zip 
     - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER_STAGING
     - ssh $SSH_USER@$SSH_HOST "cd $PROJECT_FOLDER_STAGING && unzip -q $CI_COMMIT_SHA.zip -d $CI_COMMIT_SHA && rm $CI_COMMIT_SHA.zip && cp .env.local .env.prod $CI_COMMIT_SHA/ && ln -sfn $PROJECT_FOLDER_STAGING/$CI_COMMIT_SHA build && docker-compose restart && exit"
   environment:
