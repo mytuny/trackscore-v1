@@ -109,8 +109,25 @@ deploy_staging:
 
 deploy_prod:
   stage: deploy
+  needs:
+    - test
+  before_script:
+    - apt-get update -yqq
+    - apt-get install -yqq zip unzip
+    - apt-get install -yqq openssh-client
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config'
   script:
-    - echo "Deploy to production server"
+    - rm -rf ./vendor && mv ./vendor-prod ./vendor
+    - rm -rf .git
+    - zip -r $CI_COMMIT_SHA.zip .
+    - ls -lh | grep $CI_COMMIT_SHA.zip 
+    - scp -p $CI_COMMIT_SHA.zip $SSH_USER@$SSH_HOST:$PROJECT_FOLDER_PRODUCTION
+    #- ssh $SSH_USER@$SSH_HOST "cd $PROJECT_FOLDER_PRODUCTION && unzip -q $CI_COMMIT_SHA.zip -d $CI_COMMIT_SHA && rm $CI_COMMIT_SHA.zip && cp .env.local .env.prod $CI_COMMIT_SHA/ && ln -sfn $PROJECT_FOLDER_PRODUCTION/$CI_COMMIT_SHA build && docker-compose restart && exit"
   environment:
     name: production
     url: https://trackscore.online
