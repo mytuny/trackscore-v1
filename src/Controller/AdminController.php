@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard;
 use App\Entity\Page;
@@ -26,7 +27,7 @@ class AdminController extends AbstractController
         $usersRepo = $em->getRepository(User::class);
         $usersCount = $usersRepo->count([]);
 
-        $boardsRepo = $em->getRepository(Leaderboard::class);
+        $boardsRepo = $em->getRepository(Board::class);
         $boardsCount = $boardsRepo->count([]);
 
         $feedbackRepo = $em->getRepository(Feedback::class);
@@ -57,7 +58,7 @@ class AdminController extends AbstractController
      */
     public function boards(EntityManagerInterface $em): Response
     {
-        $boardRepo = $em->getRepository(Leaderboard::class);
+        $boardRepo = $em->getRepository(Board::class);
         $boards = $boardRepo->findAll();
 
         return $this->render('admin/boards.html.twig', [
