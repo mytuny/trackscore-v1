@@ -34,7 +34,7 @@ class BoardController extends AbstractController
     {
         $board = new Board($type);
 
-        $form = $this->createFormBuilder($board)
+        $formBuilder = $this->createFormBuilder($board)
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
             ->add('public', CheckboxType::class, ['required' => false])
@@ -48,8 +48,18 @@ class BoardController extends AbstractController
             ])
             ->add('score_unit', TextType::class, ['required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Next'])
-            ->getForm()
         ;
+
+        if ($board->getType() == 'scoreboard') {
+            $formBuilder->add('layout', ChoiceType::class, [
+                'choices' => [
+                    'Table layout' => 'table',
+                    'Compact layout' => 'compact',
+                ]
+            ]);
+        }
+
+        $form = $formBuilder->getForm();
 
         $form->handleRequest($request);
 
