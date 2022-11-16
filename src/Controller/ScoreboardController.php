@@ -79,10 +79,13 @@ class ScoreboardController extends BoardController
                 usort($sortedPlayers, function ($a, $b) use ($board, $roundScores) {
                     $s1 = $roundScores->filter(function (Score $score) use ($a) {
                         return $score->getPlayer()->getId() === $a->getId();
-                    })->first()->getScore();
+                    })->first();
                     $s2 = $roundScores->filter(function (Score $score) use ($b) {
                         return $score->getPlayer()->getId() === $b->getId();
-                    })->first()->getScore();
+                    })->first();
+
+                    $s1 = is_object($s1) ? $s1->getScore() : 0;
+                    $s2 = is_object($s2) ? $s2->getScore() : 0;
 
                     if ('down' == $board->getScoreSort()) {
                         return ($s1 < $s2) ? -1 : 1;

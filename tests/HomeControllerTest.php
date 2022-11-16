@@ -14,8 +14,9 @@ class HomeControllerTest extends WebTestCase
         $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextSame('h1', 'Simple Online Scoreboard and Leaderboard Maker');
-        $this->assertSelectorExists('a', 'Create New Leaderboard');
+        $this->assertSelectorTextSame('h1', 'It\'s time to track your competition progress');
+        $this->assertSelectorExists('a', 'Get started');
+        $this->assertSelectorExists('a', 'See Examples');
     }
 
     public function testPrivacyPage(): void

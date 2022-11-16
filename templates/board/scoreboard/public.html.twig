@@ -21,21 +21,8 @@
         </script>
     </head>
     <body class="theme {{ board.getTheme() }}">
-        <header class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
-            <div class="container">
-                <div class="row">
-                    <div class="col-10">
-                        <a class="h5 my-0 me-md-auto fw-normal" href="{{ absolute_url(path('home')) }}" style="text-decoration: none;">Track Score Online</a>
-                    </div>
-                    {# <nav class="my-2 my-md-0 me-md-3"> #}
-                        {# <a class="p-2 text-dark" href="#">Home</a> #}
-                    {# </nav> #}
-                    <div class="col-2">
-                        <a class="btn btn-outline-primary" href="{{ absolute_url(path('myboards')) }}">My Boards</a>
-                    </div>
-                </div>
-            </div>
-        </header>
+
+        {{ include('/_parts/header.html.twig') }}
 
         {% for message in app.flashes('success') %}
             <div class="container">

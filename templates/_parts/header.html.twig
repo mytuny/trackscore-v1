@@ -1,0 +1,41 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white">
+    <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand h5 my-0" href="{{ absolute_url(path('home')) }}">
+            Track Score Online
+        </a>
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Collapse -->
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav mt-4 mt-lg-0 ml-auto">
+                <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
+                    <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Products</a>
+                    <div class="dropdown-menu dropdown-menu-single">
+                        <a href="{{ absolute_url(path('leaderboard_create')) }}" class="dropdown-item">Leaderboard</a>
+                        <a href="{{ absolute_url(path('scoreboard_create')) }}" class="dropdown-item">Scoreboard</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="{{ absolute_url(path('myboards')) }}" class="dropdown-item">My Boards</a>
+                    </div>
+                </li>
+                <li class="nav-item ">
+                    <a class="nav-link" href="/page/about">About</a>
+                </li>
+                {% if app.user %}
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ path('logout') }}">Logout</a>
+                    </li>
+                {% endif %}
+            </ul>
+            {% if not app.user %}
+                <!-- Button -->
+                <a class="navbar-btn btn btn-sm btn-primary d-none d-lg-inline-block ml-3" href="{{ absolute_url(path('login')) }}">
+                    My Account
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>

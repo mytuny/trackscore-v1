@@ -22,51 +22,12 @@
      crossorigin="anonymous"></script>
     </head>
     <body>
-        <header class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom shadow-sm">
-            <div class="container">
-                <div class="row">
-                    <div class="col-5">
-                        <a class="h5 my-0 me-md-auto fw-normal" href="{{ absolute_url(path('home')) }}" style="text-decoration: none;">Track Score Online</a>
-                    </div>
-                    <nav class="col-2">
-                        <a class="p-2 text-dark" href="/page/about">About TSO</a>
-                    </nav>
-                    <div class="col-3">
-                        <div class="row">
-                            <div class="col-6" style="padding: 0;">
-                                <a class="btn btn-outline-primary" href="{{ absolute_url(path('myboards')) }}">My Boards</a>
-                            </div>
-                            {% if not app.user %}
-                            <div class="col-6" style="padding: 0;">
-                                <a class="btn btn-primary" href="{{ absolute_url(path('login')) }}">My Account</a>
-                            </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    <div class="col-2">
-                    {% if app.user %}
-                        <a href="{{ path('logout') }}">Logout</a>
-                    {% endif %}
-                    </div>
-                </div>
-            </div>
-        </header>
+
+        {{ include('/_parts/header.html.twig') }}
 
         {% block body %}{% endblock %}
 
-        <footer class="pt-4 my-md-5 pt-md-5 border-top">
-            <div class="row text-center">
-                <div class="col-6 col-md">
-                    <a href="{{ path('home') }}" style="text-decoration: none;">Track Score Online</a>
-                    <small class="d-block mb-3 text-muted">&copy; {{ "now"|date("Y") }}</small>
-                </div>
-                <div class="col-6 col-md">
-                    <a href="https://blog.trackscore.online/" style="text-decoration: none;">Blog</a> | 
-                    <a href="{{ path('privacy') }}" style="text-decoration: none;">Privacy</a> | 
-                    <a href="mailto:mytuny@outlook.com" style="text-decoration: none;">Contact</a>
-                </div>
-            </div>
-        </footer>
+        {{ include('_parts/footer.html.twig') }}
 
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
