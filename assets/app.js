@@ -83,7 +83,9 @@ $(document).ready(function() {
                     }
                 });
             } else {
-                $('#alert-no-boards').show();
+                if ($('#is-authenticated').val() == false) {
+                    $('#alert-no-boards').show();
+                }
             }
         })
         .always(function() {

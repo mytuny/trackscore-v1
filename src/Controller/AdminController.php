@@ -54,15 +54,21 @@ class AdminController extends AbstractController
     }
 
     /**
-     * @Route("/admin/boards", name="admin_boards")
+     * @Route("/admin/boards/{page}", name="admin_boards", requirements={"page"="\d+"})
      */
-    public function boards(EntityManagerInterface $em): Response
+    public function boards($page = 1, EntityManagerInterface $em): Response
     {
+        $limit = 100;
         $boardRepo = $em->getRepository(Board::class);
-        $boards = $boardRepo->findAll();
+        // $boards = $boardRepo->findBy([], ['createdAt' => 'desc'], $limit, ($limit * ($page-1)));
+        $boards = $boardRepo->getAllBoardsPaginator($page, $limit);
+
+        $pagesCount = ceil($boards->count() / $limit);
 
         return $this->render('admin/boards.html.twig', [
             'boards' => $boards,
+            'pagesCount' => $pagesCount,
+            'currentPage' => $page,
         ]);
     }
 

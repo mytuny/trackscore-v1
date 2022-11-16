@@ -7,6 +7,36 @@
     <div class="container-fluid">
         <h1>Boards</h1>
         <br />
+
+        {% if pagesCount > 1 %}
+        <nav aria-label="Page navigation example">
+            <ul class="pagination pagination-sm">
+                {# `«` arrow  #}
+                <li class="page-item {{ currentPage == 1 ? 'disabled' }}">
+                    <a class="page-link" href="{{ path('admin_boards', {page: currentPage-1 < 1 ? 1 : currentPage-1}) }}"" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                </li>
+
+                {# Render each page number #}
+                {% for i in 1..pagesCount %}
+                    <li class="page-item {{ currentPage == i ? 'active' }}">
+                        <a class="page-link" href="{{ path('admin_boards', {page: i}) }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+
+                {# `»` arrow #}
+                <li class="page-item {{ currentPage == pagesCount ? 'disabled' }}">
+                    <a class="page-link" href="{{ path('admin_boards', {page: currentPage+1 <= pagesCount ? currentPage+1 : currentPage}) }}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                </li>
+            </ul>
+        </nav> <br>
+        {% endif %}
+
         <table class="table">
             <thead>
             <tr>
@@ -15,6 +45,7 @@
                 <th scope="col">Public</th>
                 <th scope="col">Title</th>
                 <th scope="col">Visibility</th>
+                <th scope="col">User</th>
                 <th scope="col">Created</th>
                 <th scope="col">Updated</th>
             </tr>
@@ -23,10 +54,19 @@
             {% for board in boards %}
                 <tr>
                     <th scope="row">{{ board.id }}</th>
-                    <td>{{ board.uuidAdmin }}</td>
-                    <td>{{ board.uuidPublic }}</td>
+                    <td>
+                        <a href="{{ path(board.type ~ '_show', {'uuid': board.uuidAdmin}) }}" target="_blank">
+                            {{ board.uuidAdmin }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ path(board.type ~ '_show', {'uuid': board.uuidPublic}) }}" target="_blank">
+                            {{ board.uuidPublic }}
+                        </a>
+                    </td>
                     <td>{{ board.title }}</td>
                     <td>{{ board.public ? 'public' : 'private' }}</td>
+                    <td>{{ board.user ? board.user.getEmail() : '' }}</td>
                     <td>{{ board.createdAt | date("m-d-Y g:ia") }}</td>
                     <td>{{ board.updatedAt | date("m-d-Y g:ia") }}</td>
                 </tr>
