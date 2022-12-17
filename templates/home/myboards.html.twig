@@ -33,7 +33,7 @@
             {% for board in boards %}
             <tr>
                 <td>
-                    <a href="/leaderboard/{{ board.uuidAdmin }}">{{ board.title }}</a>
+                    <a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidAdmin})) }}">{{ board.title }}</a>
                 </td>
                 <td>
                     {{ board.createdAt | date("m-d-Y") }}
