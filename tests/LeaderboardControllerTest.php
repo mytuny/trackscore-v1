@@ -177,7 +177,7 @@ class LeaderboardControllerTest extends WebTestCase
         $crawler = $client->click($link);
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.card-header h4', 'Edit Player');
+        $this->assertSelectorTextContains('.card-header h1', 'Edit Player');
         $this->assertInputValueSame('form[fullName]', $fakePlayerName);
 
         $form = $crawler->selectButton('Save Changes')->form();
