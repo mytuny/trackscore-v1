@@ -135,6 +135,7 @@ class BoardController extends AbstractController
                 ]
             ])
             ->add('image', HiddenType::class)
+            ->add('eliminated', CheckboxType::class, ['required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Save Changes'])
         ;
 

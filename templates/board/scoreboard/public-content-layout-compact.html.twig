@@ -12,7 +12,12 @@
                 {% if player.image is not empty %}
                     <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
                 {% endif %}
-                {{ player.fullName }}
+                {% if player.eliminated %}
+                <s>{{ player.getFullName() }}</s>
+                <span class="badge badge-secondary" style="margin-left: 1rem;">Eliminated</span>
+                {% else %}
+                {{ player.getFullName() }}
+                {% endif %}
             </div>
             <div class="board-row_score col-sm-3">
                 <strong>
@@ -42,10 +47,14 @@
                             <li class="list-group-item round-list-item">
                                 <div class="row">
                                     <div class="col-sm-6">
-                                        {% if player.image is not empty %}
+                                        {% if asset_exists('uploads/' ~ player.image) %}
                                             <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
                                         {% endif %}
+                                        {% if player.eliminated %}
+                                        <s>{{ player.getFullName() }}</s>
+                                        {% else %}
                                         {{ player.getFullName() }}
+                                        {% endif %}
                                     </div>
                                     <div class="col-sm-6">
                                         {{ round.getScores() | filter(s => s.getPlayer().getId() == player.getId()) | map(m => m.getScore()) | first }}

@@ -71,12 +71,15 @@
                     <tr>
                         <th scope="row">{{ loop.index }}</th>
                         <td>
-                            {% if player.image is not empty %}
+                            {% if asset_exists('uploads/' ~ player.image) %}
                                 <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image">
                             {% endif %}
                             <a href="{{ path(board.type ~ '_edit_player', {adminUuid: board.uuidAdmin, playerId: player.id}) }}" id="player-{{ player.id }}" class="players-list__fullname">
                                 {{ player.fullName }}
                             </a>
+                            {% if player.eliminated %}
+                            <span class="badge badge-dark" style="margin-left: 1rem;">Eliminated</span>
+                            {% endif %}
                         </td>
                         <td>
                             <a href="{{ path(board.type ~ '_player_delete', {adminUuid: board.uuidAdmin, playerId: player.id}) }}" class="btn -btn-sm btn-danger">Delete</a>

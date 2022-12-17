@@ -11,7 +11,7 @@
         <div class="row" style="width: 100%;">
             <div class="board-row_position col-sm-2">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</div>
             <div class="board-row_name col-sm">
-                {% if player.image is not empty %}
+                {% if asset_exists('uploads/' ~ player.image) %}
                     <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
                 {% endif %}
                 {{ player.fullName }}
