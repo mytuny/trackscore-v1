@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\AdminSettings;
 use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard;
@@ -159,6 +160,59 @@ class AdminController extends AbstractController
         }
 
         return $this->render('admin/pages/edit.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    /**
+     * @Route("/admin/settings", name="admin_settings")
+     */
+    public function settings(EntityManagerInterface $em, Request $request): Response
+    {
+        $settingsRepo = $em->getRepository(AdminSettings::class);
+        $settings = $settingsRepo->findAll();
+
+        $default = [];
+
+        if (!empty($settings)) {
+            foreach ($settings as $setting) {
+                $default[$setting->getName()] = $setting->getValue();
+            }
+        }
+        
+        $form = $this->createFormBuilder($default)
+            ->add('script_head', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
+            ->add('script_body_top', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
+            ->add('script_body_bottom', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
+            ->add('submit', SubmitType::class, ['label' => 'Save Settings
+            '])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+
+            foreach ($data as $name => $value) {
+                $settingEntity = $settingsRepo->findOneBy(['name' => $name]);
+                if (is_null($settingEntity)) {
+                    $settingEntity = new AdminSettings();
+                    $settingEntity->setName($name);
+                    $settingEntity->setValue($value);
+                } else {
+                    $settingEntity->setValue($value);
+                }
+
+                $em->persist($settingEntity);
+            }
+
+            $em->flush();
+
+            $this->addFlash('success', 'Settings updated!');
+        }
+
+        return $this->render('admin/settings.html.twig', [
+            'settings' => $settings,
             'form' => $form->createView(),
         ]);
     }

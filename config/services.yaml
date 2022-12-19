@@ -38,3 +38,8 @@ services:
             - '@twig'
         tags:
             - { name: kernel.event_listener, event: kernel.request }
+
+    App\Twig\AppExtension:
+        tags:
+            - {name: twig.extension}
+        arguments: [ '@doctrine.orm.entity_manager', '%kernel.project_dir%', '%kernel.environment%' ]

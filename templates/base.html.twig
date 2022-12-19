@@ -9,19 +9,10 @@
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-GLVC5EKKJ3"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-GLVC5EKKJ3');
-        </script>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6436960246742071"
-     crossorigin="anonymous"></script>
+        {{ admin_settings('script_head') | raw }}
     </head>
     <body>
+        {{ admin_settings('script_body_top') | raw }}
 
         {{ include('/_parts/header.html.twig') }}
 
@@ -32,5 +23,7 @@
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}
         {% endblock %}
+
+        {{ admin_settings('script_body_bottom') | raw }}
     </body>
 </html>
