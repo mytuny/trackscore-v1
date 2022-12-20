@@ -1,34 +1,43 @@
-<div class="row">
-    <div class="col-sm-2">#</div>
-    <div class="col-sm"></div>
-    <div class="col-sm-3"><strong>Total</strong></div>
-    {% for round in board.getRounds() %}
-        <div class="col-sm">{{ round.getName() }}</div>
-    {% endfor %}
-</div>
-{% for player in players %}
-    <div class="board-row list-group-item">
-        <div class="row" style="width: 100%;">
-            <div class="board-row_position col-sm-2">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</div>
-            <div class="board-row_name col-sm">
-                {% if asset_exists('uploads/' ~ player.image) %}
-                    <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
-                {% endif %}
-                {{ player.fullName }}
-            </div>
-            <div class="board-row_score col-sm-3">
-                <strong>
-                    {% if player.getScore(board) %}
-                        {{ player.getTotalScore(board) | map(s => s.getScore()) | reduce((c,v) => c+v) | number_format(board.getScoreFormat()) }}
-                        {{ board.getScoreUnit() }}
-                    {% else %}
-                        --
-                    {% endif %}
-                </strong>
-            </div>
+<div class="table-responsive">
+    <table class="table-striped table-borderless" width="100%">
+        <thead>
+        <tr class="board-row">
+            <th class="col-sm">#</th>
+            <th class="col-sm"></th>
+            <th class="col-sm"><strong>Total</strong></th>
             {% for round in board.getRounds() %}
-                <div class="col-sm">{{ round.getScores() | filter(s => s.getPlayer().getId() == player.getId()) | map(m => m.getScore()) | first }}</div>
+                <th class="col-sm">{{ round.getName() }}</th>
             {% endfor %}
-        </div>
-    </div>
-{% endfor %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for player in players %}
+            <tr class="board-row list-group-item">
+                <td class="board-row_position col-sm">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</td>
+                <td class="board-row_name col-sm">
+                    {% if asset_exists('uploads/' ~ player.image) %}
+                        <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
+                    {% endif %}
+                    {{ player.fullName }}
+                </td>
+                <td class="board-row_score col-sm">
+                    <strong>
+                        {% if player.getScore(board) %}
+                            {{ player.getTotalScore(board) | map(s => s.getScore()) | reduce((c,v) => c+v) | number_format(board.getScoreFormat()) }}
+                            {{ board.getScoreUnit() }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </strong>
+                </td>
+                {% for round in board.getRounds() %}
+                    <td class="col-sm">
+                        {{ round.getScores() | filter(s => s.getPlayer().getId() == player.getId()) | map(m => m.getScore()) | first }}
+                        {{ board.getScoreUnit() }}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
