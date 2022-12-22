@@ -122,7 +122,7 @@ class LeaderboardControllerTest extends WebTestCase
         $form = $crawler->selectButton('Save')->form();
 
         $formUri = explode('board/', $form->getUri())[1];
-        echo $formUri;
+
         $data = array();
         $data['value'] = '10';
 
