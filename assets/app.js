@@ -22,13 +22,9 @@ import Feedback from '@betahuhn/feedback-js';
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
     var $form = $(this);
-    var operation = $form.find('.form-score_operation').val();
     var value = $form.find('.form-score_value').val();
     // Send
-    var data = {
-        operation: operation,
-        value: value
-    };
+    var data = {value: value};
     $.post($form.attr('action'), data, function(response) {
         $('#sp-'+response.playerId).text(response.score);
     });
@@ -95,10 +91,21 @@ $(document).ready(function() {
 
     // Render Feedback.js Button
     new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
+
+    $('.increment-input-value').on('click', function (event) {
+        var btn = $(this);
+        var input = btn.parent().find('input[type=text]');
+        var val = parseFloat(input.val()) + parseInt(btn.data('increment-value'));
+        input.val(val);
+    });
 });
 
 
 function formatDate(date) {
     var d = new Date(Date.parse(date));
     return [d.getFullYear(), d.getMonth()+1, d.getDate()].join('-');
-} 
+}
+
+function incrementInputValue(input, value) {
+    $(input).val($(input).val()+value);
+}

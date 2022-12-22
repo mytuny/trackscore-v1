@@ -24,7 +24,6 @@ class ApiController extends AbstractController
      */
     public function score(string $adminUuid, int $playerId, Request $request): JsonResponse
     {
-        $operation = $request->request->get('operation');
         $value = $request->request->get('value');
 
         // Retrieve the board
@@ -48,29 +47,7 @@ class ApiController extends AbstractController
         }
 
         $oldScore = $score->getScore();
-        $newScore = $oldScore;
-
-        switch ($operation) {
-            case 'add':
-                $newScore = $oldScore + $value;
-
-                break;
-
-            case 'sub':
-                $newScore = $oldScore - $value;
-
-                break;
-
-            case 'set':
-                $newScore = $value;
-
-                break;
-
-            default:
-                $newScore = $oldScore;
-
-                break;
-        }
+        $newScore = $value ?? $oldScore ?? 0;
 
         $score->setScore($newScore);
 

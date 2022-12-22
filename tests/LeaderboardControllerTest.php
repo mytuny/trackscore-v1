@@ -119,12 +119,11 @@ class LeaderboardControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/leaderboard/' . $leaderboardIds->admin);
 
-        $form = $crawler->selectButton('OK')->form();
+        $form = $crawler->selectButton('Save')->form();
 
         $formUri = explode('board/', $form->getUri())[1];
         echo $formUri;
         $data = array();
-        $data['operation'] = 'add';
         $data['value'] = '10';
 
         $crawler = $client->request('POST', '/api/board/' . $formUri, $data);

@@ -83,8 +83,7 @@
                 <tr>
                 <th scope="col">#</th>
                 <th scope="col">Full Name</th>
-                <th scope="col">Score</th>
-                <th scope="col">Actions</th>
+                <th scope="col">Score ({{ board.getScoreUnit() }})</th>
                 </tr>
             </thead>
             <tbody>
@@ -99,26 +98,16 @@
                             {{ player.fullName }}
                         </a>
                     </td>
-                    <td id="sp-{{ player.getId() }}">
-                        {% if player.getScore(board) %}
-                        {{ player.getScore(board).getScore() }}
-                        {% else %}
-                        0
-                        {% endif %}
-                    </td>
                     <td>
-                        <form class="form-inline form-score" action="{{ path('api_board_score_create', {adminUuid: board.uuidAdmin, playerId: player.id}) }}">
-                            <div class="form-group mb-2">
-                                <select class="form-control form-score_operation">
-                                    <option value="add">Add</option>
-                                    <option value="sub">Subtract</option>
-                                    <option value="set">Set to</option>
-                                </select>
+                        <form class="form-inline form-score" action="{{ path('api_board_score_create', {adminUuid: board.uuidAdmin, playerId: player.getId()}) }}">
+                            <div class="input-group">
+                                <input id="sp-{{ player.getId() }}" type="text" class="form-control form-score_value" value="{{ player.getScore(board).getScore() | default(0) }}">
+                                <button class="btn btn-sm btn-outline-primary increment-input-value" data-increment-value="-1" type="button" style="margin: 0; border-right: 0; border-radius: 0;">-1</button>
+                                <button class="btn btn-sm btn-outline-primary increment-input-value" data-increment-value="+1" type="button" style="margin: 0; border-right: 0; border-radius: 0;">+1</button>
+                                <button class="btn btn-sm btn-outline-primary increment-input-value" data-increment-value="-5" type="button" style="margin: 0; border-right: 0; border-radius: 0;">-5</button>
+                                <button class="btn btn-sm btn-outline-primary increment-input-value" data-increment-value="+5" type="button" style="margin: 0; border-right: 0; border-radius: 0;">+5</button>
+                                <button class="btn btn-sm btn-primary" type="submit" style="margin: 0; border-radius: 0 .375rem .375rem 0;">Save</button>
                             </div>
-                            <div class="form-group mx-sm-3 mb-2">
-                                <input type="text" class="form-control form-score_value" placeholder="10">
-                            </div>
-                            <button type="submit" class="btn btn-primary mb-2">OK</button>
                         </form>
                     </td>
                 </tr>
