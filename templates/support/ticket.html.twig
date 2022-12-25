@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello SupportController!{% endblock %}
+
+{% block body %}
+
+{% for message in app.flashes('success') %}
+    <div class="container">
+        <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+            {{ message }}
+        </div>
+    </div>
+{% endfor %}
+
+    <div class="container content">
+        <div class="ticket-subject">
+            <h2>Ticket #{{ ticket.getId() }}: {{ ticket.subject }}</h2>
+        </div>
+        <div class="ticket-conversation">
+            {% for ticketMessage in ticket.getSupportTicketMessages() %}
+                <div class="ticket-message {% if ticketMessage.getUser() == app.user %}me{% else %}you{% endif %}">
+                    <span class="ticket-message__time">{{ ticketMessage.createdAt | date("m-d-Y g:ia") }}</span>
+                    <p class="ticket-message__text">{{ ticketMessage.message }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="ticket-new-message">
+            {{ form_start(formSupportMessage) }}
+            <div class="form-row">
+                {{ form_widget(formSupportMessage.message, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
+            </div>
+            <br />
+            <div class="form-group" style="min-height: 30px;">
+                {{ form_widget(formSupportMessage.submit, {'attr': {'class': 'btn btn-sm btn-primary', 'style': 'float: right;'}}) }}
+            </div>
+            {{ form_end(formSupportMessage) }}
+        </div>
+    </div>
+{% endblock %}

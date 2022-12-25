@@ -52,9 +52,15 @@ class User implements UserInterface
      */
     private $createdAt;
 
+    /**
+     * @ORM\OneToMany(targetEntity=SupportTicket::class, mappedBy="user")
+     */
+    private $supportTickets;
+
     public function __construct()
     {
         $this->boards = new ArrayCollection();
+        $this->supportTickets = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -202,5 +208,35 @@ class User implements UserInterface
     public function onPrePersist()
     {
         $this->createdAt = new \DateTime('now');
+    }
+
+    /**
+     * @return Collection|SupportTicket[]
+     */
+    public function getSupportTickets(): Collection
+    {
+        return $this->supportTickets;
+    }
+
+    public function addSupportTicket(SupportTicket $supportTicket): self
+    {
+        if (!$this->supportTickets->contains($supportTicket)) {
+            $this->supportTickets[] = $supportTicket;
+            $supportTicket->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSupportTicket(SupportTicket $supportTicket): self
+    {
+        if ($this->supportTickets->removeElement($supportTicket)) {
+            // set the owning side to null (unless already changed)
+            if ($supportTicket->getUser() === $this) {
+                $supportTicket->setUser(null);
+            }
+        }
+
+        return $this;
     }
 }

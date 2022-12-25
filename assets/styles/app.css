@@ -208,3 +208,40 @@
     border-radius: 50%;
     margin: 0 8px;
 }
+
+.ticket-subject {
+    border-bottom: solid #dee2e6;
+    padding: 1rem;
+}
+
+.ticket-conversation {
+    padding: 1rem;
+    position: relative;
+}
+
+.ticket-message {
+    position: relative;
+    padding: 1rem;
+    border: solid 1px #dee2e6;
+    max-width: 75%;
+    margin: 1rem 8px;
+}
+
+.ticket-message.you {
+    background: #f1f1f1;
+}
+
+.ticket-message.me {
+    margin-left: auto;
+}
+
+.ticket-message__time {
+    float: right;
+    font-size: xx-small;
+}
+
+.ticket-new-message {
+    padding: 1.5rem 1rem;
+    border-top: solid 2px #dee2e6;
+    background: #f1f1f1;
+}
