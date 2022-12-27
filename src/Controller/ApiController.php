@@ -6,6 +6,7 @@ use App\Entity\Board;
 use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use App\Entity\Score;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,6 +18,13 @@ use Symfony\Component\Routing\Annotation\Route;
  */
 class ApiController extends AbstractController
 {
+    private $doctrine;
+
+    public function __construct(ManagerRegistry $doctrine)
+    {
+        $this->doctrine = $doctrine;
+    }
+
     /**
      * Update/Add the score of a player in a leaderboard.
      *
@@ -27,13 +35,13 @@ class ApiController extends AbstractController
         $value = $request->request->get('value');
 
         // Retrieve the board
-        $repository1 = $this->getDoctrine()->getRepository(Board::class);
+        $repository1 = $this->doctrine->getRepository(Board::class);
         $board = $repository1->findOneBy(['uuidAdmin' => $adminUuid]);
         // Retrieve the player
-        $repository2 = $this->getDoctrine()->getRepository(Player::class);
+        $repository2 = $this->doctrine->getRepository(Player::class);
         $player = $repository2->findOneBy(['id' => $playerId]);
         // Retrieve the score
-        $repository3 = $this->getDoctrine()->getRepository(Score::class);
+        $repository3 = $this->doctrine->getRepository(Score::class);
         $score = $repository3->findOneBy([
             'board' => $board->getId(),
             'player' => $player->getId(),
@@ -51,7 +59,7 @@ class ApiController extends AbstractController
 
         $score->setScore($newScore);
 
-        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager = $this->doctrine->getManager();
         $entityManager->persist($score);
         $entityManager->flush();
 
