@@ -174,7 +174,7 @@
     --h1-font: 50px 'Montserrat', sans-serif;
     --border-radius: 5px;
     --body-font-family: 'Montserrat';
-    background: url('/static/images/bg-flowers.jpg');
+    background: url('../images/bg-flowers.jpg');
     background-size: cover;
 }
 
@@ -199,7 +199,7 @@
     --h1-font: 50px 'Permanent Marker', cursive;
     --border-radius: 5px;
     --body-font-family: 'Permanent Marker';
-    background: url('/static/images/seamless_paper.jpg');
+    background: url('../images/seamless_paper.jpg');
 }
 
 .players-list__image {

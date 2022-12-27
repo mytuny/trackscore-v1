@@ -24,7 +24,7 @@ Encore
     //.addEntry('page2', './assets/page2.js')
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
-    // .enableStimulusBridge('./assets/controllers.json')
+    .enableStimulusBridge('./assets/controllers.json')
 
     // When enabled, Webpack "splits" your files into smaller pieces for greater optimization.
     .splitEntryChunks()
@@ -46,7 +46,7 @@ Encore
     // enables hashed filenames (e.g. app.abc123.css)
     // .enableVersioning(Encore.isProduction())
     // .enableVersioning(Encore.isDev())
-    .enableVersioning()
+    .enableVersioning(Encore.isProduction())
 
     // configure Babel
     // .configureBabel((config) => {
