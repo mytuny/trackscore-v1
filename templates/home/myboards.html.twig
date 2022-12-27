@@ -10,6 +10,14 @@
     <input id="is-authenticated" type="hidden" value="false">
 {% endif %}
 
+    {% for message in app.flashes('success') %}
+        <div class="container">
+            <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+                {{ message }}
+            </div>
+        </div>
+    {% endfor %}
+
 <main class="container">
     <div class="latest-header text-center">
         <h1>My Boards</h1>

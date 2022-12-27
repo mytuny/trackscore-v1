@@ -31,26 +31,50 @@
 
                             {% if not app.user %}
 
+                            {% if not form.email.vars.valid %}
+                                {% set errorClassEmail = ' is-invalid' %}
+                            {% else %}
+                                {% set errorClassEmail = '' %}
+                            {% endif %}
+
                             <h1 class="h3 mb-3 font-weight-normal">Register</h1>
                             {{ form_start(form) }}
                             <div class="form-outline mb-4">
                                 {{ form_label(form.email) }}
-                                {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control'~errorClassEmail}}) }}
+                                <div class="invalid-feedback">
+                                    {{ form_errors(form.email) }}
+                                </div>
                             </div>
 
-                            <div class="form-outline mb-4">
-                                {{ form_label(form.password) }}
-                                {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                            {% if not form.password.first.vars.valid %}
+                                {% set errorClassPasswordFirst = 'was-validated' %}
+                            {% else %}
+                                {% set errorClassPasswordFirst = '' %}
+                            {% endif %}
+                            <div class="form-outline mb-4 {{ errorClassPasswordFirst }}">
+                                {{ form_label(form.password.first) }}
+                                {{ form_widget(form.password.first, {'attr': {'class': 'form-control'}}) }}
+                                <div class="invalid-feedback">
+                                    {{ form_errors(form.password.first) }}
+                                </div>
                             </div>
 
-                            <div class="form-outline mb-4">
-                                <label for="inputPasswordVerif">Password verification</label>
-                                <input type="password" name="passVerif" id="inputPasswordVerif" class="form-control">
+                            {% if not form.password.second.vars.valid %}
+                                {% set errorClassPasswordSecond = 'was-validated' %}
+                            {% else %}
+                                {% set errorClassPasswordSecond = '' %}
+                            {% endif %}
+                            <div class="form-outline mb-4 {{ errorClassPasswordSecond }}">
+                                {{ form_label(form.password.second) }}
+                                {{ form_widget(form.password.second, {'attr': {'class': 'form-control', 'placeholder':'re-Type your password'}}) }}
+                                <div class="invalid-feedback">
+                                    {{ form_errors(form.password.second) }}
+                                </div>
                             </div>
 
-                            <div class="text-center text-lg-start mt-4 pt-2">
-                                <button type="submit" class="btn btn-primary btn-lg"
-                                        style="padding-left: 2.5rem; padding-right: 2.5rem;">Register</button>
+                            <div class="text-right text-lg-start mt-4 pt-2">
+                                {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary btn-lg'}}) }}
                             </div>
                             {{ form_end(form) }}
                             {% endif %}

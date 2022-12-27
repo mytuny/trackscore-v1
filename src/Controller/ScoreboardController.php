@@ -6,6 +6,7 @@ use App\Entity\Player;
 use App\Entity\Round;
 use App\Entity\Score;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,11 +20,6 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 class ScoreboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
-
-    public function __construct(EntityManagerInterface $em)
-    {
-        parent::__construct($em);
-    }
 
     /**
      * @Route("/create", name="scoreboard_create")
@@ -140,7 +136,7 @@ class ScoreboardController extends BoardController
             $scoreboard->addPlayers($player);
 
             // Update leaderboard >> Save the new player
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($player);
             $entityManager->persist($scoreboard);
             $entityManager->flush();
@@ -208,12 +204,12 @@ class ScoreboardController extends BoardController
             $round = $form->getData();
             $round->setBoard($scoreboard);
 
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($round);
             $entityManager->flush();
 
             if ($round->getId()) {
-                $scores = $request->request->get('player');
+                $scores = $request->request->all('player');
                 foreach ($scoreboard->getPlayers() as $player) {
                     $score = new Score();
                     $score->setBoard($scoreboard);
@@ -265,7 +261,7 @@ class ScoreboardController extends BoardController
             $round = $form->getData();
             $round->setBoard($scoreboard);
 
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($round);
 
             // Delete previous scores
@@ -273,7 +269,7 @@ class ScoreboardController extends BoardController
                 $entityManager->remove($sc);
             }
 
-            $scores = $request->request->get('player');
+            $scores = $request->request->all('player');
             foreach ($scoreboard->getPlayers() as $player) {
                 $score = new Score();
                 $score->setBoard($scoreboard);
