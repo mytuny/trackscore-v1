@@ -76,7 +76,7 @@ test:
     - pwd && ls -la
     - php bin/console cache:clear
     - export APP_ENV=test
-    - export DATABASE_URL=mysql://root:root@mysql:3306/trackscore_test?serverVersion=5.7
+    - export DATABASE_URL=mysql://root:root@mysql:3306/trackscore?serverVersion=5.7
     - php bin/console --env=test doctrine:database:create
     - php bin/console --env=test doctrine:migrations:migrate
     - ./vendor/phpunit/phpunit/phpunit --testdox
