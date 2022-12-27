@@ -71,11 +71,11 @@ test:
         - ./
   script:
     #- vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+    - export APP_ENV=test
     - mv ./vendor ./vendor-prod
     - composer install --prefer-dist --no-progress --no-plugins --no-scripts
     - pwd && ls -la
     - php bin/console cache:clear
-    - export APP_ENV=test
     - export DATABASE_URL=mysql://root:root@mysql:3306/trackscore?serverVersion=5.7
     - php bin/console --env=test doctrine:database:create
     - php bin/console --env=test doctrine:migrations:migrate
