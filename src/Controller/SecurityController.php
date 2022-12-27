@@ -5,27 +5,35 @@ namespace App\Controller;
 use App\Entity\PasswordResetToken;
 use App\Entity\User;
 use App\Repository\PasswordResetTokenRepository;
+use App\Security\LoginFormAuthenticator;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-use Symfony\Component\Form\FormError;
-use Symfony\Component\Form\FormEvent;
-use Symfony\Component\Form\FormEvents;
+use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\Email;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Routing\Generator\UrlGenerator;
 use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\Security\Http\Authentication\UserAuthenticatorInterface;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Validator\Constraints\Length;
 
 class SecurityController extends AbstractController
 {
+    private $doctrine;
+
+    public function __construct(ManagerRegistry $doctrine) {
+        $this->doctrine = $doctrine;
+    }
+
     /**
      * @Route("/login", name="login")
      */
@@ -54,48 +62,49 @@ class SecurityController extends AbstractController
     /**
      * @Route("/register", name="register")
      */
-    public function register(Request $request, UserPasswordEncoderInterface $passwordEncoder): Response
+    public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, UserAuthenticatorInterface $userAuthenticator, LoginFormAuthenticator $authenticator, EntityManagerInterface $entityManager): Response
     {
         $user = new User();
-        $entityManager = $this->getDoctrine()->getManager();
 
         $builder = $this->createFormBuilder($user)
             ->add('email', EmailType::class)
-            ->add('password', PasswordType::class);
-
-        $builder->addEventListener(
-            FormEvents::PRE_SUBMIT,
-            function (FormEvent $event) use ($entityManager) {
-                $data = $event->getData();
-                // $form = $event->getForm();
-                $email = $data['email'];
-                $userRepo = $entityManager->getRepository(User::class);
-                if ($userRepo->findOneBy(['email' => $email])) {
-                    $this->addFlash('error', 'User already exist');
-                }
-            }
-        );
+            ->add('password', RepeatedType::class, [
+                'type' => PasswordType::class,
+                'invalid_message' => 'The password fields must match.',
+                'required' => true,
+                'first_options' => ['label' => 'Password'],
+                'second_options' => ['label' => 'Confirm Password'],
+                'constraints' => [
+                    new Length(['min' => 6]),
+                ]
+            ])
+            ->add('submit', SubmitType::class, [
+                'label' => 'Register'
+            ]);
 
         $form = $builder->getForm();
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            if ($request->get('passVerif') != $user->getPassword()) {
-                $this->addFlash('error', 'Passwords should match!');
-                return $this->redirectToRoute('register');
-            }
 
-            $hash = $passwordEncoder->encodePassword($user, $user->getPassword());
-
-            $user->setPassword($hash);
+            $user->setPassword(
+                $userPasswordHasher->hashPassword(
+                    $user,
+                    $form->get('password')->getData()
+                )
+            );
 
             $entityManager->persist($user);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Welcome aboard! Please sign in.');
+            $this->addFlash('success', 'Welcome aboard!');
 
-            return $this->redirectToRoute('login');
+            return $userAuthenticator->authenticateUser(
+                $user,
+                $authenticator,
+                $request
+            );
         }
 
         return $this->render('security/register.html.twig', [
@@ -119,11 +128,11 @@ class SecurityController extends AbstractController
 
             // 1. Generate Reset Link With Single-use Token
 
-            $userRepo = $this->getDoctrine()->getRepository(User::class);
+            $userRepo = $this->doctrine->getRepository(User::class);
             $user = $userRepo->findOneBy(['email' => $recipient]);
 
             // 2. Clear previous tokens if any
-            $tokenRepo = $this->getDoctrine()->getRepository(PasswordResetToken::class);
+            $tokenRepo = $this->doctrine->getRepository(PasswordResetToken::class);
             $oldTokens = $tokenRepo->findBy(['user' => $user->getId()]);
 
             if ($oldTokens) {
@@ -139,7 +148,7 @@ class SecurityController extends AbstractController
             $passwordResetToken->setToken($token);
             $passwordResetToken->setUser($user);
 
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($passwordResetToken);
             $entityManager->flush();
 
@@ -172,7 +181,7 @@ class SecurityController extends AbstractController
     /**
      * @Route("/password-reset/{token}", name="password_reset_create")
      */
-    public function passwordResetCreate(Request $request, $token, UserPasswordEncoderInterface $passwordEncoder, ManagerRegistry $doctrine)
+    public function passwordResetCreate(Request $request, $token, UserPasswordHasherInterface $userPasswordHasher, ManagerRegistry $doctrine)
     {
         $entityManager = $doctrine->getManager();
         $passwordResetToken = $doctrine->getRepository(PasswordResetToken::class)
@@ -185,15 +194,26 @@ class SecurityController extends AbstractController
         $user = $passwordResetToken->getUser();
 
         $form = $this->createFormBuilder()
-            ->add('password', PasswordType::class)
-            ->add('passVerif', PasswordType::class)
+            ->add('password', RepeatedType::class, [
+                'type' => PasswordType::class,
+                'invalid_message' => 'The password fields must match.',
+                'required' => true,
+                'first_options' => ['label' => 'Password'],
+                'second_options' => ['label' => 'Confirm Password'],
+                'constraints' => [
+                    new Length(['min' => 6]),
+                ]
+            ])
+            ->add('submit', SubmitType::class, [
+                'label' => 'Reset'
+            ])
             ->getForm();
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted()&& $form->isValid()) {
             $newPassword = $form->get('password')->getData();
-            $hash = $passwordEncoder->encodePassword($user, $newPassword);
+            $hash = $userPasswordHasher->hashPassword($user, $newPassword);
 
             $user->setPassword($hash);
 

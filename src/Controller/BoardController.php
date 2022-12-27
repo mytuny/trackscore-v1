@@ -3,9 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Board;
-use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -24,10 +24,12 @@ use Symfony\Component\Validator\Constraints\File;
 class BoardController extends AbstractController
 {
     protected $repository;
+    protected $doctrine;
 
-    public function __construct(EntityManagerInterface $em)
+    public function __construct(EntityManagerInterface $em, ManagerRegistry $doctrine)
     {
         $this->repository = $em->getRepository(Board::class);
+        $this->doctrine = $doctrine;
     }
 
     public function createBoard(string $type, Request $request, Security $security)
@@ -70,7 +72,7 @@ class BoardController extends AbstractController
                 $board->setUser($security->getUser());
             }
             // Save the new leaderboard
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($board);
             $entityManager->flush();
 
@@ -168,7 +170,7 @@ class BoardController extends AbstractController
             }
 
             // Update player
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($updatedPlayer);
             $entityManager->flush();
 
@@ -188,12 +190,12 @@ class BoardController extends AbstractController
         // Retreive the board
         $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => $type]);
         // Retreive the player
-        $playerRepository = $this->getDoctrine()->getRepository(Player::class);
+        $playerRepository = $this->doctrine->getRepository(Player::class);
         $player = $playerRepository->findOneBy(['id' => $playerId]);
 
         $board->removePlayers($player);
 
-        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager = $this->doctrine->getManager();
         $entityManager->remove($player);
         $entityManager->persist($board);
         $entityManager->flush();
@@ -241,7 +243,7 @@ class BoardController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $board = $form->getData();
             // Update board
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($board);
             $entityManager->flush();
 

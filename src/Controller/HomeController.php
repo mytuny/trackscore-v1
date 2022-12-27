@@ -6,6 +6,7 @@ use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard as LeaderboardEntity;
 use App\Entity\Page;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,6 +18,12 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class HomeController extends AbstractController
 {
+    private $doctrine;
+
+    public function __construct(ManagerRegistry $doctrine) {
+        $this->doctrine = $doctrine;
+    }
+
     /**
      * @Route("/", name="home")
      */
@@ -32,7 +39,7 @@ class HomeController extends AbstractController
      */
     public function latest(): Response
     {
-        $repository = $this->getDoctrine()->getRepository(Board::class);
+        $repository = $this->doctrine->getRepository(Board::class);
 
         $latest = $repository->findBy(['public' => true], ['createdAt' => 'DESC'], 30);
 
@@ -68,7 +75,7 @@ class HomeController extends AbstractController
             return $this->json($errors, Response::HTTP_BAD_REQUEST);
         }
 
-        $entityManager = $this->getDoctrine()->getManager();
+        $entityManager = $this->doctrine->getManager();
         $entityManager->persist($feedback);
         $entityManager->flush();
 
@@ -97,7 +104,7 @@ class HomeController extends AbstractController
         $json = [];
 
         if (isset($data['boards']) && !($security->getUser() instanceof UserInterface)) {
-            $repository = $this->getDoctrine()->getRepository(LeaderboardEntity::class);
+            $repository = $this->doctrine->getRepository(LeaderboardEntity::class);
 
             $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);
 
@@ -120,7 +127,7 @@ class HomeController extends AbstractController
      */
     public function embed(string $uuid): Response
     {
-        $repository = $this->getDoctrine()->getRepository(Board::class);
+        $repository = $this->doctrine->getRepository(Board::class);
 
         $board = $repository->findOneBy(['uuidPublic' => $uuid]);
 
@@ -141,7 +148,7 @@ class HomeController extends AbstractController
      */
     public function page(string $permalink): Response
     {
-        $repository = $this->getDoctrine()->getRepository(Page::class);
+        $repository = $this->doctrine->getRepository(Page::class);
 
         $page = $repository->findOneBy(['permalink' => $permalink]);
 

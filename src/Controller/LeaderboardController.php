@@ -7,6 +7,7 @@ use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use App\Entity\Score;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -32,11 +33,6 @@ use function foo\func;
 class LeaderboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
-
-    public function __construct(EntityManagerInterface $em)
-    {
-        parent::__construct($em);
-    }
 
     /**
      * @Route("/create", name="leaderboard_create")
@@ -89,7 +85,7 @@ class LeaderboardController extends BoardController
     /**
      * @Route("/{adminUuid}/players", name="leaderboard_edit_players")
      */
-    public function editPlayers(string $adminUuid, Request $request)
+    public function editPlayers(string $adminUuid, Request $request, ManagerRegistry $doctrine)
     {
         // Retreive the leaderoard
         $leaderboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'leaderboard']);
@@ -117,7 +113,7 @@ class LeaderboardController extends BoardController
             $leaderboard->addPlayers($player);
 
             // Update leaderboard >> Save the new player
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $this->doctrine->getManager();
             $entityManager->persist($player);
             $entityManager->persist($leaderboard);
             $entityManager->flush();

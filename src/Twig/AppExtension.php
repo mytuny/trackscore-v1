@@ -36,7 +36,7 @@ class AppExtension extends AbstractExtension
         $this->env = $env;
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [
             new TwigFunction('asset_exists', [$this, 'asset_exists']),
