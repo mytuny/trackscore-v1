@@ -23,10 +23,19 @@ $('.form-score').on('submit', function (event) {
     event.preventDefault();
     var $form = $(this);
     var value = $form.find('.form-score_value').val();
+    // Validation
+    if (value == '' || !$.isNumeric(value)) return false;
+    $form.find('.increment-input-submit').attr('disabled', 'disabled');
     // Send
     var data = {value: value};
     $.post($form.attr('action'), data, function(response) {
         $('#sp-'+response.playerId).text(response.score);
+        savedInput($('#sp-'+response.playerId));
+        $form.find('.increment-input-submit').removeAttr('disabled');
+    })
+    .fail(function () {
+        // TODO: Handle request error when updating score
+        alert("Something went wrong!");
     });
 });
 
@@ -99,6 +108,26 @@ $(document).ready(function() {
         input.val(val);
     });
 });
+
+var dirtyInput = function () {
+    var input = $(this).parent().find('input.form-score_value');
+    cleanValidationClass(input);
+    input.addClass('is-invalid');
+    input.parent().find('invalid-feedback').show();
+};
+
+var savedInput = function (elem) {
+    var input = elem || $(this).parent().find('input.form-score_value');
+    cleanValidationClass(input);
+    input.addClass('is-valid');
+}
+
+$('input.form-score_value').on('keyup', dirtyInput);
+$('button.increment-input-value').on('click', dirtyInput);
+
+function cleanValidationClass(elem) {
+    elem.removeClass('is-valid'); elem.removeClass('is-invalid');
+}
 
 
 function formatDate(date) {
