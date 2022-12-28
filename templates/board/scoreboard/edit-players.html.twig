@@ -20,6 +20,23 @@
     </div>
 {% endfor %}
 
+{% for event in app.flashes('event') %}
+    {% if event == 'scoreboard' %}
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'scoreboard_create',
+                'board': {
+                    'id': '{{ board.getId() }}',
+                    'public': '{{ board.getUuidPublic() }}',
+                    'admin': '{{ board.getUuidAdmin() }}'
+                }{% if app.user %},
+                'userId': '{{ app.user.getId() }}'{% endif %}
+            });
+        </script>
+    {% endif %}
+{% endfor %}
+
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
   <h1 class="display-4">{{ board.getTitle() }}</h1>
   <p class="lead">{{ board.getDescription() }}</p>

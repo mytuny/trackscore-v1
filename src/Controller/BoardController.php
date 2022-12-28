@@ -76,6 +76,8 @@ class BoardController extends AbstractController
             $entityManager->persist($board);
             $entityManager->flush();
 
+            $this->addFlash('event', $type);
+
             return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $board->getUuidAdmin()]);
         }
 

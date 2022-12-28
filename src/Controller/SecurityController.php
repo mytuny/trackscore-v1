@@ -99,6 +99,7 @@ class SecurityController extends AbstractController
             $entityManager->flush();
 
             $this->addFlash('success', 'Welcome aboard!');
+            $this->addFlash('event', 'sign_up');
 
             return $userAuthenticator->authenticateUser(
                 $user,

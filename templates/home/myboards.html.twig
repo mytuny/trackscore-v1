@@ -18,6 +18,35 @@
         </div>
     {% endfor %}
 
+    {% for event in app.flashes('event') %}
+        {% if event == 'sign_up' %}
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'sign_up',
+                'method': 'email',
+                'userId': '{{ app.user.getId() }}'
+            });
+        </script>
+        {% endif %}
+    {% endfor %}
+
+    {% if app.request.get('m') == 'welcome' and '/login' in app.request.headers.get('referer') %}
+        <div class="container">
+            <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+                Welcome back!
+            </div>
+        </div>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                'event': 'login',
+                'method': 'email',
+                'userId': '{{ app.user.getId() }}'
+            });
+        </script>
+    {% endif %}
+
 <main class="container">
     <div class="latest-header text-center">
         <h1>My Boards</h1>
