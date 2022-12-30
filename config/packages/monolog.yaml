@@ -59,3 +59,8 @@ when@prod:
                 type: stream
                 channels: [deprecation]
                 path: php://stderr
+            loggly:
+                type: loggly
+                token: '%env(LOGGLY_TOKEN)%'
+                level: error
+                tags: trackscore
