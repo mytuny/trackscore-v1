@@ -5,9 +5,13 @@ namespace App\Controller;
 use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard as LeaderboardEntity;
+use App\Entity\LostBoard;
 use App\Entity\Page;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -166,6 +170,37 @@ class HomeController extends AbstractController
     {
         return $this->render('home/products.html.twig', [
             'controller_name' => 'HomeController',
+        ]);
+    }
+
+    /**
+     * @Route("/lost-board", name="lost_board")
+     */
+    public function lostMyBoard(Request $request): Response
+    {
+        $lostBoardEntity = new LostBoard();
+
+        $form = $this->createFormBuilder($lostBoardEntity)
+        ->add('email', EmailType::class)
+        ->add('description', TextareaType::class)
+        ->add('submit', SubmitType::class, ['label' => 'Submit'])
+        ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $lostBoard = $form->getData();
+
+            $entityManager = $this->doctrine->getManager();
+            $entityManager->persist($lostBoard);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Request sent!');
+            $this->redirectToRoute('lost_board', ['_locale' => '', 'm' => 'thank-you']);
+        }
+
+        return $this->render('home/lost-board.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }

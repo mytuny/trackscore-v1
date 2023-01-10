@@ -6,6 +6,7 @@ use App\Entity\AdminSettings;
 use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard;
+use App\Entity\LostBoard;
 use App\Entity\Page;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
@@ -214,6 +215,19 @@ class AdminController extends AbstractController
         return $this->render('admin/settings.html.twig', [
             'settings' => $settings,
             'form' => $form->createView(),
+        ]);
+    }
+
+    /**
+     * @Route("/admin/lost-boards", name="admin_lost_boards")
+     */
+    public function lostBoards(EntityManagerInterface $em): Response
+    {
+        $lostBoardRepo = $em->getRepository(LostBoard::class);
+        $lostBoards = $lostBoardRepo->findAll();
+
+        return $this->render('admin/lost-boards.html.twig', [
+            'lostBoards' => $lostBoards,
         ]);
     }
 }

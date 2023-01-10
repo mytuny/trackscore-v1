@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}I Lost My Board{% endblock %}
+
+{% block body %}
+
+    {% for message in app.flashes('success') %}
+        <div class="container">
+            <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+                {{ message }}
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if not app.request.query.get('m') == 'thank-you' %}
+    <main class="container content">
+        {{ form_start(form) }}
+        <div class="form-group">
+            {{ form_label(form.email, 'Email') }}
+            <div><small>We'll get back to you on this address</small></div>
+            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+            <div class="form-error">
+                {{ form_errors(form.email) }}
+            </div>
+        </div>
+        <div class="form-group">
+            {{ form_label(form.description, 'Description') }}
+            <div><small>Please provide us with maximum information to help identify your board while making sure it's yours!</small></div>
+            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
+            <div class="form-error">
+                {{ form_errors(form.description) }}
+            </div>
+        </div>
+        <br />
+        {{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+        <br />
+        {{ form_end(form) }}
+        <br />
+    </main>
+    {% endif %}
+
+{% endblock %}
