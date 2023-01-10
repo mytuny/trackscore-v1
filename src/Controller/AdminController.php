@@ -35,10 +35,14 @@ class AdminController extends AbstractController
         $feedbackRepo = $em->getRepository(Feedback::class);
         $feedbacksCount = $feedbackRepo->count([]);
 
+        $lostBoardsRepo = $em->getRepository(LostBoard::class);
+        $lostBoardsCount = $lostBoardsRepo->count([]);
+
         return $this->render('admin/index.html.twig', [
             'usersCount' => $usersCount,
             'boardsCount' => $boardsCount,
             'feedbacksCount' => $feedbacksCount,
+            'lostBoardsCount' => $lostBoardsCount,
         ]);
     }
 
