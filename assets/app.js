@@ -125,6 +125,18 @@ var savedInput = function (elem) {
 $('input.form-score_value').on('keyup', dirtyInput);
 $('button.increment-input-value').on('click', dirtyInput);
 
+$('#btn-import-csv-add-round').on('click', function (e) {
+    var html = $('#import-csv-first-round-container').clone();
+    var currCount = parseInt($(this).data('round-count'));
+    html.find('.round-count').text(currCount + 1);
+    html.find('.form-group').append('<button type="button" class="btn btn-xs btn-outline-danger btn-close" aria-label="Close">X</button>');
+    html.find('.btn-close').on('click', function (e) {
+        $(this).parent().parent().remove();
+    });
+    html.appendTo('#import-csv-more-rounds-container');
+    $(this).data('round-count', currCount + 1);
+});
+
 function cleanValidationClass(elem) {
     elem.removeClass('is-valid'); elem.removeClass('is-invalid');
 }

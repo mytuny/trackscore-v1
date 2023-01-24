@@ -34,6 +34,8 @@ class LeaderboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
 
+    protected static $boardType = 'leaderboard';
+
     /**
      * @Route("/create", name="leaderboard_create")
      */
@@ -154,5 +156,52 @@ class LeaderboardController extends BoardController
     public function share(string $adminUuid, Request $request)
     {
         return parent::shareBoard('leaderboard', $adminUuid, $request);
+    }
+
+    /**
+     * @Route("/{adminUuid}/import", name="leaderboard_import")
+     */
+    public function import(string $adminUuid, Request $request)
+    {
+        return parent::import($adminUuid, $request);
+    }
+
+    /**
+     * @Route("/{adminUuid}/import/parser", name="leaderboard_import_parser")
+     */
+    public function csvDataParser(string $adminUuid, Request $request)
+    {
+        $post = $request->request->all();
+        $data = json_decode($post['csvData']);
+
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+        $entityManager = $this->doctrine->getManager();
+
+        // Players Loop
+        for ($i=$post['rangeRowStartPlayers']; $i<=$post['rangeRowEndPlayers']; $i++) {
+            $row = $data[$i];
+            $player = $row[$post['rangeColumnPlayers']];
+            $score = $row[$post['rangeColumnScores']];
+
+            $scoreEntity = new Score();
+            $scoreEntity->setScore($score);
+            $scoreEntity->setBoard($board);
+
+            $playerEntity = new Player();
+            $playerEntity->setFullName($player);
+            $playerEntity->addScore($scoreEntity);
+
+            $scoreEntity->setPlayer($playerEntity);
+            $board->addPlayers($playerEntity);
+
+            $entityManager->persist($playerEntity);
+            $entityManager->persist($scoreEntity);
+        }
+
+        $entityManager->persist($board);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Data imported successfully');
+        return $this->redirectToRoute('leaderboard_show', ['uuid' => $adminUuid]);
     }
 }

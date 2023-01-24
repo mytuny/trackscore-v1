@@ -48,6 +48,13 @@
             <a class="btn btn-secondary" href="{{ path(board.type ~ '_show', {uuid: board.uuidAdmin}) }}">Back</a>
         </div>
         <div class="col-sm col-lg" style="text-align: right;">
+            <a
+                    class="btn btn-sm btn-outline-info"
+                    type="button"
+                    href="{{ url(board.type ~ '_import', {'adminUuid': board.uuidAdmin}) }}"
+            >Import from CSV</a>
+        </div>
+        <div class="col-sm col-lg" style="text-align: right;">
             <a class="btn btn-primary" href="{{ path(board.type ~ '_share', {adminUuid: board.uuidAdmin}) }}">Next</a>
         </div>
     </div>

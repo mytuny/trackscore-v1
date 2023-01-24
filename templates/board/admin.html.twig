@@ -42,6 +42,11 @@
                 href="{{ url(board.type ~ '_round_add', {'adminUuid': board.uuidAdmin}) }}"
         >Add round</a>
         {% endif %}
+        <a
+                class="btn btn-sm btn-outline-info"
+                type="button"
+                href="{{ url(type ~ '_import', {'adminUuid': board.uuidAdmin}) }}"
+        >Import from CSV</a>
     </nav>
 
     <hr />

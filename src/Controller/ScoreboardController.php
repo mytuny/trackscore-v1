@@ -21,6 +21,8 @@ class ScoreboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
 
+    protected static $boardType = 'scoreboard';
+
     /**
      * @Route("/create", name="scoreboard_create")
      */
@@ -308,5 +310,72 @@ class ScoreboardController extends BoardController
         return $this->render('board/scoreboard/round/index.html.twig', [
             'board' => $scoreboard,
         ]);
+    }
+
+    /**
+     * @Route("/{adminUuid}/import", name="scoreboard_import")
+     */
+    public function import(string $adminUuid, Request $request)
+    {
+        return parent::import($adminUuid, $request);
+    }
+
+    /**
+     * @Route("/{adminUuid}/import/parser", name="scoreboard_import_parser")
+     */
+    public function csvDataParser(string $adminUuid, Request $request)
+    {
+        $post = $request->request->all();
+        $data = json_decode($post['csvData']);
+
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+        $entityManager = $this->doctrine->getManager();
+
+        // Players Loop
+        $players = [];
+        for ($i=$post['rangeRowStartPlayers']; $i<=$post['rangeRowEndPlayers']; $i++) {
+            $row = $data[$i];
+            $player = $row[$post['rangeColumnPlayers']];
+
+            $playerEntity = new Player();
+            $playerEntity->setFullName($player);
+            // $playerEntity->addScore($scoreEntity);
+            $board->addPlayers($playerEntity);
+
+            $players[] = $playerEntity;
+
+            $entityManager->persist($playerEntity);
+        }
+
+        // Rounds loop
+        foreach ($post['rangeColumnRound'] as $key => $roundColumnIndex) {
+            $roundRowStartIndex = $post['rangeRowStartRound'][$key];
+            $roundRowEndIndex = $post['rangeRowEndRound'][$key];
+            $subData = array_slice($data, $roundRowStartIndex, $roundRowEndIndex-$roundRowStartIndex+1);
+
+            $roundEntity = new Round();
+            $roundEntity->setName('Round #'.($key+1));
+            $roundEntity->setBoard($board);
+            // $roundEntity->addScore();
+
+            $entityManager->persist($roundEntity);
+
+            foreach ($subData as $k => $roundScoreData) {
+                if (!is_numeric($roundScoreData[$roundColumnIndex])) continue;
+                $scoreEntity = new Score();
+                $scoreEntity->setScore($roundScoreData[$roundColumnIndex]);
+                $scoreEntity->setBoard($board);
+                $scoreEntity->setRound($roundEntity);
+                $scoreEntity->setPlayer($players[$k]);
+
+                $entityManager->persist($scoreEntity);
+            }
+        }
+
+        $entityManager->persist($board);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Data imported successfully');
+        return $this->redirectToRoute('scoreboard_show', ['uuid' => $adminUuid]);
     }
 }

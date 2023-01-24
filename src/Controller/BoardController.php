@@ -260,4 +260,33 @@ class BoardController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    public function import(string $adminUuid, Request $request)
+    {
+        $form = $this->createFormBuilder()
+            ->add('file', FileType::class)
+            ->add('submit', SubmitType::class, ['label' => 'Import'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        $data = array();
+        if ($form->isSubmitted() && $form->isValid()) {
+            $file = $form->get('file')->getData();
+
+            if (($handle = fopen($file->getPathName(), "r")) !== false) {
+                while(($row = fgetcsv($handle)) !== false) {
+                    $data[] = explode(';', $row[0]);
+                }
+                fclose($handle);
+            }
+        }
+
+        return $this->render('board/'. static::$boardType .'/import.html.twig', [
+            'form' => $form->createView(),
+            'data' => $data,
+            'adminUuid' => $adminUuid,
+            'boardType' => static::$boardType,
+        ]);
+    }
 }

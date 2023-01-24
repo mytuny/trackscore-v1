@@ -245,3 +245,10 @@
     border-top: solid 2px #dee2e6;
     background: #f1f1f1;
 }
+
+.divider {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 1.5rem 0;
+    border-top: solid 1px #f2f2f2;
+}
