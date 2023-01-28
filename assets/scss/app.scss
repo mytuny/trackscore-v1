@@ -1,0 +1,162 @@
+@import "./themes/default";
+@import "./themes/dark";
+@import "./themes/spring";
+@import "./themes/handwrittn";
+@import "./themes/dots-circle";
+
+
+.pricing-header, .content {
+    max-width: 700px;
+}
+
+#share-copy1, #share-copy2 {
+    cursor: pointer;
+}
+
+.me-md-auto {
+    margin-right: auto !important;
+}
+
+.main-post {
+    margin-top: 2rem;
+    font-size: x-large;
+}
+
+.latest-header {
+    margin: 3rem 0;
+}
+
+.scoreboard-latest__link {
+    text-decoration: none !important;
+}
+
+/* Feedback fixed button */
+#feedback { 
+    height: 104px; 
+    width: 104px; 
+    position: fixed; 
+    top: 40%; 
+    z-index: 999; 
+    transform: rotate(-90deg); 
+    -webkit-transform: rotate(-90deg); 
+    -moz-transform: rotate(-90deg); 
+    -o-transform: rotate(-90deg); 
+}
+
+#feedback a { 
+    display: block; 
+    background: #549EB9; 
+    height: 40px; 
+    width: 105px; 
+    padding: 4px 15px; 
+    color: #fff;   
+    font-size: 16px; 
+    font-weight: bold; 
+    text-decoration: none; 
+    border: solid 1px #333;
+}
+
+#feedback a:hover { 
+    color: #ddd; 
+}
+
+.theme {
+    background: var(--background-color);
+    font-family: var(--body-font-family, 'Roboto', sans-serif) !important;
+    font-size: var(--body-font-size);
+    font-weight: var(--body-font-weight);
+    line-height: var(--body-line-height);
+    color: var(--body-color);
+}
+
+.board-title {
+    font: var(--h1-font);
+    color: var(--primary-color);
+}
+
+.board-description {
+    color: var(--primary-color);
+}
+
+.board-table {
+    border: var(--board-border);
+    box-shadow: var(--board-shadow);
+    border-radius: var(--board-radius);
+    background-color: var(--board-background-color);
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.board-row {
+    cursor: pointer;
+    margin: var(--board-row-margin);
+    border-radius: var(--board-row-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--board-row-height);
+}
+
+.board-table .board-row:nth-child(even) {
+    background-color: var(--board-background-row-even);
+}
+
+.board-table .board-row:nth-child(odd) {
+    background-color: var(--board-background-row-odd);
+}
+
+.round-container {
+    background-color: var(--board-background-row-even);
+}
+
+.round-list-item {
+    background-color: var(--board-background-color);
+}
+
+.players-list__image {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 0 8px;
+}
+
+.ticket-subject {
+    border-bottom: solid #dee2e6;
+    padding: 1rem;
+}
+
+.ticket-conversation {
+    padding: 1rem;
+    position: relative;
+}
+
+.ticket-message {
+    position: relative;
+    padding: 1rem;
+    border: solid 1px #dee2e6;
+    max-width: 75%;
+    margin: 1rem 8px;
+}
+
+.ticket-message.you {
+    background: #f1f1f1;
+}
+
+.ticket-message.me {
+    margin-left: auto;
+}
+
+.ticket-message__time {
+    float: right;
+    font-size: xx-small;
+}
+
+.ticket-new-message {
+    padding: 1.5rem 1rem;
+    border-top: solid 2px #dee2e6;
+    background: #f1f1f1;
+}
+
+
+
+

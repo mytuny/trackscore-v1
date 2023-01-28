@@ -8,7 +8,7 @@
     <div class="board-table list-group table-striped table-hover">
         {% for player in players %}
         <div class="board-row list-group-item">
-            <div class="row" style="width: 100%;">
+            <div class="row board-row_container" style="width: 100%;">
                 <div class="board-row_position col-sm-2">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</div>
                 <div class="board-row_name col-sm">
                     {% if asset_exists('uploads/' ~ player.image) %}

@@ -224,6 +224,7 @@ class BoardController extends AbstractController
                     'Dark' => 'dark',
                     'Spring' => 'spring',
                     'Handwrittn' => 'handwrittn',
+                    'Dots Circle' => 'dots-circle',
                 ],
             ])
             ->add('submit', SubmitType::class, ['label' => 'Update'])
