@@ -3,6 +3,17 @@
 @import "./themes/spring";
 @import "./themes/handwrittn";
 @import "./themes/dots-circle";
+@import "./themes/blue-cat";
+
+.site-header {
+    min-height: 10vh;
+    margin: 0;
+
+    .navbar {
+        padding: 0;
+    }
+}
+
 
 
 .pricing-header, .content {
@@ -67,6 +78,11 @@
     font-weight: var(--body-font-weight);
     line-height: var(--body-line-height);
     color: var(--body-color);
+    min-height: 90vh;
+}
+
+.board-container {
+    padding: 0;
 }
 
 .board-title {
