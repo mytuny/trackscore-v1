@@ -378,4 +378,12 @@ class ScoreboardController extends BoardController
         $this->addFlash('success', 'Data imported successfully');
         return $this->redirectToRoute('scoreboard_show', ['uuid' => $adminUuid]);
     }
+
+    /**
+     * @Route("/{adminUuid}/upgrade", name="scoreboard_upgrade")
+     */
+    public function upgrade(string $adminUuid, Request $request)
+    {
+        return parent::upgradeBoard($adminUuid, $request);
+    }
 }

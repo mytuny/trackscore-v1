@@ -42,11 +42,20 @@
                 href="{{ url(board.type ~ '_round_add', {'adminUuid': board.uuidAdmin}) }}"
         >Add round</a>
         {% endif %}
+        {% if board.isPremium() %}
         <a
                 class="btn btn-sm btn-outline-info"
                 type="button"
                 href="{{ url(type ~ '_import', {'adminUuid': board.uuidAdmin}) }}"
         >Import from CSV</a>
+        {% endif %}
+        {% if not board.isPremium() %}
+            <a
+                    class="btn btn-sm btn-outline-info"
+                    type="button"
+                    href="{{ url(type ~ '_upgrade', {'adminUuid': board.uuidAdmin}) }}"
+            >Upgrade</a>
+        {% endif %}
     </nav>
 
     <hr />

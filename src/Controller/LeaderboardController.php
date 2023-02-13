@@ -204,4 +204,12 @@ class LeaderboardController extends BoardController
         $this->addFlash('success', 'Data imported successfully');
         return $this->redirectToRoute('leaderboard_show', ['uuid' => $adminUuid]);
     }
+
+    /**
+     * @Route("/{adminUuid}/upgrade", name="leaderboard_upgrade")
+     */
+    public function upgrade(string $adminUuid, Request $request)
+    {
+        return parent::upgradeBoard($adminUuid, $request);
+    }
 }

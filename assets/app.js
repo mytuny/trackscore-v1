@@ -7,6 +7,7 @@
 
 // any CSS you import will output into a single css file (app.css in this case)
 import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
 import "toastify-js/src/toastify.css";
 import './styles/quick-website.css';
 import './styles/app.css';
@@ -135,6 +136,11 @@ $('#btn-import-csv-add-round').on('click', function (e) {
     });
     html.appendTo('#import-csv-more-rounds-container');
     $(this).data('round-count', currCount + 1);
+});
+
+$('#btn-premium-checkout').on('click', function (e) {
+    console.log('qsdqs');
+    Paddle.Checkout.open({ product: 43647 });
 });
 
 function cleanValidationClass(elem) {

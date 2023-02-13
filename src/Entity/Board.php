@@ -111,6 +111,11 @@ class Board
      */
     private $layout;
 
+    /**
+     * @ORM\Column(type="boolean", nullable=true)
+     */
+    private $premium;
+
 
 
     public function __construct(string $type = 'leaderboard')
@@ -362,6 +367,18 @@ class Board
     public function setLayout(?string $layout): self
     {
         $this->layout = $layout;
+
+        return $this;
+    }
+
+    public function isPremium(): ?bool
+    {
+        return $this->premium;
+    }
+
+    public function setPremium(?bool $premium): self
+    {
+        $this->premium = $premium;
 
         return $this;
     }

@@ -16,6 +16,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
@@ -287,6 +288,16 @@ class BoardController extends AbstractController
             'data' => $data,
             'adminUuid' => $adminUuid,
             'boardType' => static::$boardType,
+        ]);
+    }
+
+    public function upgradeBoard(string $adminUuid, Request $request): Response
+    {
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        return $this->render('board/'. static::$boardType .'/upgrade.html.twig', [
+            'board' => $board,
+            'paypalClientId' => 'AQZaXJpKF94DFeI1x9KP_Vg3SDBapm68Zs1LsgrDgYO9G4wpT6cEm2aoscaI8G36qBDqHvoOv-6zVWzn'
         ]);
     }
 }
