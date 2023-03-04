@@ -213,6 +213,20 @@ class BoardController extends AbstractController
 
     public function admin(string $type, Board $board, Request $request)
     {
+        $regular = [
+            'Default theme' => 'default',
+            'Dark' => 'dark',
+            'Spring' => 'spring',
+            'Handwrittn' => 'handwrittn',
+        ];
+
+        $premium = [
+            'Dots Circle' => 'dots-circle',
+            'Blue Cat' => 'blue-cat',
+        ];
+
+        $themes = $board->isPremium() ? array_merge($regular, $premium) : $regular;
+
         $form = $this->createFormBuilder($board)
             ->add('title', TextType::class)
             ->add('description', TextareaType::class)
@@ -223,13 +237,7 @@ class BoardController extends AbstractController
                 ],
             ])
             ->add('theme', ChoiceType::class, [
-                'choices' => [
-                    'Default theme' => 'default',
-                    'Dark' => 'dark',
-                    'Spring' => 'spring',
-                    'Handwrittn' => 'handwrittn',
-                    'Dots Circle' => 'dots-circle',
-                ],
+                'choices' => $themes,
             ])
             ->add('submit', SubmitType::class, ['label' => 'Update'])
         ;
