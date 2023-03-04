@@ -1,4 +1,5 @@
-<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+<main class="theme {{ board.getTheme() }}">
+<div class="board-header pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
   <h1 class="board-title display-4">{{ board.getTitle() }}</h1>
   <p class="board-description lead">{{ board.getDescription() }}</p>
 </div>
@@ -8,8 +9,11 @@
     <div class="board-table list-group table-striped table-hover">
         {% for player in players %}
         <div class="board-row list-group-item">
-            <div class="row" style="width: 100%;">
-                <div class="board-row_position col-sm-2">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</div>
+            <div class="row board-row_container" style="width: 100%;">
+                <div class="board-row_position col-sm-2">
+                    <span class="board-row_position--value">{{ loop.index }}</span> 
+                    <span class="board-row_position--icon">{% if loop.index == 1 %}🏆{% endif %}</span>
+                </div>
                 <div class="board-row_name col-sm">
                     {% if asset_exists('uploads/' ~ player.image) %}
                         <img src="{{ asset('uploads/' ~ player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
@@ -53,3 +57,4 @@
     <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
     {% endif %}
 </div>
+</main>

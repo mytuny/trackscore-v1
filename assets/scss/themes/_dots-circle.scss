@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&display=swap');
+
+/**
+* Custom Theme: Premium Yellow
+**/
+.theme.dots-circle {
+    --border-radius: 0;
+    --background-color: #f5b900;
+    --board-background-color: rgba(255, 255, 255, 0);
+    --board-background-row-even: #000000;
+    --board-background-row-odd: #000000;
+    --board-border: none;
+    --board-shadow: 3px 5px 7px 1px rgba(0, 0, 0, .05);
+    --board-radius: var(--border-radius);
+    --board-row-margin: 8px;
+    --board-row-radius: none;
+    --primary-color: #000000;
+    --secondary-color: rgba(0, 5, 54, 0.6);
+    --board-row-height: 55px;
+    --primary-shadow: 0 0 1px;
+    --secondary-shadow: 3px 5px 7px 1px rgba(0, 0, 0, .05);
+    --h1-font: 50px 'Open Sans', sans-serif;
+    --border-radius: 5px;
+    --body-font-family: 'Open Sans', sans-serif;
+    background-image: url('../../images/dots_circle.png');
+    background-repeat: space;
+    background-size: 50%;
+    background-blend-mode: overlay;
+
+    .board-table {
+        color: #ffffff;
+        text-transform: uppercase;
+    }
+
+    .board-title {
+        text-transform: uppercase;
+        font-weight: bolder;
+    }
+
+    .board-row {
+        border: none;
+        border-radius: 0 !important;
+
+        .board-row_container {
+            display: flex;
+            align-items: center;
+        }
+    }
+}

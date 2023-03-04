@@ -11,6 +11,7 @@ import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
 import "toastify-js/src/toastify.css";
 import './styles/quick-website.css';
 import './styles/app.css';
+import './scss/app.scss';
 
 // Need jQuery? Install it with "yarn add jquery", then uncomment to import it.
 import $ from 'jquery';

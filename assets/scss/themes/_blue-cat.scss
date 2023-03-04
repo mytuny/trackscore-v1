@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;700;800&display=swap');
+
+/**
+* Custom Theme: Premium Yellow
+**/
+.theme.blue-cat {
+
+    --border-radius: 0;
+    --background-color: #3366cc;
+    --board-background-color: rgba(255, 255, 255, 0);
+    --board-background-row-even: #1a1a1a;
+    --board-background-row-odd: #1a1a1a;
+    --board-border: none;
+    --board-radius: var(--border-radius);
+    --board-row-margin: 8px;
+    --board-row-radius: none;
+    --primary-color: #fff;
+    --secondary-color: #ecb05e;
+    --board-row-height: 55px;
+    --primary-shadow: 0 0 1px;
+    --body-font-family: 'MuseoModerno', cursive;
+    --h1-font: 50px 'MuseoModerno', cursive;
+    background-image: url('../../images/abstract-blue.png') !important;
+    background-repeat: no-repeat;
+
+    background: #3366cc;
+    color: #fff;
+    font-weight: bold;
+    padding-top: 2rem;
+
+    .board-header {
+        background-color: #1a1a1a;
+        border-radius: 40px;
+        margin-bottom: var(--board-row-margin);
+
+        .board-title {
+            color: var(--secondary-color);
+        }
+
+        .board-description {
+            color: var(--background-color);
+        }
+    }
+
+    .board-row {
+        background-color: #1a1a1a;
+        height: 80px;
+        border-radius: 40px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+        border: none;
+        padding: 0;
+        margin: var(--board-row-margin) 0;
+
+        &:first-child {
+            color: var(--secondary-color);
+        }
+
+        .board-row_container {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .board-row_position--value {
+            background: var(--background-color);
+            border-radius: 50%;
+            height: 45px;
+            width: 45px;
+            display: inline-block;
+            line-height: 2.5;
+            text-align: center;
+        }
+
+        .board-row_position--icon {
+            font-size: 2rem;
+            position: absolute;
+        }
+
+        .board-row_score {
+            height: 45px;
+            width: 55px;
+            border-radius: 22px;
+            background: var(--background-color);
+            line-height: 2.5;
+            text-align: center;
+            max-width: 120px;
+            margin-right: 15px;
+        }
+    }
+}
