@@ -325,7 +325,7 @@ class BoardController extends AbstractController
 
         return $this->render('board/upgrade.html.twig', [
             'board' => $board,
-            'paypalClientId' => 'AQZaXJpKF94DFeI1x9KP_Vg3SDBapm68Zs1LsgrDgYO9G4wpT6cEm2aoscaI8G36qBDqHvoOv-6zVWzn',
+            'paypalClientId' => $this->getParameter('paypal_client_id'),
         ]);
     }
 
