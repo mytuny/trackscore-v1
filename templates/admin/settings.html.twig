@@ -36,6 +36,13 @@
             </div>
         </div>
         <div class="form-group">
+            {{ form_label(form.script_head, 'Script Ads') }}
+            {{ form_widget(form.script_ads, {'attr': {'class': 'form-control'}}) }}
+            <div class="form-error">
+                {{ form_errors(form.script_ads) }}
+            </div>
+        </div>
+        <div class="form-group">
             {{ form_label(form.script_body_top, 'Script after <body>') }}
             {{ form_widget(form.script_body_top, {'attr': {'class': 'form-control'}}) }}
             <div class="form-error">

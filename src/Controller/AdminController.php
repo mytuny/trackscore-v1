@@ -187,6 +187,7 @@ class AdminController extends AbstractController
         
         $form = $this->createFormBuilder($default)
             ->add('script_head', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
+            ->add('script_ads', TextareaType::class, ['attr' => ['rows' => 5], 'required' => false])
             ->add('script_body_top', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
             ->add('script_body_bottom', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Save Settings

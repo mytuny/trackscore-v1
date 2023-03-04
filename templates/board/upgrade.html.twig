@@ -4,6 +4,18 @@
 
 {% block body %}
 
+    <div id="alert-payment-canceled" class="container" style="display: none;">
+        <div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
+            You've just canceled the payment. You may consider trying again!
+        </div>
+    </div>
+
+    <div id="alert-payment-error" class="container" style="display: none;">
+        <div class="alert alert-danger text-center mb-3 alert-dismissible fade show">
+            Something went wrong. We couldn't receive your payment!
+        </div>
+    </div>
+
     <div class="container content">
         <main>
             <div class="py-5 text-center">
@@ -40,7 +52,6 @@
                             <ul class="list-unstyled mt-3 mb-4">
                                 <li>No Ads</li>
                                 <li>500 maximum players</li>
-                                <li>Email support</li>
                                 <li>Premium themes</li>
                                 <li>Import from CSV</li>
                             </ul>
@@ -56,8 +67,42 @@
     <script src="https://www.paypal.com/sdk/js?client-id={{ paypalClientId }}&currency=USD"></script>
     <script type="text/javascript">
         paypal.Buttons({
-            createOrder() {},
-            onApprove(data) {}
-        }).render('#paypal-button-container');
+            style: {
+                color: 'blue'
+            },
+            createOrder(data, actions) {
+                const createOrderPayload = {
+                  purchase_units: [
+                    {
+                      amount: {
+                        value: '2.9',
+                      },
+                    },
+                  ],
+                };
+
+                return actions.order.create(createOrderPayload);
+            },
+            onApprove(data) {
+                return fetch("/order/create", {
+                    method: "POST",
+                    body: JSON.stringify({board: '{{ board.getId() }}', payment: data})
+                })
+                .then((response) => response.json())
+                .then((orderData) => {
+                    window.location.replace('/order/' + orderData.orderId + '/success?token={{ csrf_token("payment_success") }}');
+                });
+            },
+            onCancel(data) {
+                $('#alert-payment-canceled').show();
+            },
+            onError(err) {
+                $('#alert-payment-error').show();
+            }
+        })
+        .render('#paypal-button-container')
+        .catch((err) => {
+            console.console.log('PayPal Buttons failed to render');
+        });
     </script>
 {% endblock %}

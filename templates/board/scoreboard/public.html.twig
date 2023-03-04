@@ -11,6 +11,9 @@
         {% endblock %}
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;500;700&family=Roboto:wght@100;300;400;500;700&family=Hurricane&family=Permanent+Marker&display=swap" rel="stylesheet">
         {{ admin_settings('script_head') | raw }}
+        {% if board is not defined or not board.isPremium() %}
+            {{ admin_settings('script_ads') | raw }}
+        {% endif %}
     </head>
     <body class="theme {{ board.getTheme() }}">
         {{ admin_settings('script_body_top') | raw }}

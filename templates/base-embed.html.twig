@@ -10,6 +10,9 @@
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
         {{ admin_settings('script_head') | raw }}
+        {% if board is not defined or not board.isPremium() %}
+            {{ admin_settings('script_ads') | raw }}
+        {% endif %}
     </head>
     <body class="theme {{ board.getTheme() }}">
         {{ admin_settings('script_body_top') | raw }}

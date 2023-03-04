@@ -32,8 +32,6 @@ use function foo\func;
  */
 class LeaderboardController extends BoardController
 {
-    public const MAX_PLAYERS_LIMIT = 150;
-
     protected static $boardType = 'leaderboard';
 
     /**
@@ -104,8 +102,9 @@ class LeaderboardController extends BoardController
 
         if ($formAddPlayer->isSubmitted() && $formAddPlayer->isValid()) {
             // Max Players Limit Control
-            if (count($leaderboard->getPlayers()) >= self::MAX_PLAYERS_LIMIT) {
-                $this->addFlash('warning', 'You have reached the maximum players limit!');
+            if ( $leaderboard->getPlayers()->count() >= $this->_getMaxPlayersLimit($leaderboard) ) {
+                $txt2 = $leaderboard->isPremium() ? '' : ' Upgrade your board.';
+                $this->addFlash('warning', 'You have reached the maximum players limit!' . $txt2);
 
                 return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
             }
@@ -167,7 +166,7 @@ class LeaderboardController extends BoardController
     }
 
     /**
-     * @Route("/{adminUuid}/import/parser", name="leaderboard_import_parser")
+     * @Route("/{adminUuid}/import/parser", name="leaderboard_import_parser", methods={"POST","HEAD"})
      */
     public function csvDataParser(string $adminUuid, Request $request)
     {

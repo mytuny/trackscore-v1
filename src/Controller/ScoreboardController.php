@@ -127,8 +127,9 @@ class ScoreboardController extends BoardController
 
         if ($formAddPlayer->isSubmitted() && $formAddPlayer->isValid()) {
             // Max Players Limit Control
-            if (count($scoreboard->getPlayers()) >= self::MAX_PLAYERS_LIMIT) {
-                $this->addFlash('warning', 'You have reached the maximum players limit!');
+            if ( $scoreboard->getPlayers()->count() >= $this->_getMaxPlayersLimit($scoreboard) ) {
+                $txt2 = $scoreboard->isPremium() ? '' : ' Upgrade your board.';
+                $this->addFlash('warning', 'You have reached the maximum players limit!' . $txt2);
 
                 return $this->redirectToRoute('scoreboard_edit_players', ['adminUuid' => $adminUuid]);
             }
@@ -321,7 +322,7 @@ class ScoreboardController extends BoardController
     }
 
     /**
-     * @Route("/{adminUuid}/import/parser", name="scoreboard_import_parser")
+     * @Route("/{adminUuid}/import/parser", name="scoreboard_import_parser", methods={"POST","HEAD"})
      */
     public function csvDataParser(string $adminUuid, Request $request)
     {

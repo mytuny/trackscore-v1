@@ -24,6 +24,9 @@ use Symfony\Component\Validator\Constraints\File;
 
 class BoardController extends AbstractController
 {
+    public const MAX_PLAYERS_LIMIT = 50;
+    public const MAX_PLAYERS_LIMIT_PRIMIUM = 500;
+
     protected $repository;
     protected $doctrine;
 
@@ -264,6 +267,13 @@ class BoardController extends AbstractController
 
     public function import(string $adminUuid, Request $request)
     {
+        // Retreive the board
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        if ( !$board->isPremium() ) {
+            throw $this->createAccessDeniedException('You discovred a premium feature! Upgrade your board to be able to upload from a CSV file.');
+        }
+
         $form = $this->createFormBuilder()
             ->add('file', FileType::class)
             ->add('submit', SubmitType::class, ['label' => 'Import'])
@@ -295,9 +305,23 @@ class BoardController extends AbstractController
     {
         $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
 
-        return $this->render('board/'. static::$boardType .'/upgrade.html.twig', [
+        if (!$board) {
+            throw $this->createNotFoundException('Invalid Board');
+        }
+
+        if ($board->isPremium()) {
+            $this->addFlash('error', 'Board already upgraded!');
+            return $this->redirectToRoute(static::$boardType . '_show', ['uuid' => $adminUuid]);
+        }
+
+        return $this->render('board/upgrade.html.twig', [
             'board' => $board,
-            'paypalClientId' => 'AQZaXJpKF94DFeI1x9KP_Vg3SDBapm68Zs1LsgrDgYO9G4wpT6cEm2aoscaI8G36qBDqHvoOv-6zVWzn'
+            'paypalClientId' => 'AQZaXJpKF94DFeI1x9KP_Vg3SDBapm68Zs1LsgrDgYO9G4wpT6cEm2aoscaI8G36qBDqHvoOv-6zVWzn',
         ]);
+    }
+
+    protected function _getMaxPlayersLimit(Board $board)
+    {
+        return $board->isPremium() ? self::MAX_PLAYERS_LIMIT_PRIMIUM : self::MAX_PLAYERS_LIMIT;
     }
 }
