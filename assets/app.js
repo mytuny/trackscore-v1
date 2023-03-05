@@ -100,9 +100,6 @@ $(document).ready(function() {
         });
     }
 
-    // Render Feedback.js Button
-    new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
-
     $('.increment-input-value').on('click', function (event) {
         var btn = $(this);
         var input = btn.parent().find('input[type=text]');

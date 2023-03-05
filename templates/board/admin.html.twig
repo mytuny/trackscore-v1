@@ -194,4 +194,11 @@
   </div>
 </div>
 
+<script>
+    window.addEventListener('load', function () {
+        // Render Feedback.js Button
+        new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
+    })
+</script>
+
 {% endblock %}
