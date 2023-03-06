@@ -314,6 +314,34 @@ class ScoreboardController extends BoardController
     }
 
     /**
+     * @Route("/{adminUuid}/round/{roundId}/delete", name="scoreboard_round_delete")
+     */
+    public function deleteRound(string $adminUuid, int $roundId, Request $request)
+    {
+        // Retrieve the scoreboard
+        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
+
+        if (!$scoreboard) {
+            throw $this->createNotFoundException('Scoreboard Not Found');
+        }
+
+        $round = array_values(array_filter($scoreboard->getRounds()->toArray(), function ($r) use ($roundId) {return $r->getId() == $roundId;}));
+        $round = is_array($round) && !empty($round) ? $round[0] : null;
+
+        if ( is_null($round) ) {
+            $this->addFlash('danger', 'Uknown Round!');
+            return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
+        }
+
+        $entityManager = $this->doctrine->getManager();
+        $entityManager->remove($round);
+        $entityManager->flush();
+
+        $this->addFlash('success', 'Round deleted successfully!');
+        return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
+    }
+
+    /**
      * @Route("/{adminUuid}/import", name="scoreboard_import")
      */
     public function import(string $adminUuid, Request $request)
