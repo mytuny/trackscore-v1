@@ -55,8 +55,8 @@
                                         {{ form_widget(formEditPlayer.newImage) }}
                                     </div>
                                     <div class="col-4">
-                                        {% if asset_exists('uploads/' ~ formEditPlayer.image.vars.value) %}
-                                            <img src="{{ asset('uploads/' ~ formEditPlayer.image.vars.value) }}" width="100">
+                                        {% if formEditPlayer.image.vars.value is not empty %}
+                                            <img src="{{ asset(formEditPlayer.image.vars.value) }}" width="100">
                                         {% endif %}
                                         {{ form_widget(formEditPlayer.image, {'attr': {'class': 'form-control'}}) }}
                                     </div>
