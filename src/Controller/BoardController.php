@@ -155,59 +155,61 @@ class BoardController extends AbstractController
             $updatedPlayer = $formEditPlayer->getData();
             $image = $formEditPlayer->get('newImage')->getData();
 
-            $url = 'https://upload.imagekit.io/api/v1/files/upload';
-            $publicKey = 'public_s528OgZKkeuOsZUxSHkPI2YBJDw=';
-            $privateKey = 'private_nNhu8MnKgXV86pJkDzS2JoH15uk=';
+            if ( !empty($image) ) {
+                $url = 'https://upload.imagekit.io/api/v1/files/upload';
+                $publicKey = 'public_s528OgZKkeuOsZUxSHkPI2YBJDw=';
+                $privateKey = 'private_nNhu8MnKgXV86pJkDzS2JoH15uk=';
 
-            $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
-            $safeFilename = $slugger->slug($filename);
-            $uniqueFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
+                $filename = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
+                $safeFilename = $slugger->slug($filename);
+                $uniqueFilename = $safeFilename . '-' . uniqid() . '.' . $image->guessExtension();
 
-            $env = $this->getParameter('kernel.environment');
+                $env = $this->getParameter('kernel.environment');
 
-            $formData = [
-                'file' => curl_file_create($image->getRealPath()),
-                'fileName' => $uniqueFilename,
-                'folder' => $env . '/player'
-            ];
-            
-            $headers = array(
-                "Content-Type: multipart/form-data",
-                "Authorization: Basic " . base64_encode($privateKey.':'.$publicKey)
-            );
-    
-            $ch = curl_init();
-            $options = array(
-                CURLOPT_URL => $url,
-                CURLOPT_HEADER => true,
-                CURLOPT_POST => true,
-                CURLOPT_HTTPHEADER => $headers,
-                CURLOPT_POSTFIELDS => $formData,
-                CURLOPT_INFILESIZE => $image->getSize(),
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_SSL_VERIFYHOST => false,
-                CURLOPT_SSL_VERIFYPEER => false
-            );
-    
-            curl_setopt_array($ch, $options);
-            $response = curl_exec($ch);
-    
-            if (!curl_error($ch)) {
-                $info = curl_getinfo($ch);
-                if ($info['http_code'] == 200) {
-                    list($header, $body) = explode("\r\n\r\n", $response, 2);
-                    $data = json_decode($body, true);
-                    $updatedPlayer->setImage($data['url']);
+                $formData = [
+                    'file' => curl_file_create($image->getRealPath()),
+                    'fileName' => $uniqueFilename,
+                    'folder' => $env . '/player'
+                ];
+                
+                $headers = array(
+                    "Content-Type: multipart/form-data",
+                    "Authorization: Basic " . base64_encode($privateKey.':'.$publicKey)
+                );
+        
+                $ch = curl_init();
+                $options = array(
+                    CURLOPT_URL => $url,
+                    CURLOPT_HEADER => true,
+                    CURLOPT_POST => true,
+                    CURLOPT_HTTPHEADER => $headers,
+                    CURLOPT_POSTFIELDS => $formData,
+                    CURLOPT_INFILESIZE => $image->getSize(),
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_SSL_VERIFYHOST => false,
+                    CURLOPT_SSL_VERIFYPEER => false
+                );
+        
+                curl_setopt_array($ch, $options);
+                $response = curl_exec($ch);
+        
+                if (!curl_error($ch)) {
+                    $info = curl_getinfo($ch);
+                    if ($info['http_code'] == 200) {
+                        list($header, $body) = explode("\r\n\r\n", $response, 2);
+                        $data = json_decode($body, true);
+                        $updatedPlayer->setImage($data['url']);
+                    } else {
+                        $this->addFlash('error', 'Upload Error: ' . $info['http_code']);
+                        return $this->redirectToRoute($type . '_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+                    }
                 } else {
-                    $this->addFlash('error', 'Upload Error: ' . $info['http_code']);
+                    $this->addFlash('error', 'Failed to upload the file.');
                     return $this->redirectToRoute($type . '_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
                 }
-            } else {
-                $this->addFlash('error', 'Failed to upload the file.');
-                return $this->redirectToRoute($type . '_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
+        
+                curl_close($ch);
             }
-    
-            curl_close($ch);
 
             // Update player
             $entityManager = $this->doctrine->getManager();
