@@ -182,6 +182,8 @@ class LeaderboardControllerTest extends WebTestCase
         $form = $crawler->selectButton('Save Changes')->form();
         $client->submit($form);
 
+        $this->assertResponseRedirects();
+        $crawler = $client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('div.alert.alert-success');
     }
