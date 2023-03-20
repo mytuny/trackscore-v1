@@ -46,7 +46,7 @@ class AppExtension extends AbstractExtension
 
     public function asset_exists(string $path)
     {
-        return is_file($path);
+        return is_file($this->rootPath . '/public/' . $path);
     }
 
     public function admin_settings(string $name)
