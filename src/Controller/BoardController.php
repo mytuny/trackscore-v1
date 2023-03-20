@@ -21,6 +21,7 @@ use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Routing\Annotation\Route;
 
 class BoardController extends AbstractController
 {
@@ -34,6 +35,17 @@ class BoardController extends AbstractController
     {
         $this->repository = $em->getRepository(Board::class);
         $this->doctrine = $doctrine;
+    }
+
+    /**
+     * @Route("/board/{id}", name="board_redirect")
+     */
+    public function board(int $id, EntityManagerInterface $em): Response
+    {
+        $boardRepo = $em->getRepository(Board::class);
+        $board = $boardRepo->findOneBy(['id' => $id]);
+        
+        return $this->redirectToRoute($board->getType() . '_show', ['uuid' => $board->getUuidAdmin()]);
     }
 
     public function createBoard(string $type, Request $request, Security $security)

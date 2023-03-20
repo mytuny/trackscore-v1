@@ -107,19 +107,6 @@ $(document).ready(function() {
         input.val(val);
     });
 
-    $('.btn-player-update').on('click', function (e) {
-        var elem = $(this);
-        var playerId = elem.data('player-id');
-        $.ajax({
-            url: '/admin/uploads/'+playerId+'/update',
-            type: 'PUT',
-            success: function(r) {
-                console.log(r);
-                elem.parent().parent().find('.player-image').text(r.image);
-            }
-        });
-    });
-
 });
 
 var dirtyInput = function () {

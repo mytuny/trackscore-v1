@@ -7,6 +7,7 @@ use App\Entity\Board;
 use App\Entity\Feedback;
 use App\Entity\Leaderboard;
 use App\Entity\LostBoard;
+use App\Entity\Order;
 use App\Entity\Page;
 use App\Entity\Player;
 use App\Entity\User;
@@ -43,11 +44,15 @@ class AdminController extends AbstractController
         $lostBoardsRepo = $em->getRepository(LostBoard::class);
         $lostBoardsCount = $lostBoardsRepo->count([]);
 
+        $ordersRepo = $em->getRepository(Order::class);
+        $ordersCount = $ordersRepo->count([]);
+
         return $this->render('admin/index.html.twig', [
             'usersCount' => $usersCount,
             'boardsCount' => $boardsCount,
             'feedbacksCount' => $feedbacksCount,
             'lostBoardsCount' => $lostBoardsCount,
+            'ordersCount' => $ordersCount,
         ]);
     }
 
@@ -242,93 +247,15 @@ class AdminController extends AbstractController
     }
 
     /**
-     * @Route("/admin/uploads", name="admin_uploads")
+     * @Route("/admin/orders", name="admin_orders")
      */
     public function uploads(EntityManagerInterface $em): Response
     {
-        $playersRepo = $em->getRepository(Player::class);
-        $players = $playersRepo->matching(
-            Criteria::create()->where(
-                Criteria::expr()->neq('image', NULL)
-            )
-        );
+        $ordersRepo = $em->getRepository(Order::class);
+        $orders = $ordersRepo->findAll();
 
-        return $this->render('admin/uploads.html.twig', [
-            'players' => $players,
+        return $this->render('admin/orders.html.twig', [
+            'orders' => $orders,
         ]);
-    }
-
-    /**
-     * @Route("/admin/uploads/{playerId}/update", name="admin_update_player_image", methods={"PUT"})
-     */
-    public function updatePlayerImage($playerId, EntityManagerInterface $em): JsonResponse
-    {
-        $playersRepo = $em->getRepository(Player::class);
-        $player = $playersRepo->findOneBy(['id' => $playerId]);
-
-        $path = $this->getParameter('uploads_dir') . '/' . $player->getImage();
-        $image = new File($path);
-
-        $url = 'https://upload.imagekit.io/api/v1/files/upload';
-        $publicKey = 'public_s528OgZKkeuOsZUxSHkPI2YBJDw=';
-        $privateKey = 'private_nNhu8MnKgXV86pJkDzS2JoH15uk=';
-
-        $uniqueFilename = $player->getImage();
-
-        $env = $this->getParameter('kernel.environment');
-
-        $formData = [
-            'file' => curl_file_create($image->getRealPath()),
-            'fileName' => $uniqueFilename,
-            'folder' => $env . '/player'
-        ];
-        
-        $headers = array(
-            "Content-Type: multipart/form-data",
-            "Authorization: Basic " . base64_encode($privateKey.':'.$publicKey)
-        );
-
-        $ch = curl_init();
-        $options = array(
-            CURLOPT_URL => $url,
-            CURLOPT_HEADER => true,
-            CURLOPT_POST => true,
-            CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_POSTFIELDS => $formData,
-            CURLOPT_INFILESIZE => $image->getSize(),
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_SSL_VERIFYHOST => false,
-            CURLOPT_SSL_VERIFYPEER => false
-        );
-
-        curl_setopt_array($ch, $options);
-        $response = curl_exec($ch);
-
-        if (!curl_error($ch)) {
-            $info = curl_getinfo($ch);
-            if ($info['http_code'] == 200) {
-                list($header, $body) = explode("\r\n\r\n", $response, 2);
-                $data = json_decode($body, true);
-                $player->setImage($data['url']);
-
-                $em->persist($player);
-                $em->flush();
-
-                return $this->json([
-                    'playerId' => $playerId,
-                    'image' => $player->getImage()
-                ]);
-            } else {
-                return $this->json([
-                    "error" => "HTTP Code " . $info['http_code']
-                ]);
-            }
-        } else {
-            return $this->json([
-                "error" => "cURL Error"
-            ]);
-        }
-
-        curl_close($ch);
     }
 }

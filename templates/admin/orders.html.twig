@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Uploads{% endblock %}
+
+{% block body %}
+
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#ID</th>
+                <th scope="col">Status</th>
+                <th scope="col">Board</th>
+                <th scope="col">Price</th>
+                <th scope="col">Date</th>
+            </tr>
+    </thead>
+    <tbody>
+    {% for order in orders %}
+        <tr>
+            <th>{{ order.getId() }}</th>
+            <td>{{ order.getStatus() }}</td>
+            <td>
+                <a class="btn btn-link" href="{{ path('board_redirect', {id: order.getOrderProducts().first().getProductId()}) }}">
+                {{ order.getOrderProducts().first().getProductId() }}
+                </a>
+            </td>
+            <td>${{ order.getOrderProducts().first().getPrice() }}</td>
+            <td>{{ order.getCreatedAt() | date("m-d-Y g:ia") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</div>
+
+{% endblock %}
