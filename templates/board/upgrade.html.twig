@@ -70,27 +70,30 @@
             style: {
                 color: 'blue'
             },
-            createOrder(data, actions) {
-                const createOrderPayload = {
-                  purchase_units: [
-                    {
-                      amount: {
-                        value: '2.9',
-                      },
+            // Sets up the transaction when a payment button is clicked
+            createOrder: function () {
+                return fetch('/order/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
                     },
-                  ],
-                };
-
-                return actions.order.create(createOrderPayload);
+                    body: null
+                })
+                .then(response => response.json())
+                .then(order => order.id)
             },
+            // Finalize the transaction after payer approval
             onApprove(data) {
-                return fetch("/order/create", {
+                return fetch('/order/capture/'+data.orderID, {
                     method: "POST",
-                    body: JSON.stringify({board: '{{ board.getId() }}', payment: data})
+                    body: JSON.stringify({
+                        boardId: '{{ board.getId() }}'
+                    })
                 })
                 .then((response) => response.json())
                 .then((orderData) => {
-                    window.location.replace('/order/' + orderData.orderId + '/success?token={{ csrf_token("payment_success") }}');
+                    // Successful capture! For dev/demo purposes:
+                    window.location.replace('/order/success?board={{ board.getId() }}&token={{ csrf_token("payment_success") }}');
                 });
             },
             onCancel(data) {

@@ -53,6 +53,11 @@ class OrderPayment
      */
     private $OrderId;
 
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    private $transactionId;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -138,6 +143,18 @@ class OrderPayment
     public function setOrderId(?Order $OrderId): self
     {
         $this->OrderId = $OrderId;
+
+        return $this;
+    }
+
+    public function getTransactionId(): ?string
+    {
+        return $this->transactionId;
+    }
+
+    public function setTransactionId(?string $transactionId): self
+    {
+        $this->transactionId = $transactionId;
 
         return $this;
     }
