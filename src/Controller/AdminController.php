@@ -249,7 +249,7 @@ class AdminController extends AbstractController
     /**
      * @Route("/admin/orders", name="admin_orders")
      */
-    public function uploads(EntityManagerInterface $em): Response
+    public function orders(EntityManagerInterface $em): Response
     {
         $ordersRepo = $em->getRepository(Order::class);
         $orders = $ordersRepo->findAll();
