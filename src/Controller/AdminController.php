@@ -5,7 +5,6 @@ namespace App\Controller;
 use App\Entity\AdminSettings;
 use App\Entity\Board;
 use App\Entity\Feedback;
-use App\Entity\Leaderboard;
 use App\Entity\LostBoard;
 use App\Entity\Order;
 use App\Entity\Page;

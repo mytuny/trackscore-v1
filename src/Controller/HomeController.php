@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Board;
 use App\Entity\Feedback;
-use App\Entity\Leaderboard as LeaderboardEntity;
 use App\Entity\LostBoard;
 use App\Entity\Page;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,7 +13,6 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -108,7 +106,7 @@ class HomeController extends AbstractController
         $json = [];
 
         if (isset($data['boards']) && !($security->getUser() instanceof UserInterface)) {
-            $repository = $this->doctrine->getRepository(LeaderboardEntity::class);
+            $repository = $this->doctrine->getRepository(Board::class);
 
             $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);
 

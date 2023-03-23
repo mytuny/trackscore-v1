@@ -3,7 +3,6 @@
 namespace App\Controller;
 
 use App\Entity\Board;
-use App\Entity\Leaderboard as EntityLeaderboard;
 use App\Entity\Player;
 use App\Entity\Score;
 use Doctrine\Persistence\ManagerRegistry;
