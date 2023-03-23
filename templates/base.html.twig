@@ -12,6 +12,12 @@
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
+        {% if app.user %}
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({userId: '{{ app.user.getId() }}'});
+        </script>
+        {% endif %}
         {{ admin_settings('script_head') | raw }}
         {% if board is not defined or not board.isPremium() %}
             {{ admin_settings('script_ads') | raw }}

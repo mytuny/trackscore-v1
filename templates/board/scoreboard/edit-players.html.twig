@@ -25,13 +25,12 @@
         <script>
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({
-                'event': 'scoreboard_create',
-                'board': {
+                event: 'scoreboard_create',
+                board: {
                     'id': '{{ board.getId() }}',
                     'public': '{{ board.getUuidPublic() }}',
                     'admin': '{{ board.getUuidAdmin() }}'
-                }{% if app.user %},
-                'userId': '{{ app.user.getId() }}'{% endif %}
+                }
             });
         </script>
     {% endif %}

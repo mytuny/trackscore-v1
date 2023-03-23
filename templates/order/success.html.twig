@@ -25,14 +25,21 @@
 <script>
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
-        'event': 'purchase',
-        'board': {
-            'id': '{{ board.getId() }}',
-            'type': '{{ board.getType() }}',
-            'public': '{{ board.getUuidPublic() }}',
-            'admin': '{{ board.getUuidAdmin() }}'
-        }{% if app.user %},
-        'userId': '{{ app.user.getId() }}'{% endif %}
+        event: 'purchase',
+        ecommerce: {
+            transaction_id: '',
+            value: 2.9,
+            currency: 'USD',
+            items: [
+                {
+                    item_id: '{{ board.getId() }}',
+                    item_name: '{{ board.getTitle() }}',
+                    item_category: '{{ board.getType() }}',
+                    price: 2.9,
+                    quantity: 1
+                }
+            ]
+        }
     });
 </script>
 {% endblock %}
