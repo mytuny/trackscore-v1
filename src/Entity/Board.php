@@ -14,6 +14,9 @@ use Symfony\Component\Uid\Uuid;
  */
 class Board
 {
+    public const TYPE_LEADERBOARD = 'leaderboard';
+    public const TYPE_SCOREBOARD = 'scoreboard';
+    
     /**
      * @ORM\Column(type="datetime")
      */

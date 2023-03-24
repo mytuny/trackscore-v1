@@ -4,17 +4,15 @@ namespace App\Controller;
 
 use App\Entity\Board;
 use App\Entity\Player;
+use App\Form\BoardType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Security;
@@ -52,32 +50,9 @@ class BoardController extends AbstractController
     {
         $board = new Board($type);
 
-        $formBuilder = $this->createFormBuilder($board)
-            ->add('title', TextType::class)
-            ->add('description', TextareaType::class)
-            ->add('public', CheckboxType::class, ['required' => false])
-            ->add('commentable', CheckboxType::class, ['required' => false])
-            ->add('score_format', ChoiceType::class, [
-                'choices' => [
-                    'No decimal places' => '0',
-                    '1 decimal place (ex: 15.3)' => '1',
-                    '2 decimal places (ex: 15.33)' => '2',
-                ],
-            ])
-            ->add('score_unit', TextType::class, ['required' => false])
-            ->add('submit', SubmitType::class, ['label' => 'Next'])
-        ;
+        $form = $this->createForm(BoardType::class, $board);
 
-        if ($board->getType() == 'scoreboard') {
-            $formBuilder->add('layout', ChoiceType::class, [
-                'choices' => [
-                    'Table layout' => 'table',
-                    'Compact layout' => 'compact',
-                ]
-            ]);
-        }
-
-        $form = $formBuilder->getForm();
+        $form->add('submit', SubmitType::class, ['label' => 'Next']);
 
         $form->handleRequest($request);
 
@@ -261,45 +236,9 @@ class BoardController extends AbstractController
 
     public function admin(string $type, Board $board, Request $request)
     {
-        $regular = [
-            'Default theme' => 'default',
-            'Dark' => 'dark',
-            'Spring' => 'spring',
-            'Handwrittn' => 'handwrittn',
-        ];
+        $form = $this->createForm(BoardType::class, $board);
 
-        $premium = [
-            'Dots Circle' => 'dots-circle',
-            'Blue Cat' => 'blue-cat',
-        ];
-
-        $themes = $board->isPremium() ? array_merge($regular, $premium) : $regular;
-
-        $form = $this->createFormBuilder($board)
-            ->add('title', TextType::class)
-            ->add('description', TextareaType::class)
-            ->add('scoreSort', ChoiceType::class, [
-                'choices' => [
-                    'UP (The higher the score the higher the ranking)' => 'up',
-                    'DOWN (The lower the score the higher the ranking)' => 'down'
-                ],
-            ])
-            ->add('theme', ChoiceType::class, [
-                'choices' => $themes,
-            ])
-            ->add('submit', SubmitType::class, ['label' => 'Update'])
-        ;
-
-        if ($board->getType() == 'scoreboard') {
-            $form->add('layout', ChoiceType::class, [
-                'choices' => [
-                    'Table layout' => 'table',
-                    'Compact layout' => 'compact',
-                ]
-            ]);
-        }
-
-        $form = $form->getForm();
+        $form->add('submit', SubmitType::class, ['label' => 'Update']);
 
         $form->handleRequest($request);
 

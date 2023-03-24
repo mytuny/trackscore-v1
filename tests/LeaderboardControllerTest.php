@@ -14,12 +14,12 @@ class LeaderboardControllerTest extends WebTestCase
         $client->request('GET', '/leaderboard/create');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('input[id=form_title]');
-        $this->assertSelectorExists('textarea[id=form_description]');
-        $this->assertSelectorExists('select[id=form_score_format]');
-        $this->assertSelectorExists('input[id=form_score_unit]');
-        $this->assertSelectorExists('input[id=form_public]');
-        $this->assertSelectorExists('input[id=form_commentable]');
+        $this->assertSelectorExists('input[id=board_title]');
+        $this->assertSelectorExists('textarea[id=board_description]');
+        $this->assertSelectorExists('select[id=board_score_format]');
+        $this->assertSelectorExists('input[id=board_score_unit]');
+        $this->assertSelectorExists('input[id=board_public]');
+        $this->assertSelectorExists('input[id=board_commentable]');
     }
 
     public function testLeaderboardCreateSubmit()
@@ -30,12 +30,12 @@ class LeaderboardControllerTest extends WebTestCase
 
         $form = $crawler->selectButton('Next')->form();
 
-        $form['form[title]'] = 'Test Title';
-        $form['form[description]'] = 'Test Description';
-        $form['form[score_format]'] = '0';
-        $form['form[score_unit]'] = 'pts';
-        $form['form[public]'] = true;
-        $form['form[commentable]'] = false;
+        $form['board[title]'] = 'Test Title';
+        $form['board[description]'] = 'Test Description';
+        $form['board[score_format]'] = '0';
+        $form['board[score_unit]'] = 'pts';
+        $form['board[public]'] = true;
+        $form['board[commentable]'] = false;
 
         $crawler = $client->submit($form);
 
@@ -194,12 +194,12 @@ class LeaderboardControllerTest extends WebTestCase
 
         $form = $crawler->selectButton('Next')->form();
 
-        $form['form[title]'] = 'Test Title';
-        $form['form[description]'] = 'Test Description';
-        $form['form[score_format]'] = '0';
-        $form['form[score_unit]'] = 'pts';
-        $form['form[public]'] = true;
-        $form['form[commentable]'] = false;
+        $form['board[title]'] = 'Test Title';
+        $form['board[description]'] = 'Test Description';
+        $form['board[score_format]'] = '0';
+        $form['board[score_unit]'] = 'pts';
+        $form['board[public]'] = true;
+        $form['board[commentable]'] = false;
 
         $client->submit($form);
         $crawler = $client->followRedirect();
