@@ -21,7 +21,7 @@ class BoardType extends AbstractType
 
         $builder
             ->add('title', TextType::class)
-            ->add('description', TextareaType::class)
+            ->add('description', TextareaType::class, ['required' => false])
             ->add('commentable', CheckboxType::class, ['required' => false])
             ->add('score_unit', TextType::class, ['required' => false])
             ->add('score_format', ChoiceType::class, [
