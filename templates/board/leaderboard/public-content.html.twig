@@ -1,60 +1,66 @@
 <main class="theme {{ board.getTheme() }}">
-<div class="board-header pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-  <h1 class="board-title display-4">{{ board.getTitle() }}</h1>
-  <p class="board-description lead">{{ board.getDescription() }}</p>
-</div>
+	<div class="board-header pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+		<h1 class="board-title display-4">{{ board.getTitle() }}</h1>
+		<p class="board-description lead">{{ board.getDescription() }}</p>
+	</div>
 
-<div class="board-container container content">
-    
-    <div class="board-table list-group table-striped table-hover">
-        {% for player in players %}
-        <div class="board-row list-group-item">
-            <div class="row board-row_container" style="width: 100%;">
-                <div class="board-row_position col-sm-2">
-                    <span class="board-row_position--value">{{ loop.index }}</span> 
-                    <span class="board-row_position--icon">{% if loop.index == 1 %}🏆{% endif %}</span>
-                </div>
-                <div class="board-row_name col-sm">
-                    {% if player.image is not empty %}
-                        <img src="{{ asset(player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
-                    {% endif %}
-                    {% if player.eliminated %}
-                    <s>{{ player.fullName }}</s>
-                    <span class="badge badge-secondary" style="margin-left: 1rem;">Eliminated</span>
-                    {% else %}
-                    {{ player.fullName }}
-                    {% endif %}
-                </div>
-                <div class="board-row_score col-sm-3">
-                {% if player.getScore(board) %}
-                    {{ player.getScore(board).getScore() | number_format(board.getScoreFormat()) }}
-                    {{ board.getScoreUnit() }}
-                    {% else %}
-                    --
-                {% endif %}
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
+	<div class="board-container container content">
 
-    {% if board.commentable %}
-    <div id="disqus_thread"></div>
-    <script>
-    /*
-        var disqus_config = function () {
-        this.page.url = '{{ url("home") }}';  // Replace PAGE_URL with your page's canonical URL variable
-        this.page.identifier = '{{ board.getUuidPublic() }}'; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-        };
-    */    
-        (function() { // DON'T EDIT BELOW THIS LINE
-        var d = document, s = d.createElement('script');
-        s.src = 'https://trackscore.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    {% endif %}
-</div>
+		<div class="board-table list-group table-striped table-hover">
+			{% for player in players %}
+				<div class="board-row list-group-item">
+					<div class="row board-row_container" style="width: 100%;">
+						<div class="board-row_position col-sm-2">
+							<span class="board-row_position--value">{{ loop.index }}</span>
+							<span class="board-row_position--icon">
+								{% if loop.index == 1 %}🏆
+								{% endif %}
+							</span>
+						</div>
+						<div class="board-row_name col-sm">
+							{% if player.image is not empty %}
+								<img src="{{ asset(player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
+							{% endif %}
+							{% if player.eliminated %}
+								<s>{{ player.fullName }}</s>
+								<span class="badge badge-secondary" style="margin-left: 1rem;">Eliminated</span>
+							{% else %}
+								{{ player.fullName }}
+							{% endif %}
+						</div>
+						<div class="board-row_score col-sm-3">
+							{% if player.getScore(board) %}
+								{{ player.getScore(board).getScore() | number_format(board.getScoreFormat()) }}
+								{{ board.getScoreUnit() }}
+							{% else %}
+								--
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+
+		{% if board.commentable %}
+			<div id="disqus_thread"></div>
+			<script>
+				/*
+                var disqus_config = function () {
+                this.page.url = '{{ url("home") }}';  // Replace PAGE_URL with your page's canonical URL variable
+                this.page.identifier = '{{ board.getUuidPublic() }}'; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+                };
+                */
+                (function () { // DON'T EDIT BELOW THIS LINE
+                var d = document,
+                s = d.createElement('script');
+                s.src = 'https://trackscore.disqus.com/embed.js';
+                s.setAttribute('data-timestamp', + new Date());
+                (d.head || d.body).appendChild(s);
+                })();
+			</script>
+			<noscript>Please enable JavaScript to view the
+				<a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+			</noscript>
+		{% endif %}
+	</div>
 </main>

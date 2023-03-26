@@ -106,7 +106,7 @@ class ScoreboardControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', '/scoreboard/' . $leaderboardIds->admin . '/players');
 
-        $link = $crawler->selectLink('Delete')->link();
+        $link = $crawler->filter('.btn-delete-player')->link();
         $client->click($link);
 
         $fakePlayerName = 'Test Player';

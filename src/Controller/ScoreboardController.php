@@ -95,7 +95,7 @@ class ScoreboardController extends BoardController
                 $sortedRounds[$round->getId()] = $sortedPlayers;
             }
             // Show Admin Board
-            return $this->render('board/scoreboard/public.html.twig', [
+            return $this->render('board/public.html.twig', [
                 'board' => $isPublic,
                 'players' => $players,
                 'rounds' => $sortedRounds,
@@ -149,7 +149,7 @@ class ScoreboardController extends BoardController
             return $this->redirectToRoute('scoreboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/scoreboard/edit-players.html.twig', [
+        return $this->render('board/edit-players.html.twig', [
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $scoreboard->getPlayers(),
             'board' => $scoreboard,

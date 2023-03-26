@@ -207,7 +207,7 @@ class BoardController extends AbstractController
             return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/'. $type .'/player.html.twig', [
+        return $this->render('board/player.html.twig', [
             'player' => $player,
             'board' => $board,
             'formEditPlayer' => $formEditPlayer->createView(),

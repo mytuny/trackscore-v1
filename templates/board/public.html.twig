@@ -1,0 +1,17 @@
+{% extends 'base-board.html.twig' %}
+
+{% block title %}{{ board.getTitle() }} | Track Score Online{% endblock %}
+
+{% block body %}
+
+	{% for message in app.flashes('success') %}
+		<div class="container">
+			<div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+				{{ message }}
+			</div>
+		</div>
+	{% endfor %}
+
+	{{ include('/board/' ~ board.getType() ~ '/public-content.html.twig') }}
+
+{% endblock %}

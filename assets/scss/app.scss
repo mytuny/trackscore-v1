@@ -6,11 +6,10 @@
 @import "./themes/blue-cat";
 
 .site-header {
-    min-height: 10vh;
     margin: 0;
 
     .navbar {
-        padding: 0;
+        padding: .5rem 1rem;
     }
 }
 

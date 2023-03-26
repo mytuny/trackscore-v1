@@ -4,12 +4,20 @@
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ board.getTitle() }} | TrackScoreOnline</title>
+        <title>{% block title %}{% endblock %}</title>
         <meta name="description" content="An online tool for creating scoreboards and leaderboards. Fast, free and ideal for school, games and sport!">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;500;700&family=Roboto:wght@100;300;400;500;700&family=Hurricane&family=Permanent+Marker&display=swap" rel="stylesheet">
+        {% if app.user %}
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({userId: '{{ app.user.getId() }}'});
+        </script>
+        {% endif %}
         {{ admin_settings('script_head') | raw }}
         {% if board is not defined or not board.isPremium() %}
             {{ admin_settings('script_ads') | raw }}
@@ -18,21 +26,7 @@
     <body>
         {{ admin_settings('script_body_top') | raw }}
 
-        {{ include('/_parts/header.html.twig') }}
-
-        {% for message in app.flashes('success') %}
-            <div class="container">
-                <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
-                    {{ message }}
-                </div>
-            </div>
-        {% endfor %}
-
-
-
-        {{ include('/board/leaderboard/public-content.html.twig') }}
-
-
+        {% block body %}{% endblock %}
 
         {% block javascripts %}
             {{ encore_entry_script_tags('app') }}

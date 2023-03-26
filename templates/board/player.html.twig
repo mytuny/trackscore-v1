@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Player{% endblock %}
+
+{% block body %}
+
+	{% for message in app.flashes('success') %}
+		<div class="container">
+			<div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+				{{ message }}
+			</div>
+		</div>
+	{% endfor %}
+
+	{% for message in app.flashes('warning') %}
+		<div class="container">
+			<div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
+				{{ message }}
+			</div>
+		</div>
+	{% endfor %}
+
+	<div class="container content">
+		<div class="row">
+			<div class="col-sm col-lg" style="text-align: left;">
+				<a class="btn btn-outline-secondary" href="{{ path(board.type ~ '_show', {uuid: board.uuidAdmin}) }}">Back</a>
+			</div>
+		</div>
+		<br/>
+		<div class="row">
+			<div class="col-12">
+				<div class="card-deck mb-3">
+					<div class="card mb-4 shadow-sm">
+						<div class="card-header text-center">
+							<h1 class="my-0 font-weight-normal">Edit Player</h1>
+						</div>
+						<div class="card-body">
+							{{ form_start(formEditPlayer) }}
+							<div class="form-group">
+								{{ form_label(formEditPlayer.fullName, 'Full Name', {'label_attr': {'class': 'h4'}}) }}
+								{{ form_widget(formEditPlayer.fullName, {'attr': {'class': 'form-control'}}) }}
+								<div class="form-error">
+									{{ form_errors(formEditPlayer.fullName) }}
+								</div>
+							</div>
+							<div class="form-group">
+								{{ form_label(formEditPlayer.image, 'Player image', {'label_attr': {'class': 'h4'}}) }}
+								<br/>
+								<ul class="list-style">
+									<li>Choose a profile image for the player</li>
+									<li>Maximum allowed image size: 5Mo</li>
+									<li>Allowed image extensions: png, jpeg, svg, bmp</li>
+								</ul>
+								<div class="row">
+									<div class="col-8">
+										{{ form_widget(formEditPlayer.newImage) }}
+									</div>
+									<div class="col-4">
+										{% if formEditPlayer.image.vars.value is not empty %}
+											<img src="{{ asset(formEditPlayer.image.vars.value) }}" width="100">
+										{% endif %}
+										{{ form_widget(formEditPlayer.image, {'attr': {'class': 'form-control'}}) }}
+									</div>
+								</div>
+								<div class="form-error">
+									{{ form_errors(formEditPlayer.newImage) }}
+								</div>
+							</div>
+							<div class="form-group">
+								{{ form_label(formEditPlayer.eliminated, 'Eliminate player', {'label_attr': {'class': 'h4'}}) }}
+								<br/>
+								{{ form_widget(formEditPlayer.eliminated, {'attr': {'class': ''}}) }}
+								<span>Check to eliminate this player</span>
+								<div class="form-error">
+									{{ form_errors(formEditPlayer.eliminated) }}
+								</div>
+							</div>
+							{{ form_widget(formEditPlayer.submit, {'attr': {'class': 'btn btn-lg btn-block btn-outline-primary'}}) }}
+							{{ form_end(formEditPlayer) }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+{% endblock %}

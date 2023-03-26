@@ -61,7 +61,7 @@ class LeaderboardController extends BoardController
             });
 
             // Show Admin Board
-            return $this->render('board/leaderboard/public.html.twig', [
+            return $this->render('board/public.html.twig', [
                 'board' => $isPublic,
                 'players' => $players,
             ]);
@@ -110,7 +110,7 @@ class LeaderboardController extends BoardController
             return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/leaderboard/edit-players.html.twig', [
+        return $this->render('board/edit-players.html.twig', [
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $leaderboard->getPlayers(),
             'board' => $leaderboard,
