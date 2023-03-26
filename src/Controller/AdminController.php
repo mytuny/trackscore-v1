@@ -61,7 +61,7 @@ class AdminController extends AbstractController
     public function users(EntityManagerInterface $em): Response
     {
         $userRepo = $em->getRepository(User::class);
-        $users = $userRepo->findAll();
+        $users = $userRepo->findBy([], ['id' => 'DESC']);
 
         return $this->render('admin/users.html.twig', [
             'users' => $users,
