@@ -1,55 +1,89 @@
-{% extends 'base.html.twig' %}
+{% extends 'base-admin.html.twig' %}
 
-{% block title %}Hello Admin!{% endblock %}
+{% block title %}Admin | Pages
+{% endblock %}
 
 {% block body %}
-    <style>
-        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-    </style>
 
-{% for message in app.flashes('success') %}
-    <div class="container">
-        <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
-            {{ message }}
-        </div>
-    </div>
-{% endfor %}
+	<main id="main" class="main">
 
-{% for message in app.flashes('warning') %}
-    <div class="container">
-        <div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
-            {{ message }}
-        </div>
-    </div>
-{% endfor %}
+		<div class="pagetitle">
+			<h1>Manage Pages</h1>
+			<nav>
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="{{ path('admin') }}">Home</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="{{ path('admin_pages') }}">Pages</a>
+					</li>
+					<li class="breadcrumb-item active">List</li>
+				</ol>
+			</nav>
+		</div>
+		<!-- End Page Title -->
 
-    <div class="example-wrapper">
-        <h1>Pages</h1>
-        <a class="btn btn-sm btn-primary float-right my-2" href="{{ path('admin_pages_create') }}">
-            Add Page
-        </a>
-        <br />
-        <table class="table">
-            <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Title</th>
-                <th scope="col">Permalink</th>
-                <th scope="col">Status</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for page in pages %}
-            <tr>
-                <th scope="row">{{ page.id }}</th>
-                <td><a href="{{ path('admin_pages_edit', {page_id: page.id}) }}">{{ page.title }}</a></td>
-                <td>{{ page.permalink }}</td>
-                <td>{{ page.published ? 'published' : 'draft' }}</td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+		<section class="section">
+			<div class="row">
+				<div class="col-lg-12">
 
-    </div>
+					<div class="card">
+						<div class="card-body">
+							<h5 class="card-title">Manage Pages</h5>
+
+							{% for message in app.flashes('success') %}
+								<div class="container">
+									<div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+										{{ message }}
+									</div>
+								</div>
+							{% endfor %}
+
+							{% for message in app.flashes('warning') %}
+								<div class="container">
+									<div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
+										{{ message }}
+									</div>
+								</div>
+							{% endfor %}
+
+							<a class="btn btn-primary float-right my-2" href="{{ path('admin_pages_create') }}">
+								Add Page
+							</a>
+
+							<!-- Table with stripped rows -->
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">#</th>
+										<th scope="col">Title</th>
+										<th scope="col">Permalink</th>
+										<th scope="col">Status</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for page in pages %}
+										<tr>
+											<th scope="row">{{ page.id }}</th>
+											<td>
+												<a href="{{ path('admin_pages_edit', {page_id: page.id}) }}">{{ page.title }}</a>
+											</td>
+											<td>{{ page.permalink }}</td>
+											<td>{{ page.published ? 'published' : 'draft' }}</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+							<!-- End Table with stripped rows -->
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+	</main>
+	<!-- End #main -->
+
 {% endblock %}

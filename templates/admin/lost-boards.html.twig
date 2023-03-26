@@ -1,36 +1,67 @@
-{% extends 'base.html.twig' %}
+{% extends 'base-admin.html.twig' %}
 
-{% block title %}Admin Lost Boards{% endblock %}
+{% block title %}Admin | Lost Boards
+{% endblock %}
 
 {% block body %}
-    <style>
-        .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-        .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-    </style>
 
-    <div class="example-wrapper">
-        <h1>Lost Boards</h1>
-        <br />
-        <table class="table">
-            <thead>
-            <tr>
-                <th scope="col">#</th>
-                <th scope="col">Email</th>
-                <th scope="col">Description</th>
-                <th scope="col">Date</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for lost in lostBoards %}
-                <tr>
-                    <th scope="row">{{ lost.id }}</th>
-                    <td>{{ lost.email }}</td>
-                    <td>{{ lost.description }}</td>
-                    <td>{{ lost.createdAt | date("m-d-Y g:ia") }}</td>
-                </tr>
-            {% endfor %}
-            </tbody>
-        </table>
+	<main id="main" class="main">
 
-    </div>
+		<div class="pagetitle">
+			<h1>Contact</h1>
+			<nav>
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="{{ path('admin') }}">Home</a>
+					</li>
+					<li class="breadcrumb-item">
+						<a href="{{ path('admin') }}">Contact</a>
+					</li>
+					<li class="breadcrumb-item active">Lost Boards</li>
+				</ol>
+			</nav>
+		</div>
+		<!-- End Page Title -->
+
+		<section class="section">
+			<div class="row">
+				<div class="col-lg-12">
+
+					<div class="card">
+						<div class="card-body">
+							<h5 class="card-title">Lost Boards</h5>
+
+							<!-- Table with stripped rows -->
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">#</th>
+										<th scope="col">Email</th>
+										<th scope="col">Description</th>
+										<th scope="col">Date</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for lost in lostBoards %}
+										<tr>
+											<th scope="row">{{ lost.getId() }}</th>
+											<td>{{ lost.getEmail() }}</td>
+											<td>{{ lost.getDescription() }}</td>
+											<td>{{ lost.getCreatedAt() | date("m-d-Y g:ia") }}</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+							<!-- End Table with stripped rows -->
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+	</main>
+	<!-- End #main -->
+
 {% endblock %}

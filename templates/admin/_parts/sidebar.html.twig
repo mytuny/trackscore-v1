@@ -1,0 +1,83 @@
+<!-- ======= Sidebar ======= -->
+<aside id="sidebar" class="sidebar">
+
+	<ul class="sidebar-nav" id="sidebar-nav">
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin' ? '' : 'collapsed' }}" href="{{ path('admin') }}">
+				<i class="bi bi-grid"></i>
+				<span>Dashboard</span>
+			</a>
+		</li>
+		<!-- End Dashboard Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') in ['admin_pages', 'admin_pages_create', 'admin_pages_edit'] ? '' : 'collapsed' }}" href="{{ path('admin_pages') }}">
+				<i class="bi bi-file-earmark"></i>
+				<span>Pages</span>
+			</a>
+		</li>
+		<!-- End Pages Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_boards' ? '' : 'collapsed' }}" href="{{ path('admin_boards') }}">
+				<i class="bi bi-menu-button-wide"></i>
+				<span>Boards</span>
+			</a>
+		</li>
+		<!-- End Boards Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_users' ? '' : 'collapsed' }}" href="{{ path('admin_users') }}">
+				<i class="bi bi-person"></i>
+				<span>Users</span>
+			</a>
+		</li>
+		<!-- End Users Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_orders' ? '' : 'collapsed' }}" href="{{ path('admin_orders') }}">
+				<i class="bi bi-cart"></i>
+				<span>Orders</span>
+			</a>
+		</li>
+		<!-- End Orders Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_feedbacks' ? '' : 'collapsed' }}" href="{{ path('admin_feedbacks') }}">
+				<i class="bi bi-menu-up"></i>
+				<span>Feedbacks</span>
+			</a>
+		</li>
+		<!-- End Feedbacks Nav -->
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_lost_boards' ? '' : 'collapsed' }}" data-bs-target="#contact-nav" data-bs-toggle="collapse" href="#">
+				<i class="bi bi-envelope"></i>
+				<span>Contact</span>
+				<i class="bi bi-chevron-down ms-auto"></i>
+			</a>
+			<ul id="contact-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+				<li>
+					<a href="{{ path('admin_lost_boards') }}">
+						<i class="bi bi-circle"></i>
+						<span>Lost Boards</span>
+					</a>
+				</li>
+			</ul>
+		</li>
+		<!-- End Contact Nav -->
+
+
+		<li class="nav-item">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_settings' ? '' : 'collapsed' }}" href="{{ path('admin_settings') }}">
+				<i class="bi bi-gear"></i>
+				<span>Settings</span>
+			</a>
+		</li>
+		<!-- End Settings Nav -->
+
+	</ul>
+
+</aside>
+<!-- End Sidebar-->
