@@ -20,20 +20,14 @@
 		</div>
 	{% endfor %}
 
-	{% for event in app.flashes('event') %}
-		{% if event in ['leaderboard', 'scoreboard'] %}
-			<script>
-				window.dataLayer = window.dataLayer || [];
-                window.dataLayer.push({
-                    event:  '{{ event }}_create',
-                    board: {
-                        'id': '{{ board.getId() }}',
-                        'public': '{{ board.getUuidPublic() }}',
-                        'admin': '{{ board.getUuidAdmin() }}'
-                    }
-                });
-			</script>
-		{% endif %}
+	{% for event in app.flashes('events') %}
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push({
+				event:  '{{ event }}',
+				board: '{{ board.getId() }}'
+			});
+		</script>
 	{% endfor %}
 
 	<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
