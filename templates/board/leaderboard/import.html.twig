@@ -23,6 +23,13 @@
         </div>
         <div class="divider"></div>
     {% if data is not empty %}
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event:  'import_csv_step_1',
+                board: '{{ board.getId() }}'
+            });
+        </script>
         <p>We found <strong>#{{ data|length }}</strong> rows and <strong>#{{ data[0]|length }}</strong> columns in your data. Let's identify what's what!</p>
         {% set columnNames = 'a'|upper..'z'|upper %}
         <form id="form-csv-parsing" class="form-inline" action="{{ url('leaderboard_import_parser', {'adminUuid': adminUuid}) }}" method="post">

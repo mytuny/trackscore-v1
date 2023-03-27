@@ -187,6 +187,7 @@ class LeaderboardController extends BoardController
         $entityManager->flush();
 
         $this->addFlash('success', 'Data imported successfully');
+        $this->addFlash('events', 'import_csv_step_2');
         return $this->redirectToRoute('leaderboard_show', ['uuid' => $adminUuid]);
     }
 
