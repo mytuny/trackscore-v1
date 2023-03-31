@@ -1,0 +1,158 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Board | Admin{% endblock %}
+
+{% block body %}
+
+{% for event in app.flashes('events') %}
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event:  '{{ event }}',
+            board: '{{ board.getId() }}'
+        });
+    </script>
+{% endfor %}
+
+<div class="container content">
+
+    {{ include('/_parts/alerts.html.twig') }}
+
+    {% if board.isPremium() %}
+        <div class="text-right mt-2">
+            <span class="badge badge-warning">Premium</span>
+        </div>
+    {% endif %}
+
+    <ul class="nav nav-pills nav-fill mt-3">
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_show' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_show', {uuid: board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-house-fill"></i> Main
+            </a>
+        </li>
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_edit_players' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_edit_players', {'adminUuid': board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-person-fill"></i> Players
+            </a>
+        </li>
+        {% if board.getType() == 'leaderboard' %}
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_scores' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_scores', {'adminUuid': board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-clipboard2-plus-fill"></i> Scores
+            </a>
+        </li>
+        {% endif %}
+        {% if board.getType() == 'scoreboard' %}
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_rounds' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_rounds', {'adminUuid': board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-back"></i> Rounds
+            </a>
+        </li>
+        {% endif %}
+        {% if board.isPremium() %}
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_import' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_import', {'adminUuid': board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-arrow-up-circle-fill"></i> Import
+            </a>
+        </li>
+        {% endif %}
+        {% if not board.isPremium() %}
+        <li class="nav-item">
+            <a 
+                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_upgrade' ? 'active' : '' }}" 
+                href="{{ path(board.getType() ~ '_upgrade', {'adminUuid': board.getUuidAdmin()}) }}"
+            >
+                <i class="bi bi-award-fill"></i> Upgrade
+            </a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+            <a class="nav-link btn btn-sm btn-success" href="#" data-toggle="modal" data-target="#modal-share" style="color: white;">
+                <i class="bi bi-share-fill"></i> Share
+            </a>
+        </li>
+    </ul>
+
+    <div class="divider"></div>
+
+    {% block main %}{% endblock %}
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modal-share" tabindex="-1" role="dialog" aria-labelledby="modal-share-title" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="modal-share-title">Share your board</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<p>🔐
+					<strong>Public link</strong>. People with this link can view your board but can't change
+						        it.
+					<div class="input-group">
+						<input type="text" class="form-control" id="public-link" value="{{ url(board.getType() ~ '_show', {'uuid': board.uuidPublic}) }}" readonly="">
+						<button id="btn-copy-public" class="clip-button btn btn-info" data-clipboard-target="#public-link" type="button" data-bs-original-title="" title="">
+							Copy
+						</button>
+						<a id="btn-view-public" class="btn btn-info" href="{{ url(board.getType() ~ '_show', {'uuid': board.uuidPublic}) }}" target="_blank" role="button">
+							View
+						</a>
+					</div><hr>
+				</p>
+				<p>
+					<strong>🔓️ Admin link with full write access</strong>
+					(this is the page you're currently
+					        on). People with this link can edit the board.</p>
+				<div class="input-group">
+					<input type="text" class="form-control" id="edit-link" value="{{ url(board.getType() ~ '_show', {'uuid': board.uuidAdmin}) }}" readonly="">
+					<button id="btn-copy-admin" class="clip-button btn btn-info" data-clipboard-target="#edit-link" board.gettype()="button" data-bs-original-title="" title="">
+						Copy
+					</button>
+				</div>
+				<hr>
+				<p>
+					<strong>💻 Create a widget</strong>
+					To embed your board on another page click, copy and
+					        paste the code below.
+				</p>
+				<div class="input-group mb-3">
+					<input type="text" class="form-control" id="embed-code" value="<iframe id=&quot;iframe-{{ board.uuidPublic }}&quot; src=&quot;{{ url('embed', {'uuid': board.uuidPublic}) }}&quot; style=&quot;width:100%;border:none;&quot;></iframe><script>window.onmessage = (e) => {if (e.data.hasOwnProperty(&quot;frameHeight&quot;)){document.getElementById(&quot;iframe-&quot; + e.data.board_token).style.height = `${e.data.frameHeight}px`;}};</script>" readonly="">
+					<button class="clip-button btn btn-info" data-clipboard-target="#embed-code" title="">
+						Copy
+					</button>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<script>
+    window.addEventListener('load', function () {
+        // Render Feedback.js Button
+        new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
+    })
+</script>
+
+{% endblock %}

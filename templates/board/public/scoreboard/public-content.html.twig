@@ -8,7 +8,7 @@
 
 		<div class="board-table list-group table-striped table-hover">
 			{% if board.layout in ['table', 'compact'] %}
-				{{ include('/board/scoreboard/public-content-layout-' ~ board.layout ~'.html.twig') }}
+				{{ include('/board/public/scoreboard/public-content-layout-' ~ board.layout ~'.html.twig') }}
 			{% endif %}
 		</div>
 

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Import from CSV
+{% endblock %}
+
+{% block body %}
+
+	<div class="container content">
+
+		{{ include('/_parts/alerts.html.twig') }}
+
+		<div class="col-sm col-lg mt-2" style="text-align: left;">
+			<a class="btn btn-sm btn-dark" href="{{ path(board.getType() ~ '_show', {uuid: adminUuid}) }}">
+				<i class="bi bi-arrow-left"></i>
+				Back
+			</a>
+		</div>
+
+		<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+			<h1 class="display-4">Import from CSV</h1>
+			<p class="lead">Import your board's data from a CSV file in your computer.</p>
+		</div>
+
+		<div class="divider"></div>
+
+		{{ include('/board/admin/import/_parts/' ~ board.getType() ~ '.html.twig') }}
+	</div>
+
+{% endblock %}

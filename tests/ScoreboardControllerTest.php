@@ -44,6 +44,18 @@ class ScoreboardControllerTest extends WebTestCase
         $crawler = $client->followRedirect();
 
         $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+
+        return $crawler->getUri();
+    }
+
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardPlayerAdd($path)
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', $path);
 
         $form = $crawler->selectButton('Add')->form();
 
@@ -51,21 +63,76 @@ class ScoreboardControllerTest extends WebTestCase
         $form['form[fullName]'] = $fakePlayerName;
 
         $client->submit($form);
-
-        $this->assertResponseRedirects();
         $crawler = $client->followRedirect();
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('div.alert.alert-success');
-        $this->assertSelectorTextContains('td', $fakePlayerName);
+        $this->assertSelectorTextContains('a.players-list__fullname', $fakePlayerName);
 
-        $link = $crawler->selectLink('Next')->link();
+        return $crawler->getUri();
+    }
+
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardPlayerDelete($path)
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', $path);
+
+        $link = $crawler->filter('.btn-delete-player')->link();
+        $client->click($link);
+
+        $fakePlayerName = 'Test Player';
+
+        $this->assertResponseRedirects();
+        $client->followRedirect();
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+        $this->assertSelectorNotExists('td', $fakePlayerName);
+    }
+
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardRounds($path)
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', $path);
+
+        $link = $crawler->selectLink('Rounds')->link();
+        $client->click($link);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('a#btn-add-new-round', 'Add New Round');
+
+        return $crawler->getUri();
+    }
+
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardRoundsAdd($path)
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request('GET', $path);
+
+        $link = $crawler->selectLink('Rounds')->link();
+        $crawler = $client->click($link);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#btn-add-new-round');
+
+        $link = $crawler->filter('#btn-add-new-round')->link();
         $crawler = $client->click($link);
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('input[id=form_name]');
         $this->assertSelectorTextContains('h5', 'Round name');
-        $this->assertSelectorTextContains('div.round-add-player-score', $fakePlayerName);
 
         $form = $crawler->selectButton('Add Round')->form();
 
@@ -82,90 +149,43 @@ class ScoreboardControllerTest extends WebTestCase
         $this->assertSelectorTextContains('li.list-group-item', $roundName);
     }
 
-    public function testScoreboardShow()
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardUpgrade($path)
     {
         $client = static::createClient();
 
-        $leaderboardIds = $this->_createScoreboard($client);
+        $crawler = $client->request('GET', $path);
 
-        $crawler = $client->request('GET', '/scoreboard/' . $leaderboardIds->public);
-
-        $fakeLeaderboardTitle = 'Test Title';
-        $fakeLeaderboardDesc = 'Test Description';
+        $link = $crawler->selectLink('Upgrade')->link();
+        $crawler = $client->click($link);
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1.board-title', $fakeLeaderboardTitle);
-        $this->assertSelectorTextContains('p.board-description', $fakeLeaderboardDesc);
+        $this->assertSelectorTextContains('h2', 'Upgrade your board');
     }
 
-    public function testScoreboardDeletePlayer()
+    /**
+     * @depends testScoreboardCreateSubmit
+     */
+    public function testScoreboardShow($path)
     {
         $client = static::createClient();
 
-        $leaderboardIds = $this->_createScoreboard($client);
+        $crawler = $client->request('GET', $path);
 
-        $crawler = $client->request('GET', '/scoreboard/' . $leaderboardIds->admin . '/players');
+        $link = $crawler->selectLink('Share')->link();
+        $crawler = $client->click($link);
 
-        $link = $crawler->filter('.btn-delete-player')->link();
-        $client->click($link);
+        $link = $crawler->selectLink('View')->link();
+        $crawler = $client->click($link);
 
-        $fakePlayerName = 'Test Player';
-
-        $this->assertResponseRedirects();
-        $client->followRedirect();
+        $fakeScoreboardTitle = 'Test Title';
+        $fakeScoreboardDesc = 'Test Description';
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('div.alert.alert-success');
-        $this->assertSelectorNotExists('td', $fakePlayerName);
+        $this->assertSelectorTextContains('h1.board-title', $fakeScoreboardTitle);
+        $this->assertSelectorTextContains('p.board-description', $fakeScoreboardDesc);
     }
 
-    private function _createScoreboard($client)
-    {
-        $crawler = $client->request('GET', '/scoreboard/create');
-
-        $form = $crawler->selectButton('Next')->form();
-
-        $form['board[title]'] = 'Test Title';
-        $form['board[description]'] = 'Test Description';
-        $form['board[score_format]'] = '0';
-        $form['board[score_unit]'] = 'pts';
-        $form['board[public]'] = true;
-        $form['board[commentable]'] = false;
-
-        $client->submit($form);
-        $crawler = $client->followRedirect();
-
-        $form = $crawler->selectButton('Add')->form();
-
-        $fakePlayerName = 'Test Player';
-        $form['form[fullName]'] = $fakePlayerName;
-
-        $client->submit($form);
-        $crawler = $client->followRedirect();
-
-        $link = $crawler->selectLink('Next')->link();
-        $crawler = $client->click($link);
-
-        $form = $crawler->selectButton('Add Round')->form();
-        $form['form[name]'] = 'Round 1';
-
-        $client->submit($form);
-        $crawler = $client->followRedirect();
-
-        $link = $crawler->selectLink('Next')->link();
-        $crawler = $client->click($link);
-
-        $ids = [];
-        $crawler->selectLink('Visit')->each(function  ($elem) use ($client, &$ids) {
-            $link = $elem->link();
-            $crawler = $client->click($link);
-
-            $ids[] = (new ArrayCollection(explode('/', $crawler->getUri())))->last();
-        });
-
-        return (object) [
-            'public' => $ids[0],
-            'admin' => $ids[1]
-        ];
-    }
 }

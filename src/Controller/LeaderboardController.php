@@ -61,7 +61,7 @@ class LeaderboardController extends BoardController
             });
 
             // Show Admin Board
-            return $this->render('board/public.html.twig', [
+            return $this->render('board/public/index.html.twig', [
                 'board' => $isPublic,
                 'players' => $players,
             ]);
@@ -110,7 +110,7 @@ class LeaderboardController extends BoardController
             return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/edit-players.html.twig', [
+        return $this->render('board/admin/player/index.html.twig', [
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $leaderboard->getPlayers(),
             'board' => $leaderboard,
@@ -136,11 +136,15 @@ class LeaderboardController extends BoardController
     }
 
     /**
-     * @Route("/{adminUuid}/share", name="leaderboard_share")
+     * @Route("/{adminUuid}/scores", name="leaderboard_scores")
      */
-    public function share(string $adminUuid, Request $request)
+    public function scores(string $adminUuid, Request $request)
     {
-        return parent::shareBoard('leaderboard', $adminUuid, $request);
+        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
+
+        return $this->render('board/admin/scores.html.twig', [
+            'board' => $board
+        ]);
     }
 
     /**

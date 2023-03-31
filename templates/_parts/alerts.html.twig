@@ -1,0 +1,17 @@
+{% for message in app.flashes('success') %}
+	<div class="alert alert-success alert-dismissible text-center mb-3 alert-dismissible fade show mt-2">
+		{{ message }}
+	</div>
+{% endfor %}
+
+{% for message in app.flashes('warning') %}
+	<div class="alert alert-warning text-center mb-3 alert-dismissible fade show">
+		{{ message }}
+	</div>
+{% endfor %}
+
+{% for message in app.flashes('error') %}
+	<div class="alert alert-danger alert-dismissible text-center mb-3 alert-dismissible fade show mt-2">
+		{{ message }}
+	</div>
+{% endfor %}

@@ -1,0 +1,36 @@
+{% extends 'board/admin/layout.html.twig' %}
+
+{% block title %}Board | Admin | Rounds{% endblock %}
+
+{% block main %}
+
+
+        <div class="divider text-right">
+            <a id="btn-add-new-round" href="{{ url(board.type ~ '_round_add', {'adminUuid': board.uuidAdmin}) }}" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-circle"></i> Add New Round
+            </a>
+        </div>
+        
+        <div class="card">
+            <ul class="list-group">
+            {% for round in board.getRounds() %}
+                    <li class="list-group-item">
+                        <div class="row">
+                            <div class="col-10">
+                                <a href="{{ url(board.type ~ '_round_edit', {'adminUuid': board.uuidAdmin, 'roundId': round.getId()}) }}">
+                                    <span class="badge badge-warning">Round #{{ loop.index }}</span> 
+                                    {{ round.getName() }}
+                                </a>
+                            </div>
+                            <div class="col-2">
+                                <a class="btn btn-xs btn-secondary" href="{{ url(board.type ~ '_round_delete', {'adminUuid': board.uuidAdmin, 'roundId': round.getId()}) }}">
+                                    <i class="bi bi-trash text-danger"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+{% endblock %}

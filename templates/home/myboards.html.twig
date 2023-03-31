@@ -68,7 +68,14 @@
             {% for board in boards %}
             <tr>
                 <td>
-                    <a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidAdmin})) }}">{{ board.title }}</a>
+                    <a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidAdmin})) }}">
+                        <h5>
+                        {{ board.title }} 
+                        {% if board.isPremium() %}
+                            <span class="badge badge-warning">Premium</span>
+                        {% endif %}
+                        </h5>
+                    </a>
                 </td>
                 <td>
                     {{ board.createdAt | date("m-d-Y") }}

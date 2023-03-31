@@ -68,21 +68,13 @@ class BoardController extends AbstractController
             $entityManager->flush();
 
             $this->addFlash('events', $type . '_create');
+            $this->addFlash('success', 'Board created successfully');
 
             return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $board->getUuidAdmin()]);
         }
 
-        return $this->render('board/'. $type .'/create.html.twig', [
+        return $this->render('board/create/'. $type .'.html.twig', [
             'form' => $form->createView(),
-        ]);
-    }
-
-    public function shareBoard(string $type, string $adminUuid, Request $request)
-    {
-        $leaderboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
-
-        return $this->render('board/'. $type .'/share.html.twig', [
-            'board' => $leaderboard,
         ]);
     }
 
@@ -207,7 +199,7 @@ class BoardController extends AbstractController
             return $this->redirectToRoute($type . '_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/player.html.twig', [
+        return $this->render('board/admin/player/edit.html.twig', [
             'player' => $player,
             'board' => $board,
             'formEditPlayer' => $formEditPlayer->createView(),
@@ -254,8 +246,7 @@ class BoardController extends AbstractController
             return $this->redirectToRoute($type . '_show', ['uuid' => $board->getUuidAdmin()]);
         }
 
-        return $this->render('board/admin.html.twig', [
-            'type' => $type,
+        return $this->render('board/admin/index.html.twig', [
             'board' => $board,
             'form' => $form->createView(),
         ]);
@@ -282,18 +273,18 @@ class BoardController extends AbstractController
             $file = $form->get('file')->getData();
 
             if (($handle = fopen($file->getPathName(), "r")) !== false) {
-                while(($row = fgetcsv($handle)) !== false) {
-                    $data[] = explode(';', $row[0]);
+                while(($row = fgetcsv($handle, static::MAX_PLAYERS_LIMIT_PRIMIUM, ",")) !== false) {
+                    $data[] = $row;
                 }
                 fclose($handle);
             }
         }
 
-        return $this->render('board/'. static::$boardType .'/import.html.twig', [
+        return $this->render('board/admin/import/index.html.twig', [
             'form' => $form->createView(),
             'data' => $data,
             'adminUuid' => $adminUuid,
-            'boardType' => static::$boardType,
+            'board' => $board,
         ]);
     }
 
@@ -310,7 +301,7 @@ class BoardController extends AbstractController
             return $this->redirectToRoute(static::$boardType . '_show', ['uuid' => $adminUuid]);
         }
 
-        return $this->render('board/upgrade.html.twig', [
+        return $this->render('board/admin/upgrade.html.twig', [
             'board' => $board,
             'paypalClientId' => $this->getParameter('paypal_client_id'),
         ]);

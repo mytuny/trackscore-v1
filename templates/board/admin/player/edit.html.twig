@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Player{% endblock %}
+{% block title %}Board | Admin | Edit Player{% endblock %}
 
 {% block body %}
 
@@ -23,7 +23,10 @@
 	<div class="container content">
 		<div class="row">
 			<div class="col-sm col-lg" style="text-align: left;">
-				<a class="btn btn-outline-secondary" href="{{ path(board.type ~ '_show', {uuid: board.uuidAdmin}) }}">Back</a>
+				<a class="btn btn-sm btn-info" href="{{ path(board.type ~ '_show', {uuid: board.uuidAdmin}) }}">
+					<i class="bi bi-arrow-left"></i>
+					Back
+				</a>
 			</div>
 		</div>
 		<br/>

@@ -1,0 +1,103 @@
+
+		{% if data is not empty %}
+			<p>We found
+				<strong>#{{ data|length }}</strong>
+				rows and
+				<strong>#{{ data[0]|length }}</strong>
+				columns in your data. Let's identify what's what!</p>
+			{% set columnNames = 'a'|upper..'z'|upper %}
+			<form id="form-csv-parsing" class="form-inline" action="{{ url(board.getType() ~ '_import_parser', {'adminUuid': adminUuid}) }}" method="post">
+				<div>
+					<h5>Players data range</h5>
+					<p>Choose where the players column is located in your spreadsheet.</p>
+				</div>
+				<div class="form-group">
+					<select name="rangeColumnPlayers" id="rangeColumnPlayers" class="form-control my-1 mr-sm-2">
+						{% for columnIndex in 1..(data[0]|length) %}
+							<option value="{{ columnIndex-1 }}">Column
+								{{ columnNames[columnIndex-1] }}</option>
+						{% endfor %}
+					</select>
+					<label class="my-1 mr-2">From</label>
+					<select name="rangeRowStartPlayers" id="rangeRowStartPlayers" class="form-control my-1 mr-sm-2">
+						{% for rowIndex in 1..(data|length) %}
+							<option value="{{ rowIndex-1 }}">Row
+								{{ rowIndex }}</option>
+						{% endfor %}
+					</select>
+					<label class="my-1 mr-2">To</label>
+					<select name="rangeRowEndPlayers" id="rangeRowEndPlayers" class="form-control my-1 mr-sm-2">
+						{% for rowIndex in 1..(data|length) %}
+							<option value="{{ rowIndex-1 }}">Row
+								{{ rowIndex }}</option>
+						{% endfor %}
+					</select>
+				</div>
+				<div class="divider"></div>
+				<div>
+					<button id="btn-import-csv-add-round" type="button" class="btn btn-outline-dark btn-sm" data-round-count="1" style="float: right;">Add round column</button>
+					<h5>Scores by round</h5>
+					<p>Choose where the scores columns for each round are located in your spreadsheet.</p>
+				</div>
+				<div id="import-csv-first-round-container" class="import-csv-round-container">
+					<div>Round #<span class="round-count">1</span>
+					</div>
+					<div class="form-group">
+						<select name="rangeColumnRound[]" class="form-control my-1 mr-sm-2">
+							{% for columnIndex in 1..(data[0]|length) %}
+								<option value="{{ columnIndex-1 }}">Column
+									{{ columnNames[columnIndex-1] }}</option>
+							{% endfor %}
+						</select>
+						<label class="my-1 mr-2">From</label>
+						<select name="rangeRowStartRound[]" class="form-control my-1 mr-sm-2">
+							{% for rowIndex in 1..(data|length) %}
+								<option value="{{ rowIndex-1 }}">Row
+									{{ rowIndex }}</option>
+							{% endfor %}
+						</select>
+						<label class="my-1 mr-2">To</label>
+						<select name="rangeRowEndRound[]" class="form-control my-1 mr-sm-2">
+							{% for rowIndex in 1..(data|length) %}
+								<option value="{{ rowIndex-1 }}">Row
+									{{ rowIndex }}</option>
+							{% endfor %}
+						</select>
+					</div>
+				</div>
+				<div id="import-csv-more-rounds-container"></div>
+
+				<div style="width: 100%">
+					<input type="hidden" name="csvData" value="{{ data | json_encode() }}">
+					<br/>
+					<button type="submit" class="btn btn-primary">Submit</button>
+				</div>
+			</form>
+			<br/>
+		{% else %}
+			<div>
+				<p>We help you bring your spreadsheets to live!</p>
+				<p>This tool require a
+					<code>CSV</code>
+					format with
+					<code>;</code>
+					separator.
+					                    If you have your document saved in another format please consider exporting it to the required CSV format before uploading it here.
+				</p>
+			</div>
+			<div class="card">
+				<div class="card-body">
+					{{ form_start(form) }}
+					<div class="form-group">
+						{{ form_label(form.file, 'Upload your CSV file') }}
+						{{ form_widget(form.file, {'attr': {'class': 'form-control'}}) }}
+						<div class="form-error">
+							{{ form_errors(form.file) }}
+						</div>
+					</div>
+					{{ form_widget(form.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+					{{ form_end(form) }}
+				</div>
+			</div>
+			<br/>
+		{% endif %}

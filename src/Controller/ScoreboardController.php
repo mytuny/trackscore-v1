@@ -95,7 +95,7 @@ class ScoreboardController extends BoardController
                 $sortedRounds[$round->getId()] = $sortedPlayers;
             }
             // Show Admin Board
-            return $this->render('board/public.html.twig', [
+            return $this->render('board/public/index.html.twig', [
                 'board' => $isPublic,
                 'players' => $players,
                 'rounds' => $sortedRounds,
@@ -149,7 +149,7 @@ class ScoreboardController extends BoardController
             return $this->redirectToRoute('scoreboard_edit_players', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/edit-players.html.twig', [
+        return $this->render('board/admin/player/index.html.twig', [
             'formAddPlayer' => $formAddPlayer->createView(),
             'players' => $scoreboard->getPlayers(),
             'board' => $scoreboard,
@@ -172,14 +172,6 @@ class ScoreboardController extends BoardController
     public function deletePlayer(string $adminUuid, int $playerId)
     {
         return $this->editBoardDeletePlayer('scoreboard', $adminUuid, $playerId);
-    }
-
-    /**
-     * @Route("/{adminUuid}/share", name="scoreboard_share")
-     */
-    public function share(string $adminUuid, Request $request)
-    {
-        return parent::shareBoard('scoreboard', $adminUuid, $request);
     }
 
     /**
@@ -231,7 +223,7 @@ class ScoreboardController extends BoardController
 
         }
 
-        return $this->render('board/scoreboard/round/create-edit.html.twig', [
+        return $this->render('board/admin/round/create-edit.html.twig', [
             'board' => $scoreboard,
             'round' => $round,
             'form' => $form->createView(),
@@ -289,7 +281,7 @@ class ScoreboardController extends BoardController
             return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
         }
 
-        return $this->render('board/scoreboard/round/create-edit.html.twig', [
+        return $this->render('board/admin/round/create-edit.html.twig', [
             'board' => $scoreboard,
             'round' => $round,
             'form' => $form->createView(),
@@ -308,7 +300,7 @@ class ScoreboardController extends BoardController
             throw $this->createNotFoundException('Scoreboard Not Found');
         }
 
-        return $this->render('board/scoreboard/round/index.html.twig', [
+        return $this->render('board/admin/round/index.html.twig', [
             'board' => $scoreboard,
         ]);
     }

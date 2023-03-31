@@ -12,6 +12,6 @@
 		</div>
 	{% endfor %}
 
-	{{ include('/board/' ~ board.getType() ~ '/public-content.html.twig') }}
+	{{ include('/board/public/' ~ board.getType() ~ '/public-content.html.twig') }}
 
 {% endblock %}
