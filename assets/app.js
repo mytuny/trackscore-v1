@@ -20,6 +20,21 @@ import 'block-ui';
 import Toastify from 'toastify-js';
 import copy from 'copy-to-clipboard';
 import Feedback from '@betahuhn/feedback-js';
+/* Import TinyMCE */
+import tinymce from 'tinymce';
+/* Default icons are required for TinyMCE 5.3 or above */
+import 'tinymce/icons/default';
+/* A theme is also required */
+import 'tinymce/themes/silver';
+/* Import the skin */
+import 'tinymce/skins/ui/oxide/skin.min.css';
+import 'tinymce/models/dom/model';
+/* Import the plugins */
+import 'tinymce/plugins/emoticons';
+import 'tinymce/plugins/emoticons/js/emojis';
+import 'tinymce/plugins/table';
+import 'tinymce/plugins/fullscreen';
+import 'tinymce/plugins/preview';
 
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
@@ -107,6 +122,18 @@ $(document).ready(function() {
         input.val(val);
     });
 
+});
+
+tinymce.init({
+    selector: '.editor',
+    menubar: false,
+    statusbar: false,
+    height: 200,
+    plugins: [
+        'fullscreen', 'emoticons', 'table', 'preview'
+    ],
+    toolbar: 'undo redo | styles | bold italic | forecolor backcolor emoticons | table alignleft aligncenter alignright alignjustify | ' +
+    'bullist numlist outdent indent | preview fullscreen '
 });
 
 var dirtyInput = function () {

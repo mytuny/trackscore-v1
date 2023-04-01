@@ -1,7 +1,7 @@
 <main class="theme {{ board.getTheme() }}">
 	<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
 		<h1 class="board-title display-4">{{ board.getTitle() }}</h1>
-		<p class="board-description lead">{{ board.getDescription() }}</p>
+		<p class="board-description lead">{{ board.getDescription() | raw }}</p>
 	</div>
 
 	<div class="board-container container content">
