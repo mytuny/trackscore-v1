@@ -199,36 +199,36 @@ class AdminController extends AbstractController
             ->add('script_ads', TextareaType::class, ['attr' => ['rows' => 5], 'required' => false])
             ->add('script_body_top', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
             ->add('script_body_bottom', TextareaType::class, ['attr' => ['rows' => 10], 'required' => false])
-            ->add('submit', SubmitType::class, ['label' => 'Save Settings
-            '])
+            ->add('submit', SubmitType::class, ['label' => 'Save Settings'])
+            ->getForm();
+
+        $formBoardSettings = $this->createFormBuilder($default)
+            ->add('board_premium_price', TextType::class)
+            ->add('submit', SubmitType::class, ['label' => 'Save'])
             ->getForm();
 
         $form->handleRequest($request);
+        $formBoardSettings->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $data = $form->getData();
+            
+            $this->_saveSettings($data, $settingsRepo, $em);
 
-            foreach ($data as $name => $value) {
-                $settingEntity = $settingsRepo->findOneBy(['name' => $name]);
-                if (is_null($settingEntity)) {
-                    $settingEntity = new AdminSettings();
-                    $settingEntity->setName($name);
-                    $settingEntity->setValue($value);
-                } else {
-                    $settingEntity->setValue($value);
-                }
+            $this->addFlash('success_1', 'Settings updated!');
+        }
 
-                $em->persist($settingEntity);
-            }
+        if ($formBoardSettings->isSubmitted() && $formBoardSettings->isValid()) {
+            $data = array_filter($formBoardSettings->getData());
 
-            $em->flush();
+            $this->_saveSettings($data, $settingsRepo, $em);
 
-            $this->addFlash('success', 'Settings updated!');
+            $this->addFlash('success_2', 'Settings updated!');
         }
 
         return $this->render('admin/settings.html.twig', [
-            'settings' => $settings,
             'form' => $form->createView(),
+            'formBoardSettings' => $formBoardSettings->createView(),
         ]);
     }
 
@@ -256,5 +256,23 @@ class AdminController extends AbstractController
         return $this->render('admin/orders.html.twig', [
             'orders' => $orders,
         ]);
+    }
+
+    private function _saveSettings($data, $settingsRepo, $em)
+    {
+        foreach ($data as $name => $value) {
+            $settingEntity = $settingsRepo->findOneBy(['name' => $name]);
+            if (is_null($settingEntity)) {
+                $settingEntity = new AdminSettings();
+                $settingEntity->setName($name);
+                $settingEntity->setValue($value);
+            } else {
+                $settingEntity->setValue($value);
+            }
+
+            $em->persist($settingEntity);
+        }
+
+        $em->flush();
     }
 }

@@ -28,14 +28,14 @@
         event: 'purchase',
         ecommerce: {
             transaction_id: '',
-            value: 2.9,
+            value: {{ admin_settings('board_premium_price')  }},
             currency: 'USD',
             items: [
                 {
                     item_id: '{{ board.getId() }}',
                     item_name: '{{ board.getTitle() }}',
                     item_category: '{{ board.getType() }}',
-                    price: 2.9,
+                    price: {{ admin_settings('board_premium_price')  }},
                     quantity: 1
                 }
             ]

@@ -22,13 +22,12 @@
 
 		<section class="section">
 			<div class="row">
-				<div class="col-lg-12">
-
+				<div class="col-lg-6">
 					<div class="card">
 						<div class="card-body">
 							<h5 class="card-title">Settings</h5>
 
-							{% for message in app.flashes('success') %}
+							{% for message in app.flashes('success_1') %}
 								<div class="container">
 									<div class="alert alert-success text-center mb-3 alert-dismissible fade show">
 										{{ message }}
@@ -80,7 +79,34 @@
 
 						</div>
 					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="card">
+						<div class="card-body">
+							<h5 class="card-title">Board Settings</h5>
 
+							{% for message in app.flashes('success_2') %}
+								<div class="container">
+									<div class="alert alert-success text-center mb-3 alert-dismissible fade show">
+										{{ message }}
+									</div>
+								</div>
+							{% endfor %}
+
+							{{ form_start(formBoardSettings, {'attr': {'class': 'row g-3'}}) }}
+								<div class="col-12">
+									{{ form_label(formBoardSettings.board_premium_price, 'Premium Price', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(formBoardSettings.board_premium_price, {'attr': {'class': 'form-control'}}) }}
+									<div class="form-error">
+										{{ form_errors(formBoardSettings.board_premium_price) }}
+									</div>
+								</div>
+								<div class="text-center">
+									{{ form_widget(formBoardSettings.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+								</div>
+							{{ form_end(formBoardSettings) }}
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>

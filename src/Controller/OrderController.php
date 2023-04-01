@@ -36,7 +36,10 @@ class OrderController extends AbstractController
             $this->createNotFoundException();
         }
 
-        $order = $paypal->createOrder();
+        $body = json_decode($request->getContent(), true);
+        $price = $body['value'] ?? 0; // default price = 0 !!
+
+        $order = $paypal->createOrder($price);
 
         return $this->json($order);
     }

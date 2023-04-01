@@ -16,7 +16,7 @@ class PaypalPaymentService
         $this->params = $params;
     }
 
-    public function createOrder()
+    public function createOrder($price)
     {
         $paypalUrl = $this->params->get('paypal_url');
         $token = $this->generateAccessToken();
@@ -32,7 +32,7 @@ class PaypalPaymentService
                     [
                         'amount' => [
                             'currency_code' => 'USD',
-                            'value' => '2.9'
+                            'value' => $price
                         ]
                     ]
                 ]
