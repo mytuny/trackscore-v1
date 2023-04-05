@@ -25,7 +25,7 @@
           </p>
           <!-- Buttons -->
           <div class="text-center text-md-left mt-5">
-            <a href="{{ path('products') }}" class="btn btn-primary btn-icon">
+            <a href="{{ path('services') }}" class="btn btn-primary btn-icon">
               <span class="btn-inner--text">Get started</span>
               <span class="btn-inner--icon"><i data-feather="chevron-right"></i></span>
             </a>
@@ -266,5 +266,12 @@
       </div>
     </div>
   </section>
+
+  <script>
+    window.addEventListener('load', function () {
+        // Render Feedback.js Button
+        new Feedback({ endpoint: '/feedback', emailField: true }).renderButton();
+    })
+  </script>
 
 {% endblock %}

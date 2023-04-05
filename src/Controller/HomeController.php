@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Board;
+use App\Entity\Contact;
 use App\Entity\Feedback;
 use App\Entity\LostBoard;
 use App\Entity\Page;
@@ -11,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -162,13 +164,11 @@ class HomeController extends AbstractController
     }
 
     /**
-     * @Route("/products", name="products")
+     * @Route("/services", name="services")
      */
-    public function products(): Response
+    public function services(): Response
     {
-        return $this->render('home/products.html.twig', [
-            'controller_name' => 'HomeController',
-        ]);
+        return $this->render('home/services.html.twig', []);
     }
 
     /**
@@ -198,6 +198,39 @@ class HomeController extends AbstractController
         }
 
         return $this->render('home/lost-board.html.twig', [
+            'form' => $form->createView(),
+        ]);
+    }
+
+    /**
+     * @Route("/contact", name="contact")
+     */
+    public function contact(Request $request): Response
+    {
+        $contact = new Contact();
+
+        $form = $this->createFormBuilder($contact)
+            ->add('name', TextType::class)
+            ->add('email', EmailType::class)
+            ->add('subject', TextType::class)
+            ->add('message', TextareaType::class)
+            ->add('submit', SubmitType::class, ['label' => 'Send Message'])
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $contact = $form->getData();
+
+            $entityManager = $this->doctrine->getManager();
+            $entityManager->persist($contact);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Your message was sent, thank you!');
+            return $this->redirectToRoute('contact');
+        }
+
+        return $this->render('home/contact.html.twig', [
             'form' => $form->createView(),
         ]);
     }
