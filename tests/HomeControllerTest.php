@@ -78,4 +78,27 @@ class HomeControllerTest extends WebTestCase
 
         $this->assertSame(404, $responseCode);
     }
+
+    public function testContactUs(): void
+    {
+        $client = static::createClient();
+        
+        $crawler = $client->request('GET', '/contact');
+
+        $this->assertResponseIsSuccessful();
+
+        $form = $crawler->selectButton('Send Message')->form();
+
+        $form['form[name]'] = 'Sofien NAAS';
+        $form['form[email]'] = 'sofien.naas@gmail.com';
+        $form['form[subject]'] = 'Test Message';
+        $form['form[message]'] = 'This is a test message!';
+
+        $client->submit($form);
+
+        $this->assertResponseRedirects();
+        $client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('div.alert.alert-success');
+    }
 }
