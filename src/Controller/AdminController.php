@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\AdminSettings;
 use App\Entity\Board;
+use App\Entity\Contact;
 use App\Entity\Feedback;
 use App\Entity\LostBoard;
 use App\Entity\Order;
@@ -46,12 +47,16 @@ class AdminController extends AbstractController
         $ordersRepo = $em->getRepository(Order::class);
         $ordersCount = $ordersRepo->count([]);
 
+        $contactRepo = $em->getRepository(Contact::class);
+        $contactCount = $contactRepo->count([]);
+
         return $this->render('admin/index.html.twig', [
             'usersCount' => $usersCount,
             'boardsCount' => $boardsCount,
             'feedbacksCount' => $feedbacksCount,
             'lostBoardsCount' => $lostBoardsCount,
             'ordersCount' => $ordersCount,
+            'contactCount' => $contactCount,
         ]);
     }
 
@@ -255,6 +260,19 @@ class AdminController extends AbstractController
 
         return $this->render('admin/orders.html.twig', [
             'orders' => $orders,
+        ]);
+    }
+
+    /**
+     * @Route("/admin/contact-us", name="admin_contact_us")
+     */
+    public function contactUs(EntityManagerInterface $em): Response
+    {
+        $contactRepo = $em->getRepository(Contact::class);
+        $messages = $contactRepo->findBy([], ['id' => 'DESC']);
+
+        return $this->render('admin/contact-us.html.twig', [
+            'messages' => $messages,
         ]);
     }
 
