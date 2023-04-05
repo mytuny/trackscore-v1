@@ -132,6 +132,11 @@ class SecurityController extends AbstractController
             $userRepo = $this->doctrine->getRepository(User::class);
             $user = $userRepo->findOneBy(['email' => $recipient]);
 
+            if (!$user) {
+                $this->addFlash('error', 'Uknown user');
+                return $this->redirectToRoute('password_reset');
+            }
+
             // 2. Clear previous tokens if any
             $tokenRepo = $this->doctrine->getRepository(PasswordResetToken::class);
             $oldTokens = $tokenRepo->findBy(['user' => $user->getId()]);
@@ -155,23 +160,24 @@ class SecurityController extends AbstractController
 
             // 3. Send an email with the reset link :)
 
-            $link = $this->generateUrl('password_reset_create', ['token' => $token], UrlGenerator::ABSOLUTE_URL);
-            $email = (new TemplatedEmail())
-                ->from('no-reply@trackscore.online')
-                ->to($recipient)
-                ->subject('Password Reset | Track Score Online')
-                ->htmlTemplate('emails/password-reset.html.twig')
-                ->context([
-                    'link' => $link,
-                    'year' => date('Y'),
-                ]);
+            try {
+                $link = $this->generateUrl('password_reset_create', ['token' => $token], UrlGenerator::ABSOLUTE_URL);
+                $email = (new TemplatedEmail())
+                    ->from('no-reply@trackscore.online')
+                    ->to($recipient)
+                    ->subject('Password Reset | Track Score Online')
+                    ->htmlTemplate('emails/password-reset.html.twig')
+                    ->context([
+                        'link' => $link,
+                        'year' => date('Y'),
+                    ]);
 
-            $mailer->send($email);
+                $mailer->send($email);
 
-            $this->addFlash('success', "We've sent a reset link straight to your inbox!");
-        } else {
-            // $errors = $form->getErrors();
-            $this->addFlash('error', 'Something went wrong!');
+                $this->addFlash('success', "We've just sent a link to reset your password. Please follow the instructions in the email to reset your password.");
+            } catch(\Exception $e) {
+                $this->addFlash('error', 'Something went wrong! could not send email.');
+            } 
         }
 
         return $this->render('security/password-reset.html.twig', [
@@ -221,7 +227,7 @@ class SecurityController extends AbstractController
             $entityManager->remove($passwordResetToken);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Your password has been modified successfully! Use it to sign in from now on');
+            $this->addFlash('success', 'Congratulations! Your password has been successfully updated. You can now log in using your new password.');
 
             return $this->redirectToRoute('login');
         }
