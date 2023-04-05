@@ -12,4 +12,9 @@
     --border: 1px solid var(--secondary-color);
     --border-radius: 5px;
     --body-font-family: 'Montserrat';
+    --body-font-size: 1.2rem;
+
+    .board-row {
+        border: var(--border);
+    }
 }

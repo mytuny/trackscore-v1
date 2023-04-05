@@ -82,6 +82,17 @@ body {
     line-height: var(--body-line-height);
     color: var(--body-color);
     min-height: 100vh;
+
+    .board-row {
+        position: relative;
+        display: block;
+        padding: 1rem 1.5rem;
+        background-color: #fff;
+
+        .board-row_score {
+            text-align: right;
+        }
+    }
 }
 
 .board-container {

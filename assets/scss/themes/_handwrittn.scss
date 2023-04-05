@@ -20,4 +20,10 @@
     --border-radius: 5px;
     --body-font-family: 'Permanent Marker';
     background: url('../../images/seamless_paper.jpg');
+    --border: 1px solid var(--secondary-color);
+    --body-font-size: 1.2rem;
+
+    .board-row {
+        border: var(--border)
+    }
 }

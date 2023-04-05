@@ -64,6 +64,10 @@
             align-items: center;
         }
 
+        .board-row_position {
+            margin-left: 2rem;
+        }
+
         .board-row_position--value {
             background: var(--background-color);
             border-radius: 50%;
