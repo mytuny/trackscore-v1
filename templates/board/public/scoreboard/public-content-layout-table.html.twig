@@ -12,7 +12,7 @@
         </thead>
         <tbody>
         {% for player in players %}
-            <tr class="board-row list-group-item">
+            <tr class="board-row">
                 <td class="board-row_position col-sm">{{ loop.index }} {% if loop.index == 1 %}🏆{% endif %}</td>
                 <td class="board-row_name col-sm">
                     {% if player.image is not empty %}

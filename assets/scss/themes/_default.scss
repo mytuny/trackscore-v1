@@ -2,32 +2,19 @@
 * Default Theme
 **/
 .theme.default {
-    --body-color: black;
-    --body-font-size: 1.2rem;
+    --body-color: #363030;
     --background-color: #fff;
-    --board-background-row-even: #fff;
-    --board-background-row-odd: #fff;
+    --body-font-size: 1.2rem;
+    --board-background-row-even: rgba(0,0,0,.04);
+    --board-background-row-odd: rgba(255,255,255,.06);
     --body-font-family: 'Roboto';
-    --h1-font: 3rem 'Roboto', sans-serif;
+    --h1-font: 35px 'Roboto', sans-serif;
 
-    // text-transform: uppercase;
-
-    .board-table {
-        // border: 1px solid black;
+    .board-row, .round-list-item {
+        border: 1px solid #eaecf3 !important;
     }
 
-    .board-row {
-        border: 1px solid black;
-        margin-top: .8rem;
-    }
-
-    .board-row:first-child {
-        border-top: none;
-    }
-
-    .board-row:nth-child(-n+3) {
-        background-color: #b3b3b3;
-        border: none;
-        font-weight: bold;
+    .round-list {
+        color: var(--body-color);
     }
 }

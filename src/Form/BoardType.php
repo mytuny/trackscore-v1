@@ -39,6 +39,7 @@ class BoardType extends AbstractType
 
             $regular = [
                 'Default theme' => 'default',
+                'Black & White' => 'black-white',
                 'Dark' => 'dark',
                 'Spring' => 'spring',
                 'Handwrittn' => 'handwrittn',
