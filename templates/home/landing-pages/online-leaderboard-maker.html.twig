@@ -1,0 +1,339 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Free Online Leaderboard Maker
+{% endblock %}
+
+{% block body %}
+
+	<div class="banner pt-5">
+		<div class="container">
+			<h1 class="font-weight-semibold">Create Professional-Quality
+				<br>Leaderboards in Minutes</h1>
+			<h6 class="font-weight-normal text-muted pb-3">Create custom leaderboards quickly and easily with our tool. 
+				        Choose from a variety of customization options and get started today by clicking the button below.</h6>
+			<div>
+				<a href="/page/leaderboard-templates" class="btn btn-opacity-light mr-1" target="_blank">Leaderboard Examples</a>
+				<a href="{{ path('leaderboard_create', {ref: 'LP1_CTA'}) }}" class="btn btn-opacity-success ml-1">Create Leaderboard</a>
+			</div>
+			<img src="{{ asset('static/images/gamer-wins.svg') }}" alt="" class="img-fluid" style="max-width: 60%;">
+		</div>
+	</div>
+
+	<div class="content-wrapper">
+        <section class="features-overview" id="features-section">
+            <div class="container">
+                <div class="content-header">
+                    <h2>How does it works</h2>
+                    <h6 class="section-subtitle text-muted">
+                    Create and manage custom leaderboards in minutes with our easy-to-use online tool. <br>
+                    Simply enter player names and scores to instantly generate a professional-looking leaderboard that updates in real-time.
+                    </h6>
+                </div>
+                <div class="d-md-flex justify-content-between">
+                    <div class="grid-margin d-flex justify-content-start">
+                        <div class="features-width">
+                            {# <img src="images/Group12.svg" alt="" class="img-icons"> #}
+                            <h5 class="py-3">Leaderboard<br>Generator</h5>
+                            <p class="text-muted">Quicly set up your leaderboard in one click. Share the result with the people you have.</p>
+                            <a href="/page/about">
+                                <p class="readmore-link">Readmore</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid-margin d-flex justify-content-center">
+                        <div class="features-width">
+                            {# <img src="images/Group7.svg" alt="" class="img-icons"> #}
+                            <h5 class="py-3">Manage<br>Players</h5>
+                            <p class="text-muted">The tool gives you the freedom to sort and manage your players.</p>
+                            <a href="/page/about">
+                                <p class="readmore-link">Readmore</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="grid-margin d-flex justify-content-end">
+                        <div class="features-width">
+                            {# <img src="images/Group5.svg" alt="" class="img-icons"> #}
+                            <h5 class="py-3">Update<br>in real-time</h5>
+                            <p class="text-muted">Results and scores can be updated as the competion goes on.</p>
+                            <a href="/page/about">
+                                <p class="readmore-link">Readmore</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="digital-marketing-service pt-5" id="digital-marketing-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12 col-lg-7 grid-margin grid-margin-lg-0 aos-init aos-animate" data-aos="fade-right">
+                        <h3 class="m-0">Well crafted<br>good looking leaderboards</h3>
+                        <div class="col-lg-7 col-xl-6 p-0">
+                            <p class="py-4 m-0 text-muted">Our leaderboards offer a range of professional-looking themes that are ready-made and easy to use.</p>
+                            <p class="font-weight-medium text-muted">However, if you're looking for a more playful or fun look, we also have options available to suit your style.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5 p-0 img-digital grid-margin grid-margin-lg-0 aos-init aos-animate" data-aos="fade-left">
+                        <img src="{{ asset('static/images/lp-leaderboard-pro.png') }}" alt="" class="img-fluid" style="max-height: 350px;">
+                    </div>
+                </div>
+                <div class="row align-items-center mt-5">
+                    <div class="col-12 col-lg-7 text-center flex-item grid-margin aos-init aos-animate" data-aos="fade-right">
+                        <img src="{{ asset('static/images/Vote.svg') }}" alt="" class="img-fluid">
+                    </div>
+                    <div class="col-12 col-lg-5 flex-item grid-margin aos-init aos-animate" data-aos="fade-left">
+                        <h3 class="m-0">Suitable for<br>most competitions</h3>
+                        <div class="col-lg-9 col-xl-8 p-0">
+                            <p class="py-4 m-0 text-muted">Our online leaderboard maker is versatile and flexible, making it suitable for a wide range of competitions and activities.</p>
+                            <p class="pb-2 font-weight-medium text-muted">With customizable templates and scalable capabilities, our tool can handle any number of entries and meet the specific needs of your competition</p>
+                        </div>
+                        <a class="btn btn-info" href="https://trackscore.online/blog/games-for-classroom-management-a-teachers-guide-to-using-games-in-the-classroom-and-beyond/">Readmore</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="case-studies pt-5" id="case-studies-section">
+            <div class="container">
+                <div class="row grid-margin">
+                    <div class="col-12 text-center pb-5">
+                        <h2>Our case studies</h2>
+                        <h6 class="section-subtitle text-muted">Discover the many ways in which TrackScoreOnline has made scorekeeping a breeze with these real-life scenarios.</h6>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 stretch-card mb-3 mb-lg-0 aos-init aos-animate" data-aos="zoom-in">
+                        <div class="card color-cards">
+                            <div class="card-body p-0">
+                                <div class="bg-primary text-center card-contents">
+                                    <div class="card-image">
+                                        <img src="{{ asset('static/images/Student.svg') }}" class="case-studies-card-img" alt="">
+                                    </div>
+                                    <div class="card-desc-box d-flex align-items-center justify-content-around">
+                                        <div>
+                                            <h6 class="text-white pb-2 px-3">Know more about Classrooms Activities</h6>
+                                            <a class="btn btn-white" href="https://trackscore.online/blog/classroom-scoreboards-fostering-healthy-competition-in-the-classroom/">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-details text-center pt-4">
+                                    <h6 class="m-0 pb-1">Classrooms Activities</h6>
+                                    <p>School, Teaching</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 stretch-card mb-3 mb-lg-0 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="card color-cards">
+                            <div class="card-body p-0">
+                                <div class="bg-warning text-center card-contents">
+                                    <div class="card-image">
+                                        <img src="{{ asset('static/images/Trading.svg') }}" class="case-studies-card-img" alt="">
+                                    </div>
+                                    <div class="card-desc-box d-flex align-items-center justify-content-around">
+                                        <div>
+                                            <h6 class="text-white pb-2 px-3">Know more about Sales Teams Gamification</h6>
+                                            <a class="btn btn-white" href="https://trackscore.online/blog/how-to-motivate-sales-teams-and-track-performance-with-gamification-and-leaderboards/">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-details text-center pt-4">
+                                    <h6 class="m-0 pb-1">Sales Teams Gamification</h6>
+                                    <p>Motivate, Track</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 stretch-card mb-3 mb-lg-0 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="card color-cards">
+                            <div class="card-body p-0">
+                                <div class="bg-violet text-center card-contents">
+                                    <div class="card-image">
+                                        <img src="{{ asset('static/images/Fun.svg') }}" class="case-studies-card-img" alt="">
+                                    </div>
+                                    <div class="card-desc-box d-flex align-items-center justify-content-around">
+                                        <div>
+                                            <h6 class="text-white pb-2 px-3">Know more about Gaming Tournament</h6>
+                                            <button class="btn btn-white">Read More</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-details text-center pt-4">
+                                    <h6 class="m-0 pb-1">Gaming Tournament</h6>
+                                    <p>Gaming, Fun</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3 stretch-card aos-init aos-animate" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="card color-cards">
+                            <div class="card-body p-0">
+                                <div class="bg-success text-center card-contents">
+                                    <div class="card-image">
+                                        <img src="{{ asset('static/images/Trophy.svg') }}" class="case-studies-card-img" alt="">
+                                    </div>
+                                    <div class="card-desc-box d-flex align-items-center justify-content-around">
+                                        <div>
+                                            <h6 class="text-white pb-2 px-3">Know more about Fitness Challenge</h6>
+                                            <a class="btn btn-white" href="https://trackscore.online/blog/how-does-a-scoreboard-work/">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-details text-center pt-4">
+                                    <h6 class="m-0 pb-1">Fitness Challenge</h6>
+                                    <p>Sports, Competitions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="customer-feedback pt-5" id="feedback-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center pb-5">
+                        <h2>What our users have to say</h2>
+                        <h6 class="section-subtitle text-muted m-0">See how our leaderboard maker has helped our users elevate their competitions 
+                        and events with real testimonials from satisfied users. </h6>
+                    </div>
+                    <div class="owl-carousel owl-theme grid-margin">
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face3.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">TrackScoreOnline has made it so easy for us to manage our annual sales competition. 
+                                    With just a few clicks, we were able to create a leaderboard that displayed real-time updates and motivated our sales team to compete harder. 
+                                    Highly recommended!</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">John D.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Sales Manager</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face2.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">As a fitness trainer, I've used many tools to keep track of my clients' progress, 
+                                    but TrackScoreOnline is by far the best one I've found. 
+                                    The customizable themes and intuitive interface make it simple to create leaderboards for various challenges 
+                                    and keep my clients motivated throughout their fitness journey.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Sarah P.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Fitness Trainer</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face15.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">Our gaming community has been using TrackScoreOnline for our tournaments, 
+                                    and we couldn't be happier with the results. 
+                                    The tool is easy to use, and the real-time updates make the competition even more exciting. 
+                                    We highly recommend it to anyone who wants to elevate their gaming tournaments.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3"> Michael S.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Gaming Community Organizer</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face20.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">TrackScoreOnline is a fantastic tool for any event that involves keeping score. 
+                                    We recently used it for our annual charity golf tournament, 
+                                    and it made a huge difference in terms of keeping everything organized and up-to-date. 
+                                    The customizable themes also made it easy to match our branding.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Rachel L.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Event Organizer</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face16.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">I've been using TrackScoreOnline to keep track of my board game scores with my friends, 
+                                    and it's been a game-changer (pun intended). 
+                                    It's so much easier than manually tracking scores on paper, and the real-time updates make the game even more competitive.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Andrew H.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Board Game Enthusiast</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face33.png') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">Our school's quiz bowl team has been using TrackScoreOnline for our competitions, 
+                                    and it's been a great tool for us. The customizable themes make it easy to match our school colors and branding, 
+                                    and the real-time updates help us keep track of our progress throughout the competition.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Amanda T.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Quiz Bowl Team Captain</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face11.png') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">TrackScoreOnline is a must-have tool for any sports coach. 
+                                    It's so easy to use, and the real-time updates make it simple to track our team's progress and make adjustments as needed. 
+                                    We've seen a significant improvement in our team's performance since we started using it.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">David K.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Soccer Coach</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face17.png') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">I recently used TrackScoreOnline to track the scores for our online poker tournament, 
+                                    and it worked perfectly. The customizable themes made it easy to match our poker theme, 
+                                    and the real-time updates kept the game exciting. 
+                                    I'll definitely be using it for our next tournament.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Martin S.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Poker Player</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card customer-cards">
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <img src="{{ asset('static/images/face1.jpg') }}" width="89" height="89" alt="" class="img-customer">
+                                    <p class="m-0 py-3 text-muted">TrackScoreOnline has made it so much easier for us to manage our online coding challenges. 
+                                    The leaderboard maker tool is intuitive and customizable, 
+                                    and the real-time updates make the competition even more exciting. 
+                                    We highly recommend it to anyone who wants to host coding competitions.</p>
+                                    <div class="content-divider m-auto"></div>
+                                    <h6 class="card-title pt-3">Tom B.</h6>
+                                    <h6 class="customer-designation text-muted m-0">Software Developer</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="contact-us" id="contact-section">
+            <div class="contact-us-bgimage grid-margin">
+                <div class="pb-4">
+                    <h4 class="px-3 px-md-0 m-0" data-aos="fade-down">Do you have any projects?</h4>
+                    <h4 class="pt-1" data-aos="fade-down">Contact us</h4>
+                </div>
+                <div data-aos="fade-up">
+                    <a class="btn btn-rounded btn-outline-danger" href="{{ path('contact') }}">Contact us</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+
+{% endblock %}

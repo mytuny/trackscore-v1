@@ -234,4 +234,12 @@ class HomeController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
+
+    /**
+     * @Route("/online-leaderboard-maker", name="lp1")
+     */
+    public function lp1(Request $request): Response
+    {
+        return $this->render('home/landing-pages/online-leaderboard-maker.html.twig');
+    }
 }

@@ -36,6 +36,11 @@ import 'tinymce/plugins/table';
 import 'tinymce/plugins/fullscreen';
 import 'tinymce/plugins/preview';
 
+/** OWL Carousel */
+import './plugins/owl-carousel/css/owl.carousel.min.css';
+import './plugins/owl-carousel/css/owl.theme.default.css';
+import './plugins/owl-carousel/js/owl.carousel';
+
 $('.form-score').on('submit', function (event) {
     event.preventDefault();
     var $form = $(this);
@@ -120,6 +125,28 @@ $(document).ready(function() {
         var input = btn.parent().find('input[type=text]');
         var val = parseFloat(input.val()) + parseInt(btn.data('increment-value'));
         input.val(val);
+    });
+
+    // OWL-CAROUSAL
+    $('.owl-carousel').owlCarousel({
+        items: 3,
+        loop:true,
+        nav:false,
+        dot:true,
+        autoplay: true,
+        slideTransition: 'linear',
+        autoplayHoverPause: true,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:2
+            },
+            1000:{
+                items:3
+            }
+        }
     });
 
 });

@@ -1,0 +1,163 @@
+.banner {
+    text-align: center;
+    background-color: #fff;
+}
+
+.btn-opacity-light {
+    color: #fc7341;
+    background-color: #fec4af;
+    border: 2px solid transparent;
+    transition: all .5s ease-in-out;
+}
+
+.btn-opacity-success {
+    color: #5ed6b3;
+    background-color: #b7eddd;
+    border: 2px solid transparent;
+    transition: all .5s ease-in-out;
+}
+
+.features-overview {
+    background-color: #f5f5f9;
+
+    .content-header {
+        padding: 78px 0 48px;
+        text-align: center;
+    }
+
+    .features-width {
+        flex-basis: 61%;
+    }
+
+    .img-icons {
+        transition: all .4s ease-in-out;
+    }
+
+    a {
+        color: #000637;
+        text-decoration: none;
+        background-color: transparent;
+    }
+}
+
+.digital-marketing-service {
+    background-color: #fff;
+}
+
+.case-studies {
+    background-color: #f5f5f9;
+
+    .color-cards {
+        .card-contents {
+            position: relative;
+            padding: 75px 0px;
+        }
+
+        .card-details {
+            p {
+                color: #6e6e6e;
+                font-weight: 500;
+            }
+        }
+
+        &:hover {
+            .card-details {
+                color: rgba(0, 51, 204, 0.8);
+
+                p {
+                    color: rgba(0, 51, 204, 0.8);
+                }
+            }
+
+            .card-desc-box {
+                opacity: 1;
+            }
+        }
+
+        .btn {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+    }
+
+    .bg-violet {
+        background: #bbbbf2;
+    }
+
+    .case-studies-card-img {
+        height: 106px;
+    }
+
+    .card-desc-box {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 51, 204, 0.8);
+        transition: all 0.8s ease-in-out;
+        opacity: 0;
+    }
+}
+
+.customer-feedback {
+    background-color: #fff;
+
+    .customer-cards {
+        background: #f3f7fb;
+        font-size: 18px;
+        margin: 0 12px;
+        transition: all .7s ease-in-out;
+
+        .img-customer {
+            width: 89px;
+            height: 89px;
+            margin: auto;
+            border-radius: 50%;
+            transition: all .7s ease-in-out;
+        }
+    }
+
+    .customer-designation {
+        font-weight: 400;
+    }
+}
+
+.contact-us {
+    background-color: #f5f5f9;
+
+    .contact-us-bgimage {
+        background-image: url('../../images/gdpr.jpg');
+        background-position:center;
+        background-repeat:no-repeat;
+        background-size:cover;
+        text-align: center;
+        padding: 83px 0px 68px 0px;
+    }
+}
+
+.grid-margin {
+    margin-bottom: 100px;
+    @media (max-width: 992px) {
+        margin-bottom: 75px;
+    }
+    @media (max-width: 756px) {
+        margin-bottom: 60px;
+    }
+}
+
+.grid-margin-lg-0 {
+    @media (min-width: 992px) {
+        margin-bottom: 0px;
+    }
+}
+
+.stretch-card {
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    .card{
+      width: 100%;
+      min-width: 100%;
+    }
+}
