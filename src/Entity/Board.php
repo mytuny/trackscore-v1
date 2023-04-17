@@ -121,7 +121,7 @@ class Board
 
 
 
-    public function __construct(string $type = 'leaderboard')
+    public function __construct(string $type = self::TYPE_LEADERBOARD)
     {
         $this->type = $type;
         $this->players = new ArrayCollection();

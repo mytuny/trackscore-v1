@@ -68,7 +68,7 @@
             {% for board in boards %}
             <tr>
                 <td>
-                    <a href="{{ absolute_url(path(board.type ~ '_show', {uuid: board.uuidAdmin})) }}">
+                    <a href="{{ absolute_url(path('board_show', {uuid: board.uuidAdmin})) }}">
                         <h5>
                         {{ board.title }} 
                         {% if board.isPremium() %}

@@ -10,7 +10,7 @@
 		{{ include('/_parts/alerts.html.twig') }}
 
 		<div class="col-sm col-lg mt-2" style="text-align: left;">
-			<a class="btn btn-sm btn-dark" href="{{ path(board.getType() ~ '_show', {uuid: adminUuid}) }}">
+			<a class="btn btn-sm btn-dark" href="{{ path('board_show', {uuid: adminUuid}) }}">
 				<i class="bi bi-arrow-left"></i>
 				Back
 			</a>

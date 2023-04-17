@@ -54,10 +54,10 @@
 											<td>{{ board.getCreatedAt() | date("m-d-Y g:ia") }}</td>
 											<td>{{ board.getUpdatedAt() | date("m-d-Y g:ia") }}</td>
                                             <td>
-                                                <a href="{{ path(board.getType() ~ '_show', {'uuid': board.getUuidAdmin()}) }}" class="btn btn-sm btn-secondary" target="_blank">
+                                                <a href="{{ path('board_show', {'uuid': board.getUuidAdmin()}) }}" class="btn btn-sm btn-secondary" target="_blank">
                                                     <i class="bi bi-gear"></i>
                                                 </a>
-                                                <a href="{{ path(board.getType() ~ '_show', {'uuid': board.getUuidPublic()}) }}" class="btn btn-sm btn-success" target="_blank">
+                                                <a href="{{ path('board_show', {'uuid': board.getUuidPublic()}) }}" class="btn btn-sm btn-success" target="_blank">
                                                     <i class="bi bi-eye"></i>
                                                 </a>
                                             </td>

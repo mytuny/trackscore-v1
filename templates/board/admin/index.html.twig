@@ -37,7 +37,7 @@
                     <a href="/page/board-themes" target="_blank"> (Preview available themes)</a>
                     {{ form_widget(form.theme, {'attr': {'class': 'form-control'}}) }}
                 </div>
-                {% if board.type == 'scoreboard' %}
+                {% if board.getType() == 'scoreboard' %}
                 <div class="form-group">
                     {{ form_label(form.layout, 'Layout') }}
                     {{ form_widget(form.layout, {'attr': {'class': 'form-control'}}) }}

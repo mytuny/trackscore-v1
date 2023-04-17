@@ -5,13 +5,13 @@ namespace App\Tests;
 use Doctrine\Common\Collections\ArrayCollection;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-class LeaderboardControllerTest extends WebTestCase
+class LeaderboardClassicTest extends WebTestCase
 {
     public function testLeaderboardCreate()
     {
         $client = static::createClient();
 
-        $client->request('GET', '/leaderboard/create');
+        $client->request('GET', '/board/create');
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorExists('input[id=board_title]');
@@ -26,7 +26,7 @@ class LeaderboardControllerTest extends WebTestCase
     {
         $client = static::createClient();
 
-        $crawler = $client->request('GET', '/leaderboard/create');
+        $crawler = $client->request('GET', '/board/create');
 
         $form = $crawler->selectButton('Next')->form();
 
@@ -161,7 +161,7 @@ class LeaderboardControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', $path);
 
-        $link = $crawler->selectLink('Upgrade')->link();
+        $link = $crawler->filter('.link-upgrade')->link();
         $crawler = $client->click($link);
 
         $this->assertResponseIsSuccessful();
@@ -177,7 +177,7 @@ class LeaderboardControllerTest extends WebTestCase
 
         $crawler = $client->request('GET', $path);
 
-        $link = $crawler->selectLink('Share')->link();
+        $link = $crawler->filter('.link-share')->link();
         $crawler = $client->click($link);
 
         $link = $crawler->selectLink('View')->link();

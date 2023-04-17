@@ -50,11 +50,22 @@ class BoardType extends AbstractType
                 'Blue Cat' => 'blue-cat',
             ];
 
+            // New Board
             if (!$board || null === $board->getId()) {
-                // New Board
+                $form->add('type', ChoiceType::class, [
+                    'required' => true,
+                    'choices' => [
+                        'Classic Leaderboard' => Board::TYPE_LEADERBOARD,
+                        'Leaderboard With Rounds' => Board::TYPE_SCOREBOARD,
+                    ],
+                    'expanded' => true,
+                ]);
+
                 $form->add('public', CheckboxType::class, ['required' => false]);
-            } else {
-                // Existing Board
+            } 
+            
+            // Existing Board
+            else {
                 $themes = $board->isPremium() ? array_merge($regular, $premium) : $regular;
 
                 $form->add('theme', ChoiceType::class, [

@@ -23,106 +23,33 @@ class LeaderboardController extends BoardController
     /**
      * @Route("/create", name="leaderboard_create")
      */
-    public function create(Request $request, Security $security)
+    public function create()
     {
-        return parent::createBoard('leaderboard', $request, $security);
+        return $this->redirectToRoute('board_create');
     }
 
     /**
      * @Route("/{uuid}", name="leaderboard_show")
      */
-    public function show(string $uuid, Request $request, EntityManagerInterface $em)
+    public function show(string $uuid)
     {
-        // Check UUID: Admin or Public ?
-        $isAdmin = $this->repository->findOneBy(['uuidAdmin' => $uuid, 'type' => 'leaderboard']);
-        $isPublic = $this->repository->findOneBy(['uuidPublic' => $uuid, 'type' => 'leaderboard']);
-
-        if (is_null($isAdmin) && is_null($isPublic)) {
-            throw $this->createNotFoundException('Leaderboard Not Found');
-        }
-
-        if (is_object($isAdmin)) {
-            // Show Admin Board
-            return $this->admin('leaderboard', $isAdmin, $request);
-        }
-
-        if (is_object($isPublic)) {
-            $players = $isPublic->getPlayers()->toArray();
-
-            usort($players, function ($a, $b) use ($isPublic) {
-                $s1 = $a->getScore($isPublic)->getScore();
-                $s2 = $b->getScore($isPublic)->getScore();
-
-                if ('down' == $isPublic->getScoreSort()) {
-                    return ($s1 < $s2) ? -1 : 1;
-                }
-
-                return ($s1 > $s2) ? -1 : 1;
-            });
-
-            // Show Admin Board
-            return $this->render('board/public/index.html.twig', [
-                'board' => $isPublic,
-                'players' => $players,
-            ]);
-        }
+        return $this->redirectToRoute('board_show', ['uuid' => $uuid]);
     }
 
     /**
      * @Route("/{adminUuid}/players", name="leaderboard_edit_players")
      */
-    public function editPlayers(string $adminUuid, Request $request, ManagerRegistry $doctrine)
+    public function players(string $adminUuid)
     {
-        // Retreive the leaderoard
-        $leaderboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'leaderboard']);
-
-        $newPlayer = new Player();
-
-        $formAddPlayer = $this->createFormBuilder($newPlayer)
-            ->add('fullName', TextType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Add'])
-            ->getForm()
-        ;
-
-        $formAddPlayer->handleRequest($request);
-
-        if ($formAddPlayer->isSubmitted() && $formAddPlayer->isValid()) {
-            // Max Players Limit Control
-            if ( $leaderboard->getPlayers()->count() >= $this->_getMaxPlayersLimit($leaderboard) ) {
-                $txt2 = $leaderboard->isPremium() ? '' : ' Upgrade your board.';
-                $this->addFlash('warning', 'You have reached the maximum players limit!' . $txt2);
-
-                return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
-            }
-
-            // Alright.. Add the new player!
-            $player = $formAddPlayer->getData();
-            $leaderboard->addPlayers($player);
-
-            // Update leaderboard >> Save the new player
-            $entityManager = $this->doctrine->getManager();
-            $entityManager->persist($player);
-            $entityManager->persist($leaderboard);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Player Added!');
-
-            return $this->redirectToRoute('leaderboard_edit_players', ['adminUuid' => $adminUuid]);
-        }
-
-        return $this->render('board/admin/player/index.html.twig', [
-            'formAddPlayer' => $formAddPlayer->createView(),
-            'players' => $leaderboard->getPlayers(),
-            'board' => $leaderboard,
-        ]);
+        return $this->redirectToRoute('board_edit_players', ['adminUuid' => $adminUuid]);
     }
 
     /**
      * @Route("/{adminUuid}/players/{playerId}", name="leaderboard_edit_player")
      */
-    public function editPlayer(string $adminUuid, int $playerId, Request $request, SluggerInterface $slugger)
+    public function player(string $adminUuid, int $playerId)
     {
-        return $this->editBoardPlayer('leaderboard', $adminUuid, $playerId, $request, $slugger);
+        return $this->redirectToRoute('board_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
     }
 
     /**
@@ -132,27 +59,23 @@ class LeaderboardController extends BoardController
      */
     public function deletePlayer(string $adminUuid, int $playerId)
     {
-        return $this->editBoardDeletePlayer('leaderboard', $adminUuid, $playerId);
+        return $this->redirectToRoute('board_player_delete', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
     }
 
     /**
      * @Route("/{adminUuid}/scores", name="leaderboard_scores")
      */
-    public function scores(string $adminUuid, Request $request)
+    public function scores(string $adminUuid)
     {
-        $board = $this->repository->findOneBy(['uuidAdmin' => $adminUuid]);
-
-        return $this->render('board/admin/scores.html.twig', [
-            'board' => $board
-        ]);
+        return $this->redirectToRoute('board_scores', ['adminUuid' => $adminUuid]);
     }
 
     /**
      * @Route("/{adminUuid}/import", name="leaderboard_import")
      */
-    public function import(string $adminUuid, Request $request)
+    public function import(string $adminUuid)
     {
-        return parent::import($adminUuid, $request);
+        return $this->redirectToRoute('board_import', ['adminUuid' => $adminUuid]);
     }
 
     /**
@@ -198,8 +121,8 @@ class LeaderboardController extends BoardController
     /**
      * @Route("/{adminUuid}/upgrade", name="leaderboard_upgrade")
      */
-    public function upgrade(string $adminUuid, Request $request)
+    public function upgrade(string $adminUuid)
     {
-        return parent::upgradeBoard($adminUuid, $request);
+        return $this->redirectToRoute('board_upgrade', ['adminUuid' => $adminUuid]);
     }
 }

@@ -14,9 +14,6 @@ use Symfony\Component\Security\Core\Security;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-/**
- * @Route("/scoreboard")
- */
 class ScoreboardController extends BoardController
 {
     public const MAX_PLAYERS_LIMIT = 150;
@@ -24,325 +21,89 @@ class ScoreboardController extends BoardController
     protected static $boardType = 'scoreboard';
 
     /**
-     * @Route("/create", name="scoreboard_create")
+     * @Route("/scoreboard/create", name="scoreboard_create")
      */
-    public function create(Request $request, Security $security)
+    public function create()
     {
-        return parent::createBoard('scoreboard', $request, $security);
+        return $this->redirectToRoute('board_create');
     }
 
     /**
-     * @Route("/{uuid}", name="scoreboard_show")
+     * @Route("/scoreboard/{uuid}", name="scoreboard_show")
      */
-    public function show(string $uuid, Request $request, EntityManagerInterface $em)
+    public function show(string $uuid)
     {
-        // Check UUID: Admin or Public ?
-        $isAdmin = $this->repository->findOneBy(['uuidAdmin' => $uuid, 'type' => 'scoreboard']);
-        $isPublic = $this->repository->findOneBy(['uuidPublic' => $uuid, 'type' => 'scoreboard']);
-
-        if (is_null($isAdmin) && is_null($isPublic)) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        $board = $isAdmin ?? $isPublic;
-
-        if (is_object($isAdmin)) {
-            // Show Admin Board
-            return $this->admin('scoreboard', $isAdmin, $request);
-        }
-
-        if (is_object($isPublic)) {
-            $players = $board->getPlayers()->toArray();
-
-            usort($players, function ($a, $b) use ($board) {
-                $s1 = array_sum(array_map(function (Score $item) {
-                    return $item->getScore();
-                }, $a->getTotalScore($board)->toArray()));
-                $s2 = array_sum(array_map(function (Score $item) {
-                    return $item->getScore();
-                }, $b->getTotalScore($board)->toArray()));
-
-                if ('down' == $board->getScoreSort()) {
-                    return ($s1 < $s2) ? -1 : 1;
-                }
-
-                return ($s1 > $s2) ? -1 : 1;
-            });
-
-            $rounds = $board->getRounds()->toArray();
-            $sortedRounds = [];
-            foreach ($rounds as $round) {
-                $sortedPlayers = $players;
-                $roundScores = $round->getScores();
-                usort($sortedPlayers, function ($a, $b) use ($board, $roundScores) {
-                    $s1 = $roundScores->filter(function (Score $score) use ($a) {
-                        return $score->getPlayer()->getId() === $a->getId();
-                    })->first();
-                    $s2 = $roundScores->filter(function (Score $score) use ($b) {
-                        return $score->getPlayer()->getId() === $b->getId();
-                    })->first();
-
-                    $s1 = is_object($s1) ? $s1->getScore() : 0;
-                    $s2 = is_object($s2) ? $s2->getScore() : 0;
-
-                    if ('down' == $board->getScoreSort()) {
-                        return ($s1 < $s2) ? -1 : 1;
-                    }
-
-                    return ($s1 > $s2) ? -1 : 1;
-                });
-
-                $sortedRounds[$round->getId()] = $sortedPlayers;
-            }
-            // Show Admin Board
-            return $this->render('board/public/index.html.twig', [
-                'board' => $isPublic,
-                'players' => $players,
-                'rounds' => $sortedRounds,
-            ]);
-        }
+        return $this->redirectToRoute('board_show', ['uuid' => $uuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/players", name="scoreboard_edit_players")
+     * @Route("/scoreboard/{adminUuid}/players", name="scoreboard_edit_players")
      */
-    public function editPlayers(string $adminUuid, Request $request)
+    public function players(string $adminUuid)
     {
-        // Retrieve the scoreboard
-        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
-
-        if (is_null($scoreboard)) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        $newPlayer = new Player();
-
-        $formAddPlayer = $this->createFormBuilder($newPlayer)
-            ->add('fullName', TextType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Add'])
-            ->getForm()
-        ;
-
-        $formAddPlayer->handleRequest($request);
-
-        if ($formAddPlayer->isSubmitted() && $formAddPlayer->isValid()) {
-            // Max Players Limit Control
-            if ( $scoreboard->getPlayers()->count() >= $this->_getMaxPlayersLimit($scoreboard) ) {
-                $txt2 = $scoreboard->isPremium() ? '' : ' Upgrade your board.';
-                $this->addFlash('warning', 'You have reached the maximum players limit!' . $txt2);
-
-                return $this->redirectToRoute('scoreboard_edit_players', ['adminUuid' => $adminUuid]);
-            }
-
-            // Alright.. Add the new player!
-            $player = $formAddPlayer->getData();
-            $scoreboard->addPlayers($player);
-
-            // Update leaderboard >> Save the new player
-            $entityManager = $this->doctrine->getManager();
-            $entityManager->persist($player);
-            $entityManager->persist($scoreboard);
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Player Added!');
-
-            return $this->redirectToRoute('scoreboard_edit_players', ['adminUuid' => $adminUuid]);
-        }
-
-        return $this->render('board/admin/player/index.html.twig', [
-            'formAddPlayer' => $formAddPlayer->createView(),
-            'players' => $scoreboard->getPlayers(),
-            'board' => $scoreboard,
-        ]);
+        return $this->redirectToRoute('board_edit_players', ['adminUuid' => $adminUuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/players/{playerId}", name="scoreboard_edit_player")
+     * @Route("/scoreboard/{adminUuid}/players/{playerId}", name="scoreboard_edit_player")
      */
-    public function editPlayer(string $adminUuid, int $playerId, Request $request, SluggerInterface $slugger)
+    public function player(string $adminUuid, int $playerId)
     {
-        return $this->editBoardPlayer('scoreboard', $adminUuid, $playerId, $request, $slugger);
+        return $this->redirectToRoute('board_edit_player', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
     }
 
     /**
      * Delete One Player From a Leaderboard.
      *
-     * @Route("/{adminUuid}/players/{playerId}/delete", name="scoreboard_player_delete")
+     * @Route("/scoreboard/{adminUuid}/players/{playerId}/delete", name="scoreboard_player_delete")
      */
     public function deletePlayer(string $adminUuid, int $playerId)
     {
-        return $this->editBoardDeletePlayer('scoreboard', $adminUuid, $playerId);
+        return $this->redirectToRoute('board_player_delete', ['adminUuid' => $adminUuid, 'playerId' => $playerId]);
     }
 
     /**
-     * @Route("/{adminUuid}/round/add", name="scoreboard_round_add")
+     * @Route("/scoreboard/{adminUuid}/round/add", name="scoreboard_round_add")
      */
-    public function addRound(string $adminUuid, Request $request)
+    public function addRound(string $adminUuid)
     {
-        // Retrieve the scoreboard
-        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
-
-        if (!$scoreboard) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        $round = new Round();
-
-        $form = $this->createFormBuilder($round)
-            ->add('name', TextType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Add Round'])
-            ->getForm();
-
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $round = $form->getData();
-            $round->setBoard($scoreboard);
-
-            $entityManager = $this->doctrine->getManager();
-            $entityManager->persist($round);
-            $entityManager->flush();
-
-            if ($round->getId()) {
-                $scores = $request->request->all('player');
-                foreach ($scoreboard->getPlayers() as $player) {
-                    $score = new Score();
-                    $score->setBoard($scoreboard);
-                    $score->setPlayer($player);
-                    $score->setRound($round);
-                    $score->setScore($scores[$player->getId()]);
-
-                    $entityManager->persist($score);
-                }
-
-                $entityManager->flush();
-
-                $this->addFlash('success', 'Round Added!');
-                return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
-            }
-
-        }
-
-        return $this->render('board/admin/round/create-edit.html.twig', [
-            'board' => $scoreboard,
-            'round' => $round,
-            'form' => $form->createView(),
-        ]);
+        return $this->redirectToRoute('board_round_add', ['adminUuid' => $adminUuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/round/{roundId}", name="scoreboard_round_edit")
+     * @Route("/scoreboard/{adminUuid}/round/{roundId}", name="scoreboard_round_edit")
      */
-    public function editRound(string $adminUuid, int $roundId, Request $request)
+    public function editRound(string $adminUuid, int $roundId)
     {
-        // Retrieve the scoreboard
-        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
-
-        if (!$scoreboard) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        $round = array_values(array_filter($scoreboard->getRounds()->toArray(), function ($r) use ($roundId) {return $r->getId() == $roundId;}));
-        $round = is_array($round) && !empty($round) ? $round[0] : null;
-
-        $form = $this->createFormBuilder($round)
-            ->add('name', TextType::class)
-            ->add('submit', SubmitType::class, ['label' => 'Update Round'])
-            ->getForm();
-
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $round = $form->getData();
-            $round->setBoard($scoreboard);
-
-            $entityManager = $this->doctrine->getManager();
-            $entityManager->persist($round);
-
-            // Delete previous scores
-            foreach ($round->getScores() as $sc) {
-                $entityManager->remove($sc);
-            }
-
-            $scores = $request->request->all('player');
-            foreach ($scoreboard->getPlayers() as $player) {
-                $score = new Score();
-                $score->setBoard($scoreboard);
-                $score->setPlayer($player);
-                $score->setRound($round);
-                $score->setScore($scores[$player->getId()]);
-
-                $entityManager->persist($score);
-            }
-
-            $entityManager->flush();
-
-            $this->addFlash('success', 'Round updated!');
-            return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
-        }
-
-        return $this->render('board/admin/round/create-edit.html.twig', [
-            'board' => $scoreboard,
-            'round' => $round,
-            'form' => $form->createView(),
-        ]);
+        return $this->redirectToRoute('board_round_edit', ['adminUuid' => $adminUuid, 'roundId' => $roundId]);
     }
 
     /**
-     * @Route("/{adminUuid}/rounds", name="scoreboard_rounds")
+     * @Route("/scoreboard/{adminUuid}/rounds", name="scoreboard_rounds")
      */
-    public function editRounds(string $adminUuid, Request $request)
+    public function editRounds(string $adminUuid)
     {
-        // Retrieve the scoreboard
-        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
-
-        if (!$scoreboard) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        return $this->render('board/admin/round/index.html.twig', [
-            'board' => $scoreboard,
-        ]);
+        return $this->redirectToRoute('board_rounds', ['adminUuid' => $adminUuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/round/{roundId}/delete", name="scoreboard_round_delete")
+     * @Route("/scoreboard/{adminUuid}/round/{roundId}/delete", name="scoreboard_round_delete")
      */
-    public function deleteRound(string $adminUuid, int $roundId, Request $request)
+    public function deleteRound(string $adminUuid, int $roundId)
     {
-        // Retrieve the scoreboard
-        $scoreboard = $this->repository->findOneBy(['uuidAdmin' => $adminUuid, 'type' => 'scoreboard']);
-
-        if (!$scoreboard) {
-            throw $this->createNotFoundException('Scoreboard Not Found');
-        }
-
-        $round = array_values(array_filter($scoreboard->getRounds()->toArray(), function ($r) use ($roundId) {return $r->getId() == $roundId;}));
-        $round = is_array($round) && !empty($round) ? $round[0] : null;
-
-        if ( is_null($round) ) {
-            $this->addFlash('danger', 'Uknown Round!');
-            return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
-        }
-
-        $entityManager = $this->doctrine->getManager();
-        $entityManager->remove($round);
-        $entityManager->flush();
-
-        $this->addFlash('success', 'Round deleted successfully!');
-        return $this->redirectToRoute('scoreboard_rounds', ['adminUuid' => $adminUuid]);
+        return $this->redirectToRoute('board_round_delete', ['adminUuid' => $adminUuid, 'roundId' => $roundId]);
     }
 
     /**
-     * @Route("/{adminUuid}/import", name="scoreboard_import")
+     * @Route("/scoreboard/{adminUuid}/import", name="scoreboard_import")
      */
-    public function import(string $adminUuid, Request $request)
+    public function import(string $adminUuid)
     {
-        return parent::import($adminUuid, $request);
+        return $this->redirectToRoute('board_import', ['adminUuid' => $adminUuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/import/parser", name="scoreboard_import_parser", methods={"POST","HEAD"})
+     * @Route("/scoreboard/{adminUuid}/import/parser", name="scoreboard_import_parser", methods={"POST","HEAD"})
      */
     public function csvDataParser(string $adminUuid, Request $request)
     {
@@ -397,14 +158,14 @@ class ScoreboardController extends BoardController
         $entityManager->flush();
 
         $this->addFlash('success', 'Data imported successfully');
-        return $this->redirectToRoute('scoreboard_show', ['uuid' => $adminUuid]);
+        return $this->redirectToRoute('leaderboard_show', ['uuid' => $adminUuid]);
     }
 
     /**
-     * @Route("/{adminUuid}/upgrade", name="scoreboard_upgrade")
+     * @Route("/scoreboard/{adminUuid}/upgrade", name="scoreboard_upgrade")
      */
-    public function upgrade(string $adminUuid, Request $request)
+    public function upgrade(string $adminUuid)
     {
-        return parent::upgradeBoard($adminUuid, $request);
+        return $this->redirectToRoute('board_upgrade', ['adminUuid' => $adminUuid]);
     }
 }

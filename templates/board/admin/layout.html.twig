@@ -27,16 +27,16 @@
     <ul class="nav nav-pills nav-fill mt-3">
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_show' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_show', {uuid: board.getUuidAdmin()}) }}"
+                class="nav-link link-main {{ app.request.get('_route') == 'board_show' ? 'active' : '' }}" 
+                href="{{ path('board_show', {uuid: board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-house-fill"></i> Main
             </a>
         </li>
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_edit_players' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_edit_players', {'adminUuid': board.getUuidAdmin()}) }}"
+                class="nav-link link-players {{ app.request.get('_route') == 'board_edit_players' ? 'active' : '' }}" 
+                href="{{ path('board_edit_players', {'adminUuid': board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-person-fill"></i> Players
             </a>
@@ -44,8 +44,8 @@
         {% if board.getType() == 'leaderboard' %}
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_scores' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_scores', {'adminUuid': board.getUuidAdmin()}) }}"
+                class="nav-link link-scores {{ app.request.get('_route') == 'board_scores' ? 'active' : '' }}" 
+                href="{{ path('board_scores', {'adminUuid': board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-clipboard2-plus-fill"></i> Scores
             </a>
@@ -54,8 +54,8 @@
         {% if board.getType() == 'scoreboard' %}
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_rounds' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_rounds', {'adminUuid': board.getUuidAdmin()}) }}"
+                class="nav-link link-rounds {{ app.request.get('_route') == 'board_rounds' ? 'active' : '' }}" 
+                href="{{ path('board_rounds', {'adminUuid': board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-back"></i> Rounds
             </a>
@@ -64,8 +64,8 @@
         {% if board.isPremium() %}
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_import' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_import', {'adminUuid': board.getUuidAdmin()}) }}"
+                class="nav-link link-import {{ app.request.get('_route') == 'board_import' ? 'active' : '' }}" 
+                href="{{ path('board_import', {'adminUuid': board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-arrow-up-circle-fill"></i> Import
             </a>
@@ -74,15 +74,15 @@
         {% if not board.isPremium() %}
         <li class="nav-item">
             <a 
-                class="nav-link {{ app.request.get('_route') == board.getType() ~ '_upgrade' ? 'active' : '' }}" 
-                href="{{ path(board.getType() ~ '_upgrade', {'adminUuid': board.getUuidAdmin()}) }}"
+                class="nav-link link-upgrade {{ app.request.get('_route') == 'board_upgrade' ? 'active' : '' }}" 
+                href="{{ path('board_upgrade', {'adminUuid': board.getUuidAdmin()}) }}"
             >
                 <i class="bi bi-award-fill"></i> Upgrade
             </a>
         </li>
         {% endif %}
         <li class="nav-item">
-            <a class="nav-link btn btn-sm btn-success" href="#" data-toggle="modal" data-target="#modal-share" style="color: white;">
+            <a class="nav-link btn btn-sm btn-success link-share" href="#" data-toggle="modal" data-target="#modal-share" style="color: white;">
                 <i class="bi bi-share-fill"></i> Share
             </a>
         </li>
@@ -108,11 +108,11 @@
 					<strong>Public link</strong>. People with this link can view your board but can't change
 						        it.
 					<div class="input-group">
-						<input type="text" class="form-control" id="public-link" value="{{ url(board.getType() ~ '_show', {'uuid': board.uuidPublic}) }}" readonly="">
+						<input type="text" class="form-control" id="public-link" value="{{ url('board_show', {'uuid': board.uuidPublic}) }}" readonly="">
 						<button id="btn-copy-public" class="clip-button btn btn-info" data-clipboard-target="#public-link" type="button" data-bs-original-title="" title="">
 							Copy
 						</button>
-						<a id="btn-view-public" class="btn btn-info" href="{{ url(board.getType() ~ '_show', {'uuid': board.uuidPublic}) }}" target="_blank" role="button">
+						<a id="btn-view-public" class="btn btn-info" href="{{ url('board_show', {'uuid': board.uuidPublic}) }}" target="_blank" role="button">
 							View
 						</a>
 					</div><hr>
@@ -122,7 +122,7 @@
 					(this is the page you're currently
 					        on). People with this link can edit the board.</p>
 				<div class="input-group">
-					<input type="text" class="form-control" id="edit-link" value="{{ url(board.getType() ~ '_show', {'uuid': board.uuidAdmin}) }}" readonly="">
+					<input type="text" class="form-control" id="edit-link" value="{{ url('board_show', {'uuid': board.uuidAdmin}) }}" readonly="">
 					<button id="btn-copy-admin" class="clip-button btn btn-info" data-clipboard-target="#edit-link" board.gettype()="button" data-bs-original-title="" title="">
 						Copy
 					</button>

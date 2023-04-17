@@ -191,9 +191,20 @@ $('#btn-import-csv-add-round').on('click', function (e) {
     $(this).data('round-count', currCount + 1);
 });
 
-$('#btn-premium-checkout').on('click', function (e) {
-    console.log('qsdqs');
-    Paddle.Checkout.open({ product: 43647 });
+$('#btn-board-choose-type--classic').on('click', function (e) {
+    $('#btn-board-choose-type--with-rounds').removeClass('btn-primary');
+    $('#btn-board-choose-type--with-rounds').addClass('btn-outline-primary');
+    $(this).addClass('btn-primary');
+    $(this).removeClass('btn-outline-primary');
+    $('input[type="radio"]').not(':checked').prop("checked", true);
+});
+
+$('#btn-board-choose-type--with-rounds').on('click', function (e) {
+    $('#btn-board-choose-type--classic').removeClass('btn-primary');
+    $('#btn-board-choose-type--classic').addClass('btn-outline-primary');
+    $(this).addClass('btn-primary');
+    $(this).removeClass('btn-outline-primary');
+    $('input[type="radio"]').not(':checked').prop("checked", true);
 });
 
 function cleanValidationClass(elem) {
