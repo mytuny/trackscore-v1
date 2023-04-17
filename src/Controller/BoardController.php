@@ -52,6 +52,7 @@ class BoardController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $board = $form->getData();
+            $board->setTheme('default');
             // Check if there is a user's session to set him as creator
             if ($security->getUser() instanceof UserInterface) {
                 $board->setUser($security->getUser());
