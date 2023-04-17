@@ -57,6 +57,9 @@ class BoardController extends AbstractController
             if ($security->getUser() instanceof UserInterface) {
                 $board->setUser($security->getUser());
             }
+            if ($board->getType() === Board::TYPE_SCOREBOARD) {
+                $board->setLayout('table');
+            }
             // Save the new leaderboard
             $entityManager = $this->doctrine->getManager();
             $entityManager->persist($board);
