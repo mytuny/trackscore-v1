@@ -6,21 +6,17 @@ use App\Entity\AdminSettings;
 use App\Entity\Board;
 use App\Entity\Contact;
 use App\Entity\Feedback;
+use App\Entity\Live;
 use App\Entity\LostBoard;
 use App\Entity\Order;
 use App\Entity\Page;
-use App\Entity\Player;
 use App\Entity\User;
-use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\EntityManagerInterface;
-use SplFileInfo;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\HttpFoundation\File\File;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -50,6 +46,9 @@ class AdminController extends AbstractController
         $contactRepo = $em->getRepository(Contact::class);
         $contactCount = $contactRepo->count([]);
 
+        $liveRepo = $em->getRepository(Live::class);
+        $liveCount = $liveRepo->count([]);
+
         return $this->render('admin/index.html.twig', [
             'usersCount' => $usersCount,
             'boardsCount' => $boardsCount,
@@ -57,6 +56,7 @@ class AdminController extends AbstractController
             'lostBoardsCount' => $lostBoardsCount,
             'ordersCount' => $ordersCount,
             'contactCount' => $contactCount,
+            'liveCount' => $liveCount,
         ]);
     }
 
@@ -80,12 +80,29 @@ class AdminController extends AbstractController
     {
         $limit = 100;
         $boardRepo = $em->getRepository(Board::class);
-        // $boards = $boardRepo->findBy([], ['createdAt' => 'desc'], $limit, ($limit * ($page-1)));
         $boards = $boardRepo->getAllBoardsPaginator($page, $limit);
 
         $pagesCount = ceil($boards->count() / $limit);
 
         return $this->render('admin/boards.html.twig', [
+            'boards' => $boards,
+            'pagesCount' => $pagesCount,
+            'currentPage' => $page,
+        ]);
+    }
+
+    /**
+     * @Route("/admin/scoreboards/{page}", name="admin_scoreboards", requirements={"page"="\d+"})
+     */
+    public function scoreboards($page = 1, EntityManagerInterface $em): Response
+    {
+        $limit = 100;
+        $boardRepo = $em->getRepository(Live::class);
+        $boards = $boardRepo->getAllBoardsPaginator($page, $limit);
+
+        $pagesCount = ceil($boards->count() / $limit);
+
+        return $this->render('admin/scoreboards.html.twig', [
             'boards' => $boards,
             'pagesCount' => $pagesCount,
             'currentPage' => $page,
