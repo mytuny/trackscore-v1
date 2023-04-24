@@ -91,22 +91,25 @@ $(document).ready(function() {
     if ($('#myboards').length) {
         $.blockUI();
     
-        var myBoards = localStorage.getItem('leaderboards');
+        var myBoards = localStorage.getItem('boards');
         myBoards = (myBoards !== null) ? myBoards.split(',') : [];
+
+        var scoreboards = localStorage.getItem('scoreboards');
+        scoreboards = (scoreboards !== null) ? scoreboards.split(',') : [];
         
         $.ajax({
-            url: '/ajax/myboards',
+            url: '/api/myboards',
             type: 'POST',
             contentType: 'application/json',
             dataType: 'json',
-            data: JSON.stringify({boards: myBoards}),
+            data: JSON.stringify({boards: myBoards, scoreboards: scoreboards}),
         })
         .done(function(response) {
             if (Array.isArray(response) && response.length > 0) {
                 $('#myboards').html('');
                 $.each(response, function(i, board) {
                     if (board.uuidAdmin && board.title && board.createdAt) {
-                        $('#myboards').append('<tr><td><a href="/leaderboard/'+board.uuidAdmin+'">'+board.title+'</a></td><td>'+formatDate(board.createdAt)+'</td></tr>');
+                        $('#myboards').append('<tr><td><a href="'+board.path+'">'+board.title+'</a></td><td>'+board.type+'</td><td>'+formatDate(board.createdAt)+'</td></tr>');
                     }
                 });
             } else {

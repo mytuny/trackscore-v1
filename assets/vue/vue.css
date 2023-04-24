@@ -1,0 +1,185 @@
+@font-face {
+    font-family: "digital-7";
+    src: url('./fonts/digital-7.ttf')  format('truetype');
+}
+#vue-app {
+    height: 90vh;
+    background: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.vue-container {
+    max-width: 800px !important;
+}
+.vue-row {
+    display: flex;
+    flex-direction: row;
+}
+.vue-col-6 {
+    width: 50%;
+    text-align: center;
+}
+.vue-col {
+    width: 100%;
+}
+.vue-score .vue-score__name {
+    font-weight: bolder;
+    cursor: pointer;
+}
+.vue-score .vue-score__panel {
+    position: relative;
+    background: black;
+    color: red;
+    font-family: 'digital-7';
+    font-size: 12rem;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border-radius: 1rem;
+    cursor: pointer;
+    height: 12rem;
+    line-height: 1;
+}
+.vue-middle-score-panel {
+    width: 12rem;
+}
+.vue-timer {
+    position: relative;
+    background: black;
+    color: red;
+    font-family: 'digital-7';
+    font-size: 12rem;
+    text-align: center;
+    margin-top: 3rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    height: 12rem;
+    line-height: 1;
+}
+.vue-timer__control {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    max-width: 20%;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+}
+.vue-timer__control--right {
+    right: 0;
+}
+.vue-timer__control--left {
+    left: 0;
+}
+.vue-btn {
+    cursor: pointer;
+    margin: 4px;
+    font-size: .8rem;
+    border: none;
+    font-family: 'Nunito Sans';
+    padding: 4px;
+}
+.vue-score__control {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    max-width: 20%;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+}
+.vue-score__control--right {
+    right: 0;
+}
+.vue-score__control--left {
+    left: 0;
+}
+.vue input {
+    font-size: 2rem;
+}
+.vue-input-group{
+    display: table;
+    border-collapse: collapse;
+    width:100%;
+}
+.vue-input-group > div{
+    display: table-cell;
+    border: 1px solid #ddd;
+    vertical-align: middle;  /* needed for Safari */
+}
+.vue-input-group-icon{
+    background:#eee;
+    color: #777;
+    padding: 0 12px
+}
+.vue-input-group input{
+    border: 1px solid #ddd;
+    display: block;
+    width: 100%;
+    padding: 8px;
+}
+.vue input:focus {
+    border: 1px solid #ddd;
+    outline: none;
+}
+.vue-btn-fullscreen {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+.vue-control-panel {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    max-width: 4rem;
+}
+.vue-control-panel > button {
+    margin-top: 8px;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+}
+.vue-container,
+.vue-container-fluid,
+.vue-container-xxl,
+.vue-container-xl,
+.vue-container-lg,
+.vue-container-md,
+.vue-container-sm {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) {
+    .vue-container-sm, .vue-container {
+        max-width: 540px;
+    }
+}
+@media (min-width: 768px) {
+    .vue-container-md, .vue-container-sm, .vue-container {
+        max-width: 720px;
+    }
+}
+@media (min-width: 992px) {
+    .vue-container-lg, .vue-container-md, .vue-container-sm, .vue-container {
+        max-width: 960px;
+    }
+}
+@media (min-width: 1200px) {
+    .vue-container-xl, .vue-container-lg, .vue-container-md, .vue-container-sm, .vue-container {
+        max-width: 1140px;
+    }
+}
+@media (min-width: 1400px) {
+    .vue-container-xxl, .vue-container-xl, .vue-container-lg, .vue-container-md, .vue-container-sm, .vue-container {
+        max-width: 1320px;
+    }
+}

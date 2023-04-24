@@ -92,38 +92,12 @@ class HomeController extends AbstractController
     public function myBoards(Security $security): Response
     {
         $userBoards = [];
+        $lives = [];
         if ($security->getUser() instanceof UserInterface) {
             $userBoards = $security->getUser()->getBoards();
+            $lives = $security->getUser()->getLives();
         }
-        return $this->render('home/myboards.html.twig', ['boards' => $userBoards]);
-    }
-
-    /**
-     * @Route("/ajax/myboards", name="ajax-myboards", methods={"POST"})
-     */
-    public function ajaxMBoards(Request $request, Security $security): Response
-    {
-        $data = !empty($request->getContent()) ? json_decode($request->getContent(), true) : [];
-
-        $json = [];
-
-        if (isset($data['boards']) && !($security->getUser() instanceof UserInterface)) {
-            $repository = $this->doctrine->getRepository(Board::class);
-
-            $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);
-
-            foreach ($boards as $board) {
-                $json[] = (object) [
-                    'uuidAdmin' => $board->getUuidAdmin(),
-                    'uuidPublic' => $board->getUuidPublic(),
-                    'title' => $board->getTitle(),
-                    'createdAt' => $board->getCreatedAt(),
-                    'updatedAt' => $board->getUpdatedAt(),
-                ];
-            }
-        }
-
-        return $this->json($json);
+        return $this->render('home/myboards.html.twig', ['boards' => $userBoards, 'lives' => $lives]);
     }
 
     /**

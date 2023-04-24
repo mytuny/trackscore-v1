@@ -28,6 +28,12 @@
 
         {{ include('/_parts/header.html.twig') }}
 
+        {% if app.user %}
+            <input id="is-authenticated" type="hidden" value="true">
+        {% else %}
+            <input id="is-authenticated" type="hidden" value="false">
+        {% endif %}
+
         {% block body %}{% endblock %}
 
         {{ include('_parts/footer.html.twig') }}

@@ -11,6 +11,13 @@
             event:  '{{ event }}',
             board: '{{ board.getId() }}'
         });
+
+        {% if not app.user %}
+        let boardUuid = '{{ board.getUuidAdmin() }}';
+        let localBoards = localStorage.getItem('boards') ?? '';
+        localBoards = localBoards.length > 0 ? localBoards + ',' + boardUuid : boardUuid;
+        localStorage.setItem('boards', localBoards);
+        {% endif %}
     </script>
 {% endfor %}
 

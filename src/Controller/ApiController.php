@@ -3,14 +3,16 @@
 namespace App\Controller;
 
 use App\Entity\Board;
+use App\Entity\Live;
 use App\Entity\Player;
 use App\Entity\Score;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @Route("/api")
@@ -68,5 +70,105 @@ class ApiController extends AbstractController
         ];
 
         return new JsonResponse($data);
+    }
+
+    /**
+     * @Route("/myboards", name="api_myboards", methods={"POST"})
+     */
+    public function ajaxMBoards(Request $request, Security $security): JsonResponse
+    {
+        $data = !empty($request->getContent()) ? json_decode($request->getContent(), true) : [];
+
+        $mapBoardTypes = [
+            Board::TYPE_LEADERBOARD => 'Leaderboard (Classic)',
+            Board::TYPE_SCOREBOARD => 'Leaderboard (With Rounds)',
+            'score-board' => 'Score Board (Standard)'
+        ];
+
+        $json = [];
+
+        if (isset($data['boards']) && !($security->getUser() instanceof UserInterface)) {
+            $repository = $this->doctrine->getRepository(Board::class);
+
+            $boards = $repository->findBy(['uuidAdmin' => $data['boards']], ['createdAt' => 'DESC']);
+
+            foreach ($boards as $board) {
+                $json[] = (object) [
+                    'type' => $mapBoardTypes[$board->getType()],
+                    'path' => '/board/' . $board->getUuidAdmin(),
+                    'uuidAdmin' => $board->getUuidAdmin(),
+                    'uuidPublic' => $board->getUuidPublic(),
+                    'title' => $board->getTitle(),
+                    'createdAt' => $board->getCreatedAt()
+                ];
+            }
+        }
+
+        if (isset($data['scoreboards']) && !($security->getUser() instanceof UserInterface)) {
+            $repository = $this->doctrine->getRepository(Live::class);
+
+            $boards = $repository->findBy(['document' => $data['scoreboards']], ['created_at' => 'DESC']);
+
+            foreach ($boards as $board) {
+                $json[] = (object) [
+                    'type' => $mapBoardTypes['score-board'],
+                    'path' => '/score-board/' . $board->getDocument(),
+                    'uuidAdmin' => $board->getDocument(),
+                    'uuidPublic' => $board->getLive(),
+                    'title' => 'Score Board',
+                    'createdAt' => $board->getCreatedAt()
+                ];
+            }
+        }
+
+        return $this->json($json);
+    }
+
+    /**
+     * Save Score Board
+     *
+     * @Route("/score-board", name="api_score-board_create", methods={"POST","HEAD"})
+     */
+    public function saveScoreBoard(Request $request, Security $security): JsonResponse
+    {
+        $documentId = $request->request->get('docId');
+        $collection = 'boards';
+
+        $liveRepo = $this->doctrine->getRepository(Live::class);
+        $exists = $liveRepo->findOneBy([
+            'collection' => $collection,
+            'document' => $documentId
+        ]);
+
+        if (!is_null($exists)) {
+            return $this->json('Board exists', 400);
+        }
+
+        $board = new Live();
+        $board->setCollection($collection);
+        $board->setDocument($documentId);
+
+        if ($security->getUser() instanceof UserInterface) {
+            $board->setUser($security->getUser());
+        }
+
+        try {
+
+            $entityManager = $this->doctrine->getManager();
+            $entityManager->persist($board);
+            $entityManager->flush();
+
+            $data = [
+                'id' => $board->getId(),
+                'collection' => $board->getCollection(),
+                'document' => $board->getDocument(),
+                'createdAt' => $board->getCreatedAt()
+            ];
+
+            return $this->json($data, 201);
+
+        } catch (\Exception $e) {
+            return $this->json($e->getMessage(), 500);
+        }
     }
 }

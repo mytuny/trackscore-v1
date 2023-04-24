@@ -310,7 +310,7 @@ class Board
 
     public function getTheme(): ?string
     {
-        return $this->theme;
+        return $this->theme ?? 'default';
     }
 
     public function setTheme(string $theme): self

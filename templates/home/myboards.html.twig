@@ -4,12 +4,6 @@
 
 {% block body %}
 
-{% if app.user %}
-    <input id="is-authenticated" type="hidden" value="true">
-{% else %}
-    <input id="is-authenticated" type="hidden" value="false">
-{% endif %}
-
     {% for message in app.flashes('success') %}
         <div class="container">
             <div class="alert alert-success text-center mb-3 alert-dismissible fade show">
@@ -57,10 +51,14 @@
             You have no boards.
     </div>
 
+    {% if boards is not empty %}
+        <h5>My Leaderboards</h5>
+    {% endif %}
     <table class="table table-light table-striped table-hover table-bordered">
         <thead>
             <tr>
             <th scope="col">Title</th>
+            <th scope="col">Type</th>
             <th scope="col">Created @</th>
             </tr>
         </thead>
@@ -68,22 +66,54 @@
             {% for board in boards %}
             <tr>
                 <td>
-                    <a href="{{ absolute_url(path('board_show', {uuid: board.uuidAdmin})) }}">
+                    <a href="{{ absolute_url(path('board_show', {uuid: board.getUuidAdmin()})) }}">
                         <h5>
-                        {{ board.title }} 
+                        {{ board.getTitle() }} 
                         {% if board.isPremium() %}
                             <span class="badge badge-warning">Premium</span>
                         {% endif %}
                         </h5>
                     </a>
                 </td>
+                <td>{{ board.getType() == 'leaderboard' ? 'Leaderboard (Classic)' : 'Leaderboard (With Rounds)' }}</td>
                 <td>
-                    {{ board.createdAt | date("m-d-Y") }}
+                    {{ board.getCreatedAt() | date("m-d-Y") }}
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    {% if lives is not empty %}
+        <hr>
+        <h5>My Score Boards</h5>
+        <table class="table table-light table-striped table-hover table-bordered">
+        <thead>
+            <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Type</th>
+            <th scope="col">Created @</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for scoreboard in lives %}
+            <tr>
+                <td>
+                    <a href="{{ absolute_url(path('score-board_show', {docId: scoreboard.getDocument()})) }}">
+                        <h5>
+                        Score Board
+                        </h5>
+                    </a>
+                </td>
+                <td>Standard</td>
+                <td>
+                    {{ scoreboard.getCreatedAt() | date("m-d-Y") }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
 </main>
 
 {% endblock %}

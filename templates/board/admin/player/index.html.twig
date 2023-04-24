@@ -4,16 +4,6 @@
 
 {% block main %}
 
-	{% for event in app.flashes('events') %}
-		<script>
-			window.dataLayer = window.dataLayer || [];
-			window.dataLayer.push({
-				event:  '{{ event }}',
-				board: '{{ board.getId() }}'
-			});
-		</script>
-	{% endfor %}
-
 		<div class="row mt-2">
 			<div class="col-12">
 				<div class="card-deck mb-3 text-center">

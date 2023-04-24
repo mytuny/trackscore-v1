@@ -60,10 +60,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     private $supportTickets;
 
+    /**
+     * @ORM\OneToMany(targetEntity=Live::class, mappedBy="user")
+     */
+    private $lives;
+
     public function __construct()
     {
         $this->boards = new ArrayCollection();
         $this->supportTickets = new ArrayCollection();
+        $this->lives = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -250,6 +256,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($supportTicket->getUser() === $this) {
                 $supportTicket->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Live>
+     */
+    public function getLives(): Collection
+    {
+        return $this->lives;
+    }
+
+    public function addLife(Live $life): self
+    {
+        if (!$this->lives->contains($life)) {
+            $this->lives[] = $life;
+            $life->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLife(Live $life): self
+    {
+        if ($this->lives->removeElement($life)) {
+            // set the owning side to null (unless already changed)
+            if ($life->getUser() === $this) {
+                $life->setUser(null);
             }
         }
 
