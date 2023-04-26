@@ -4,6 +4,15 @@
 
 {% block body %}
 
+	{% if not board.isPremium() %}
+		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6436960246742071" crossorigin="anonymous"></script>
+		<!-- [TrackScoreOnline] Board Public Top -->
+		<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6436960246742071" data-ad-slot="9454260484" data-ad-format="auto" data-full-width-responsive="true"></ins>
+		<script>
+			(adsbygoogle = window.adsbygoogle || []).push({});
+		</script>
+    {% endif %}
+
 	{{ include('/_parts/alerts.html.twig') }}
 
 	{{ include('/board/public/' ~ board.getType() ~ '/public-content.html.twig') }}
