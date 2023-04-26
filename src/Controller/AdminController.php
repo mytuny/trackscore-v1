@@ -225,7 +225,8 @@ class AdminController extends AbstractController
             ->getForm();
 
         $formBoardSettings = $this->createFormBuilder($default)
-            ->add('board_premium_price', TextType::class)
+            ->add('board_premium_price', TextType::class, ['required' => true])
+            ->add('board_quick_question', TextareaType::class, ['required' => false])
             ->add('submit', SubmitType::class, ['label' => 'Save'])
             ->getForm();
 
@@ -241,7 +242,11 @@ class AdminController extends AbstractController
         }
 
         if ($formBoardSettings->isSubmitted() && $formBoardSettings->isValid()) {
-            $data = array_filter($formBoardSettings->getData());
+            $data = $formBoardSettings->getData();
+            $data = [
+                'board_premium_price' => $data['board_premium_price'],
+                'board_quick_question' => $data['board_quick_question']
+            ];
 
             $this->_saveSettings($data, $settingsRepo, $em);
 

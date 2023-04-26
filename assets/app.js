@@ -152,6 +152,12 @@ $(document).ready(function() {
         }
     });
 
+    if ( $('#quick-question').length && 
+        (localStorage.getItem('question') === null || localStorage.getItem('question') != $('#quick-question').text()) 
+        ) {
+        $('#quick-question').show();$('#quick-question').text().length;
+    }
+
 });
 
 tinymce.init({
@@ -210,10 +216,28 @@ $('#btn-board-choose-type--with-rounds').on('click', function (e) {
     $('input[type="radio"]').not(':checked').prop("checked", true);
 });
 
+$('#quick-question').on('click', function (e) {
+    $('#quick-question-modal').modal('show');
+});
+
+$('#btn-submit-quick-question').on('click', function () {
+    const question = $('#quick-question').text();
+    const answer = $('#quick-answer').val(); 
+
+    $('#quick-question').html('Thank you! 🤩');
+    localStorage.setItem('question', question);
+
+    $.post('/api/quick-answer', {question: question, answer: answer});
+});
+
+
+
+/** Helper Functions
+ */
+
 function cleanValidationClass(elem) {
     elem.removeClass('is-valid'); elem.removeClass('is-invalid');
 }
-
 
 function formatDate(date) {
     var d = new Date(Date.parse(date));

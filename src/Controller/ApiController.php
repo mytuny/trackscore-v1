@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Board;
 use App\Entity\Live;
 use App\Entity\Player;
+use App\Entity\QuickQuestion;
 use App\Entity\Score;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -167,6 +168,36 @@ class ApiController extends AbstractController
 
             return $this->json($data, 201);
 
+        } catch (\Exception $e) {
+            return $this->json($e->getMessage(), 500);
+        }
+    }
+
+    /**
+     * Submit Quick Answer
+     *
+     * @Route("/quick-answer", name="api_quick_answer", methods={"POST","HEAD"})
+     */
+    public function submitQuickAnswer(Request $request): JsonResponse
+    {
+        if (!$request->isXmlHttpRequest()) {
+            throw $this->createNotFoundException();
+        }
+
+        try {
+            $question = $request->request->get('question');
+            $answer = $request->request->get('answer');
+
+            $quick = new QuickQuestion();
+            $quick->setQuestion($question);
+            $quick->setAnswer($answer);
+
+            $entityManager = $this->doctrine->getManager();
+            $entityManager->persist($quick);
+            $entityManager->flush();
+
+            return $this->json('OK');
+            
         } catch (\Exception $e) {
             return $this->json($e->getMessage(), 500);
         }
