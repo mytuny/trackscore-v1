@@ -10,6 +10,7 @@ use App\Entity\Live;
 use App\Entity\LostBoard;
 use App\Entity\Order;
 use App\Entity\Page;
+use App\Entity\QuickQuestion;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -49,6 +50,9 @@ class AdminController extends AbstractController
         $liveRepo = $em->getRepository(Live::class);
         $liveCount = $liveRepo->count([]);
 
+        $pollsRepo = $em->getRepository(QuickQuestion::class);
+        $pollsCount = $pollsRepo->count([]);
+
         return $this->render('admin/index.html.twig', [
             'usersCount' => $usersCount,
             'boardsCount' => $boardsCount,
@@ -57,6 +61,7 @@ class AdminController extends AbstractController
             'ordersCount' => $ordersCount,
             'contactCount' => $contactCount,
             'liveCount' => $liveCount,
+            'pollsCount' => $pollsCount,
         ]);
     }
 
@@ -119,6 +124,19 @@ class AdminController extends AbstractController
 
         return $this->render('admin/feedbacks.html.twig', [
             'feedbacks' => $feedbacks,
+        ]);
+    }
+
+    /**
+     * @Route("/admin/polls", name="admin_polls")
+     */
+    public function polls(EntityManagerInterface $em): Response
+    {
+        $pollsRepo = $em->getRepository(QuickQuestion::class);
+        $polls = $pollsRepo->findAll();
+
+        return $this->render('admin/polls.html.twig', [
+            'polls' => $polls,
         ]);
     }
 

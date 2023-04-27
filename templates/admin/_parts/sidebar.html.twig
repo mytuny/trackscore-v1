@@ -59,10 +59,25 @@
 		<!-- End Orders Nav -->
 
 		<li class="nav-item">
-			<a class="nav-link {{ app.request.get('_route') == 'admin_feedbacks' ? '' : 'collapsed' }}" href="{{ path('admin_feedbacks') }}">
+			<a class="nav-link {{ app.request.get('_route') == 'admin_feedbacks' ? '' : 'collapsed' }}" href="{{ path('admin_feedbacks') }}"  data-bs-target="#feedback-nav" data-bs-toggle="collapse" href="#">
 				<i class="bi bi-menu-up"></i>
 				<span>Feedbacks</span>
+				<i class="bi bi-chevron-down ms-auto"></i>
 			</a>
+			<ul id="feedback-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+				<li>
+					<a href="{{ path('admin_feedbacks') }}">
+						<i class="bi bi-circle"></i>
+						<span>General Feedbacks</span>
+					</a>
+				</li>
+				<li>
+					<a href="{{ path('admin_polls') }}">
+						<i class="bi bi-circle"></i>
+						<span>Polls</span>
+					</a>
+				</li>
+			</ul>
 		</li>
 		<!-- End Feedbacks Nav -->
 
