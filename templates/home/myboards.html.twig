@@ -66,7 +66,7 @@
             {% for board in boards %}
             <tr>
                 <td>
-                    <a href="{{ absolute_url(path('board_show', {uuid: board.getUuidAdmin()})) }}">
+                    <a href="{{ path('board_show', {uuid: board.getUuidAdmin()}) }}">
                         <h5>
                         {{ board.getTitle() }} 
                         {% if board.isPremium() %}
@@ -99,7 +99,7 @@
             {% for scoreboard in lives %}
             <tr>
                 <td>
-                    <a href="{{ absolute_url(path('score-board_show', {docId: scoreboard.getDocument()})) }}">
+                    <a href="{{ path('score-board_show', {docId: scoreboard.getDocument()}) }}">
                         <h5>
                         Score Board
                         </h5>
