@@ -189,7 +189,7 @@ class LeaderboardClassicTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1.board-title', $fakeLeaderboardTitle);
-        $this->assertSelectorTextContains('p.board-description', $fakeLeaderboardDesc);
+        $this->assertSelectorTextContains('div.board-description', $fakeLeaderboardDesc);
         $this->assertSelectorTextContains('div.board-row_name', $fakePlayerName);
     }
 

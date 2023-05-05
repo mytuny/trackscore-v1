@@ -186,7 +186,7 @@ class LeaderboardWithRoundsTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1.board-title', $fakeScoreboardTitle);
-        $this->assertSelectorTextContains('p.board-description', $fakeScoreboardDesc);
+        $this->assertSelectorTextContains('div.board-description', $fakeScoreboardDesc);
     }
 
 }

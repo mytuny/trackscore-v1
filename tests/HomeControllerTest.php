@@ -15,7 +15,7 @@ class HomeControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextSame('h1', 'It\'s time to track your competition progress');
-        $this->assertSelectorExists('a', 'Get started');
+        $this->assertSelectorExists('a', 'Create Leaderboard');
         $this->assertSelectorExists('a', 'See Examples');
     }
 
