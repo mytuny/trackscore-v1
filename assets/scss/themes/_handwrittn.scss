@@ -23,6 +23,10 @@
     --border: 1px solid var(--secondary-color);
     --body-font-size: 1.2rem;
 
+    .board-head {
+        display: none;
+    }
+
     .board-row {
         border: var(--border)
     }

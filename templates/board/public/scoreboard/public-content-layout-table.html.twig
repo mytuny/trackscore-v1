@@ -31,7 +31,7 @@
                     </strong>
                 </td>
                 {% for round in board.getRounds() %}
-                    <td class="col-sm">
+                    <td class="board-row_round_score col-sm">
                         {{ round.getScores() | filter(s => s.getPlayer().getId() == player.getId()) | map(m => m.getScore()) | first }}
                         {{ board.getScoreUnit() }}
                     </td>

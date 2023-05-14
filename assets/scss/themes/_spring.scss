@@ -21,4 +21,8 @@
     --body-font-family: 'Montserrat';
     background: url('../../images/bg-flowers.jpg');
     background-size: cover;
+
+    .board-head {
+        display: none;
+    }
 }

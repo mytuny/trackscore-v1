@@ -28,6 +28,10 @@
     font-weight: bold;
     padding-top: 2rem;
 
+    .board-head {
+        display: none;
+    }
+
     .board-header {
         background-color: #1a1a1a;
         border-radius: 40px;

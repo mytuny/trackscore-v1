@@ -5,6 +5,7 @@
 @import "./themes/dots-circle";
 @import "./themes/blue-cat";
 @import "./themes/black-white";
+@import "./themes/goal-score";
 
 @import "./components/landing-page";
 
@@ -96,6 +97,23 @@ body {
 
         .board-row_score {
             text-align: right;
+        }
+
+        .board-row_container {
+            display: flex;
+            flex-direction: row;
+
+            .board-row_position {
+                width: 20%;
+            }
+
+            .board-row_name {
+                width: 70%;
+            }
+
+            .board-row_score {
+                width: 20%;
+            }
         }
     }
 

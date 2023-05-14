@@ -10,6 +10,10 @@
     --body-font-family: 'Roboto';
     --h1-font: 35px 'Roboto', sans-serif;
 
+    .board-head {
+        display: none;
+    }
+
     .board-row, .round-list-item {
         border: 1px solid #eaecf3 !important;
     }

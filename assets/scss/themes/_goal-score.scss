@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&display=swap');
+
+/**
+* Custom Theme: Goal Score
+**/
+.theme.goal-score {
+    background: linear-gradient(180deg, rgba(28,32,23,1) 0%, rgba(69,91,21,1) 46%, rgba(104,142,19,1) 100%);
+
+    .board-title {
+        color: #7d8a40;
+        font-size: 3rem;
+        font-family: 'Bungee', cursive;
+    }
+
+    .board-description {
+        color: white;
+        font-family: 'Bungee', cursive;
+    }
+
+    .board-head {
+        width: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: row;
+
+        .board-head__column {
+            color: white;
+            background-color: #7d8a40;
+            border-radius: 1rem;
+            font-family: 'Bungee', cursive;
+            font-size: larger;
+            padding: 1rem;
+            margin: 8px 4px;
+            text-align: center;
+        }
+    
+        .board-head__column:first-child {
+            margin-left: 0;
+        }
+    
+        .board-head__column:last-child {
+            margin-right: 0;
+        }
+
+        .board-head__column--rank, .board-head__column--score {
+            width: 20%;
+        }
+
+        .board-head__column--name {
+            width: 70%;
+        }
+    }
+
+    .board-table {
+        background: #d3d4d0;
+        border-radius: 1rem;
+        font-family: 'Bungee', cursive;
+        padding: 1rem 0;
+        padding-bottom: 0;
+
+        .board-row {
+            // background: white;
+            // margin: .5rem 1rem;
+            // border-radius: 8px;
+            padding-top: 0;
+
+            .board-row_container {
+                display: flex;
+                flex-direction: row;
+
+                .board-row_position {
+                    width: 20%;
+                }
+
+                .board-row_name {
+                    width: 70%;
+                }
+
+                .board-row_score {
+                    width: 20%;
+                }
+            }
+
+            .board-row_position, .board-row_name {
+                background: white;
+                padding: 1rem 1.5rem;
+            }
+
+            .board-row_position {
+                padding-right: 0 !important;
+                max-width: 4rem;
+            }
+
+            .board-row_position {
+                border-top-left-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+
+            .board-row_name {
+                border-top-right-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+
+            .board-row_score {
+                background: white;
+                border-radius: 8px;
+                margin-left: 8px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .board-row_round_score {
+                text-align: center;
+            }
+        }
+    }
+}

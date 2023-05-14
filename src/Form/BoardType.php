@@ -44,10 +44,11 @@ class BoardType extends AbstractType
                 'Spring' => 'spring',
                 'Handwrittn' => 'handwrittn',
             ];
-    
+            
             $premium = [
                 'Dots Circle' => 'dots-circle',
                 'Blue Cat' => 'blue-cat',
+                'Goal Score' => 'goal-score',
             ];
 
             // New Board

@@ -6,29 +6,35 @@
 
 	<div class="board-container container content">
 
+		<div class="board-head">
+			<div class="board-head__column board-head__column--rank">Rank</div>
+			<div class="board-head__column board-head__column--name">Player</div>
+			<div class="board-head__column board-head__column--score">Total</div>
+		</div>
+
 		<div class="board-table list-group table-striped table-hover">
 			{% for player in players %}
 				<div class="board-row">
-					<div class="row board-row_container" style="width: 100%;">
-						<div class="board-row_position col-sm-2">
+					<div class="board-row_container" style="width: 100%;">
+						<div class="board-row_position">
 							<span class="board-row_position--value">{{ loop.index }}</span>
 							<span class="board-row_position--icon">
 								{% if loop.index == 1 %}🏆
 								{% endif %}
 							</span>
 						</div>
-						<div class="board-row_name col-sm">
+						<div class="board-row_name">
 							{% if player.image is not empty %}
-								<img src="{{ asset(player.image) }}" alt="{{ player.fullName }}" width="25" class="players-list__image" style="margin-right: 8px;">
+								<img src="{{ asset(player.image) }}" width="25" class="players-list__image" style="margin-right: 8px;">
 							{% endif %}
 							{% if player.eliminated %}
 								<s>{{ player.fullName }}</s>
-								<span class="badge badge-secondary" style="margin-left: 1rem;">Eliminated</span>
+								<span class="badge badge-secondary" style="margin-left: 1rem; float: right;">Eliminated</span>
 							{% else %}
 								{{ player.fullName }}
 							{% endif %}
 						</div>
-						<div class="board-row_score col-sm-3">
+						<div class="board-row_score">
 							{% if player.getScore(board) %}
 								{{ player.getScore(board).getScore() | number_format(board.getScoreFormat()) }}
 								{{ board.getScoreUnit() }}
