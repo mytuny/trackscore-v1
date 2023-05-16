@@ -222,12 +222,18 @@ $('#quick-question').on('click', function (e) {
 
 $('#btn-submit-quick-question').on('click', function () {
     const question = $('#quick-question').text();
-    const answer = $('#quick-answer').val(); 
+    const answer = $('#quick-answer').val();
+
+    if (answer == '' || answer.length <= 3) {
+        $('#quick-answer').addClass('is-invalid');
+        return false;
+    }
 
     $('#quick-question').html('Thank you! 🤩');
     localStorage.setItem('question', question);
 
     $.post('/api/quick-answer', {question: question, answer: answer});
+    $('#quick-question-modal').modal('hide');
 });
 
 
