@@ -160,7 +160,7 @@
 					        paste the code below.
 				</p>
 				<div class="input-group mb-3">
-					<input type="text" class="form-control" id="embed-code" value="<iframe id=&quot;iframe-{{ board.uuidPublic }}&quot; src=&quot;{{ url('embed', {'uuid': board.uuidPublic}) }}&quot; style=&quot;width:100%;border:none;&quot;></iframe><script>window.onmessage = (e) => {if (e.data.hasOwnProperty(&quot;frameHeight&quot;)){document.getElementById(&quot;iframe-&quot; + e.data.board_token).style.height = `${e.data.frameHeight}px`;}};</script>" readonly="">
+					<input type="text" class="form-control" id="embed-code" value="<iframe id=&quot;iframe-{{ board.uuidPublic }}&quot; src=&quot;{{ url('board_embed', {'uuid': board.uuidPublic}) }}&quot; style=&quot;width:100%;border:none;&quot;></iframe><script>window.onmessage = (e) => {if (e.data.hasOwnProperty(&quot;frameHeight&quot;)){document.getElementById(&quot;iframe-&quot; + e.data.board_token).style.height = `${e.data.frameHeight}px`;}};</script>" readonly="">
 					<button class="clip-button btn btn-info" data-clipboard-target="#embed-code" title="">
 						Copy
 					</button>

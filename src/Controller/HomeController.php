@@ -101,27 +101,6 @@ class HomeController extends AbstractController
     }
 
     /**
-     * @Route("/embed/{uuid}", name="embed")
-     */
-    public function embed(string $uuid): Response
-    {
-        $repository = $this->doctrine->getRepository(Board::class);
-
-        $board = $repository->findOneBy(['uuidPublic' => $uuid]);
-
-        if (!$board) {
-            throw $this->createNotFoundException('Board Not Found');
-        }
-
-        $players = $board->getPlayers()->toArray();
-
-        return $this->render('home/embed.html.twig', [
-            'board' => $board,
-            'players' => $players,
-        ]);
-    }
-
-    /**
      * @Route("/page/{permalink}", name="page")
      */
     public function page(string $permalink): Response

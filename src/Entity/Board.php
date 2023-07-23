@@ -385,4 +385,75 @@ class Board
 
         return $this;
     }
+
+    public function getSortedPlayers(): array
+    {
+        $board = $this;
+        $players = $board->getPlayers()->toArray();
+
+        if (Board::TYPE_LEADERBOARD === $board->getType()) {
+            usort($players, function ($a, $b) use ($board) {
+                $s1 = $a->getScore($board)->getScore();
+                $s2 = $b->getScore($board)->getScore();
+    
+                if ('down' == $board->getScoreSort()) {
+                    return ($s1 < $s2) ? -1 : 1;
+                }
+    
+                return ($s1 > $s2) ? -1 : 1;
+            });
+        }
+
+        if (Board::TYPE_SCOREBOARD === $board->getType()) {
+            usort($players, function ($a, $b) use ($board) {
+                $s1 = array_sum(array_map(function (Score $item) {
+                    return $item->getScore();
+                }, $a->getTotalScore($board)->toArray()));
+                $s2 = array_sum(array_map(function (Score $item) {
+                    return $item->getScore();
+                }, $b->getTotalScore($board)->toArray()));
+
+                if ('down' == $board->getScoreSort()) {
+                    return ($s1 < $s2) ? -1 : 1;
+                }
+
+                return ($s1 > $s2) ? -1 : 1;
+            });
+        }
+
+        return $players;
+    }
+
+    public function getSortedRounds()
+    {
+        $board = $this;
+        $rounds = $board->getRounds()->toArray();
+        $sortedRounds = [];
+
+        foreach ($rounds as $round) {
+            $sortedPlayers = $board->getSortedPlayers();
+            $roundScores = $round->getScores();
+            usort($sortedPlayers, function ($a, $b) use ($board, $roundScores) {
+                $s1 = $roundScores->filter(function (Score $score) use ($a) {
+                    return $score->getPlayer()->getId() === $a->getId();
+                })->first();
+                $s2 = $roundScores->filter(function (Score $score) use ($b) {
+                    return $score->getPlayer()->getId() === $b->getId();
+                })->first();
+
+                $s1 = is_object($s1) ? $s1->getScore() : 0;
+                $s2 = is_object($s2) ? $s2->getScore() : 0;
+
+                if ('down' == $board->getScoreSort()) {
+                    return ($s1 < $s2) ? -1 : 1;
+                }
+
+                return ($s1 > $s2) ? -1 : 1;
+            });
+
+            $sortedRounds[$round->getId()] = $sortedPlayers;
+        }
+
+        return $sortedRounds;
+    }
 }

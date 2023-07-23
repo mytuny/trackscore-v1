@@ -76,102 +76,17 @@ class BoardController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/board/{uuid}", name="board_show")
-     */
-    public function showBoard(string $uuid, Request $request)
-    {
-        // Check UUID: Admin or Public ?
-        $isAdmin = $this->repository->findOneBy(['uuidAdmin' => $uuid]);
-        $isPublic = $this->repository->findOneBy(['uuidPublic' => $uuid]);
-
-        if (is_null($isAdmin) && is_null($isPublic)) {
-            throw $this->createNotFoundException('Board Not Found');
-        }
-
-        if (is_object($isAdmin)) {
-            // Show Admin Board
-            return $this->admin($isAdmin, $request);
-        }
-
-        if (is_object($isPublic)) {
-            return $this->showPublic($isPublic);
-        }
-    }
-
     private function showPublic($board)
     {
-        if ($board->getType() === Board::TYPE_LEADERBOARD) {
-            $players = $board->getPlayers()->toArray();
+        $players = $board->getSortedPlayers();
+        $rounds = Board::TYPE_SCOREBOARD === $board->getType() ? $board->getSortedRounds() : [];
 
-            usort($players, function ($a, $b) use ($board) {
-                $s1 = $a->getScore($board)->getScore();
-                $s2 = $b->getScore($board)->getScore();
-
-                if ('down' == $board->getScoreSort()) {
-                    return ($s1 < $s2) ? -1 : 1;
-                }
-
-                return ($s1 > $s2) ? -1 : 1;
-            });
-
-            // Show Admin Board
-            return $this->render('board/public/index.html.twig', [
-                'board' => $board,
-                'players' => $players,
-            ]);
-        }
-
-        if ($board->getType() === Board::TYPE_SCOREBOARD) {
-            $players = $board->getPlayers()->toArray();
-
-            usort($players, function ($a, $b) use ($board) {
-                $s1 = array_sum(array_map(function (Score $item) {
-                    return $item->getScore();
-                }, $a->getTotalScore($board)->toArray()));
-                $s2 = array_sum(array_map(function (Score $item) {
-                    return $item->getScore();
-                }, $b->getTotalScore($board)->toArray()));
-
-                if ('down' == $board->getScoreSort()) {
-                    return ($s1 < $s2) ? -1 : 1;
-                }
-
-                return ($s1 > $s2) ? -1 : 1;
-            });
-
-            $rounds = $board->getRounds()->toArray();
-            $sortedRounds = [];
-            foreach ($rounds as $round) {
-                $sortedPlayers = $players;
-                $roundScores = $round->getScores();
-                usort($sortedPlayers, function ($a, $b) use ($board, $roundScores) {
-                    $s1 = $roundScores->filter(function (Score $score) use ($a) {
-                        return $score->getPlayer()->getId() === $a->getId();
-                    })->first();
-                    $s2 = $roundScores->filter(function (Score $score) use ($b) {
-                        return $score->getPlayer()->getId() === $b->getId();
-                    })->first();
-
-                    $s1 = is_object($s1) ? $s1->getScore() : 0;
-                    $s2 = is_object($s2) ? $s2->getScore() : 0;
-
-                    if ('down' == $board->getScoreSort()) {
-                        return ($s1 < $s2) ? -1 : 1;
-                    }
-
-                    return ($s1 > $s2) ? -1 : 1;
-                });
-
-                $sortedRounds[$round->getId()] = $sortedPlayers;
-            }
-            // Show Admin Board
-            return $this->render('board/public/index.html.twig', [
-                'board' => $board,
-                'players' => $players,
-                'rounds' => $sortedRounds,
-            ]);
-        }
+        // Show Admin Board
+        return $this->render('board/public/index.html.twig', [
+            'board' => $board,
+            'players' => $players,
+            'rounds' => $rounds,
+        ]);
     }
 
     /**
@@ -647,6 +562,52 @@ class BoardController extends AbstractController
         $board = $this->repository->findOneBy(['id' => $id]);
         
         return $this->redirectToRoute('board_show', ['uuid' => $board->getUuidAdmin()]);
+    }
+
+    /**
+     * @Route("/board/{uuid}", name="board_show")
+     */
+    public function showBoard(string $uuid, Request $request)
+    {
+        // Check UUID: Admin or Public ?
+        $isAdmin = $this->repository->findOneBy(['uuidAdmin' => $uuid]);
+        $isPublic = $this->repository->findOneBy(['uuidPublic' => $uuid]);
+
+        if (is_null($isAdmin) && is_null($isPublic)) {
+            throw $this->createNotFoundException('Board Not Found');
+        }
+
+        if (is_object($isAdmin)) {
+            // Show Admin Board
+            return $this->admin($isAdmin, $request);
+        }
+
+        if (is_object($isPublic)) {
+            return $this->showPublic($isPublic);
+        }
+    }
+
+    /**
+     * @Route("/embed/{uuid}", name="board_embed")
+     */
+    public function embed(string $uuid): Response
+    {
+        $repository = $this->doctrine->getRepository(Board::class);
+
+        $board = $repository->findOneBy(['uuidPublic' => $uuid]);
+
+        if (!$board) {
+            throw $this->createNotFoundException('Board Not Found');
+        }
+
+        $players = $board->getSortedPlayers();
+        $rounds = Board::TYPE_SCOREBOARD === $board->getType() ? $board->getSortedRounds() : [];
+
+        return $this->render('home/embed.html.twig', [
+            'board' => $board,
+            'players' => $players,
+            'rounds' => $rounds,
+        ]);
     }
 
     protected function _getMaxPlayersLimit(Board $board)
